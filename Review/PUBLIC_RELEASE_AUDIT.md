@@ -65,4 +65,10 @@ Audit date: 4 August 2026.
 Independent Claude CLI verdict before correction: **CONDITIONAL PASS**, with
 the clipped page-7 label as its sole publication blocker. The defect and a
 minor evaluation-date mismatch were corrected. Final local audit verdict:
-**PASS**, subject only to final Git/GitHub visibility verification.
+**PASS**.
+
+GitHub verification after publication: repository visibility is **PUBLIC**,
+`isPrivate` is false, the default branch is `main`, and local and remote both
+resolve to commit `fc311ea6056300a1fe793fbe534982ff596221e6`. The final process
+audit found no WolframScript, wolframscript, MathKernel, or zombie processes;
+only the user's normal Wolfram Desktop kernel remained.
