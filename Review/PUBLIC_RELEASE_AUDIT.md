@@ -69,6 +69,6 @@ minor evaluation-date mismatch were corrected. Final local audit verdict:
 
 GitHub verification after publication: repository visibility is **PUBLIC**,
 `isPrivate` is false, the default branch is `main`, and local and remote both
-resolve to commit `fc311ea6056300a1fe793fbe534982ff596221e6`. The final process
-audit found no WolframScript, wolframscript, MathKernel, or zombie processes;
-only the user's normal Wolfram Desktop kernel remained.
+resolve to the same pushed `HEAD`. The final process audit found no
+WolframScript, wolframscript, MathKernel, or zombie processes; only the user's
+normal Wolfram Desktop kernel remained.
