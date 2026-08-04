@@ -119,11 +119,11 @@ afLinkDefinition[spec_] := Switch[
       "InverseLinkSecondDerivative" -> Function[{e}, Exp[e]]|>,
   "logit" | "logitlink",
     <|"Name" -> "Logit", "Link" -> Function[{m}, Log[m/(1. - m)]],
-      "LinkDerivative" -> Function[{m}, 1./(m (1. - m))],
+      "LinkDerivative" -> Function[{m}, 1./(m*(1. - m))],
       "InverseLink" -> Function[{e}, afLogistic[e]],
-      "InverseLinkDerivative" -> Function[{e}, With[{m = afLogistic[e]}, m (1. - m)]],
+      "InverseLinkDerivative" -> Function[{e}, With[{m = afLogistic[e]}, m*(1. - m)]],
       "InverseLinkSecondDerivative" -> Function[{e}, With[{m = afLogistic[e]},
-        m (1. - m) (1. - 2. m)]]|>,
+        m*(1. - m)*(1. - 2. m)]]|>,
   _, If[AssociationQ[spec] && NameQ["MMAMixedEffects`Private`geLinkDefinition"],
     geLinkDefinition[spec], Failure["UnknownLink", <|"Link" -> spec|>]]
 ];
@@ -211,7 +211,7 @@ afNegativeBinomialLogPMF[y_, mu_, size_] := If[
   !afIntegerCountQ[y] || !afPositiveQ[mu] || !afPositiveQ[size], -Infinity,
   With[{k = Round[y], logOnePlus = afLog1p[mu/size]},
     afLogRisingFactorial[size, k] - LogGamma[k + 1.] -
-      size logOnePlus + k (Log[mu] - Log[size] - logOnePlus)]
+      size*logOnePlus + k*(Log[mu] - Log[size] - logOnePlus)]
 ];
 
 afNegativeBinomialRandomVariate[mu_, size_] :=
@@ -276,23 +276,23 @@ afMakeFamily[name_, requestedLink_: Automatic, parameterSpec_: Automatic] := Mod
   ];
 
   variance = Switch[name,
-    "NegativeBinomial1", Function[{mu, p, trials}, mu (1. + p["Dispersion"])],
-    "NegativeBinomial2", Function[{mu, p, trials}, mu (1. + mu/p["Size"])],
-    "NegativeBinomial12", Function[{mu, p, trials}, mu (1. +
+    "NegativeBinomial1", Function[{mu, p, trials}, mu*(1. + p["Dispersion"])],
+    "NegativeBinomial2", Function[{mu, p, trials}, mu*(1. + mu/p["Size"])],
+    "NegativeBinomial12", Function[{mu, p, trials}, mu*(1. +
       p["LinearDispersion"] + mu/p["QuadraticSize"])],
-    "Beta", Function[{mu, p, trials}, mu (1. - mu)/(p["Precision"] + 1.)],
-    "BetaBinomial", Function[{mu, p, trials}, mu (1. - mu) trials
+    "Beta", Function[{mu, p, trials}, mu*(1. - mu)/(p["Precision"] + 1.)],
+    "BetaBinomial", Function[{mu, p, trials}, mu*(1. - mu)*trials*
       (p["Precision"] + trials)/(p["Precision"] + 1.)],
     "LogNormal", Function[{mu, p, trials}, p["StandardDeviation"]^2],
     "StudentT", Function[{mu, p, trials}, If[p["DegreesOfFreedom"] > 2.,
-      p["Scale"]^2 p["DegreesOfFreedom"]/(p["DegreesOfFreedom"] - 2.), Infinity]]
+      p["Scale"]^2*p["DegreesOfFreedom"]/(p["DegreesOfFreedom"] - 2.), Infinity]]
   ];
 
   first = Switch[name,
     "NegativeBinomial2", Function[{y, mu, dispersion, trials}, Module[{r = dispersion},
       (r + y)/(r + mu) - y/mu]],
     "Beta", Function[{y, mu, dispersion, trials}, Module[{q = dispersion},
-      q (PolyGamma[0, mu q] - PolyGamma[0, (1. - mu) q] - Log[y] + Log[1. - y])]],
+      q*(PolyGamma[0, mu*q] - PolyGamma[0, (1. - mu)*q] - Log[y] + Log[1. - y])]],
     "BetaBinomial", Function[{y, mu, dispersion, trials}, Module[{q = dispersion},
       -q (PolyGamma[0, y + mu q] - PolyGamma[0, trials - y + (1. - mu) q] -
         PolyGamma[0, mu q] + PolyGamma[0, (1. - mu) q])]],

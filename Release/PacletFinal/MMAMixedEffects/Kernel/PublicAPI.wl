@@ -722,9 +722,9 @@ paNumericalOptimize[f_, initial_List, constrained_List, settings_Association] :=
     projected = paProjectedGradient[gradient, values, constrained]];
   stationarityThreshold = Max[N[tolerance], 50. Sqrt[$MachineEpsilon]];
   scaledNorm = If[VectorQ[projected, paFiniteQ],
-    Norm[projected (1. + Abs[values])]/(1. + Abs[value]), Infinity];
+    Norm[projected*(1. + Abs[values])]/(1. + Abs[value]), Infinity];
   scaledError = If[VectorQ[gradientError, paFiniteQ],
-    Norm[gradientError (1. + Abs[values])]/(1. + Abs[value]), Infinity];
+    Norm[gradientError*(1. + Abs[values])]/(1. + Abs[value]), Infinity];
   Join[best, <|"Gradient" -> gradient, "ProjectedGradient" -> projected,
     "ProjectedGradientNorm" -> If[VectorQ[projected, paFiniteQ], Norm[projected], Infinity],
     "ScaledProjectedGradientNorm" -> scaledNorm,
@@ -1670,10 +1670,10 @@ pnScaledOptimize[evaluator_, initial_List, constrained_List,
   error = Lookup[converted, "GradientError", {}];
   threshold = Lookup[converted, "StationarityThreshold", Infinity];
   scaledNorm = If[VectorQ[projected, paFiniteQ],
-    Norm[projected (1. + Abs[natural])]/(1. + Abs[converted["Objective"]]),
+    Norm[projected*(1. + Abs[natural])]/(1. + Abs[converted["Objective"]]),
     Infinity];
   scaledError = If[VectorQ[error, paFiniteQ],
-    Norm[error (1. + Abs[natural])]/(1. + Abs[converted["Objective"]]),
+    Norm[error*(1. + Abs[natural])]/(1. + Abs[converted["Objective"]]),
     Infinity];
   converted = Join[converted, <|
     "ProjectedGradientNorm" -> If[VectorQ[projected, paFiniteQ],

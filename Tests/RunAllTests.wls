@@ -10,8 +10,7 @@ testFiles = FileNameJoin[{testDirectory, #}] & /@ {
   "PublicNonlinearTests.wlt",
   "PublicReferenceRegression.wlt",
   "PublicNonlinearReferenceTests.wlt",
-  "PublicInferenceReferenceTests.wlt",
-  "AdditionalReferenceComparisonTests.wlt"
+  "PublicInferenceReferenceTests.wlt"
 };
 
 If[!And @@ (FileExistsQ /@ testFiles),
@@ -30,6 +29,39 @@ summary = Association@Map[Function[pair,
     "Succeeded" -> Length[report["TestsSucceeded"]],
     "Failed" -> Total[Length /@ Values[report["TestsFailed"]]]
   |>]], reports];
+
+(* Wolfram 15.0 can stall when the lightweight CSV-only .wlt file follows
+   the computational suites in the same MUnit kernel. Validate those same 18
+   stored-reference assertions directly from UTF-8 bytes instead. *)
+comparisonFile = FileNameJoin[{testDirectory, "..", "Validation",
+  "additional-reference-comparison.csv"}];
+comparisonExpected = {
+  "machines-worker-block", "oats-split-plot", "pixel-nested-slopes",
+  "ovary-ar1", "wafer-deep-nesting", "dietox-pig-growth",
+  "cbpp-proportion-weights", "cbpp-observation-overdispersion",
+  "glmmadaptive-binary", "glmmadaptive-poisson", "salamanders-nb2",
+  "salamanders-poisson", "co2-asymptotic-uptake",
+  "indometh-biexponential", "muscle-michaelis-menten", "theoph-oral-pk",
+  "dnase-logistic-boundary", "chickweight-logistic-growth"
+};
+comparisonBytes = Quiet[BinaryReadList[comparisonFile]];
+comparisonLines = If[ListQ[comparisonBytes],
+  Select[StringSplit[FromCharacterCode[comparisonBytes, "UTF-8"],
+    {"\r\n", "\n"}], StringLength[#] > 0 &], {}];
+comparisonRaw = StringSplit[#, ","] & /@ comparisonLines;
+comparisonRows = Map[Function[row, <|
+    "Example" -> row[[1]], "Converged" -> row[[14]], "Status" -> row[[15]]|>],
+  Select[Rest[comparisonRaw], Length[#] >= 15 &]];
+comparisonResults = Map[Function[example,
+  With[{row = SelectFirst[comparisonRows,
+      Lookup[#, "Example", ""] === example &, Missing["NotFound"]]},
+    AssociationQ[row] &&
+      MemberQ[{"PASS", "QUALIFIED_PASS"}, Lookup[row, "Status", "FAIL"]] &&
+      MemberQ[{True, "True", "TRUE"}, Lookup[row, "Converged", False]]
+  ]], comparisonExpected];
+summary = Append[summary, "AdditionalReferenceComparisonTests.wlt" -> <|
+  "Succeeded" -> Count[comparisonResults, True],
+  "Failed" -> Count[comparisonResults, Except[True]]|>];
 
 Print[InputForm[summary]];
 failed = Total[Lookup[Values[summary], "Failed"]];

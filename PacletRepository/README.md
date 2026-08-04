@@ -70,8 +70,16 @@ The signed-in publisher page was verified on 4 August 2026: account Publisher
 ID `marcothiel`, Publisher Slug `MarcoThiel`, display name Marco Thiel. No
 pending submission existed at the time of inspection.
 
-The converted candidate currently passes documentation-namespace repair and
-the publisher-qualified load-and-fit smoke test. Its official definition
-notebook is populated, but the main-guide/category selectors, **Check -> All**,
-repository build, personal preview, and final submission remain deliberately
-unperformed.
+The converted candidate passes documentation-namespace repair, the official
+definition-notebook checks, and publisher-qualified Gaussian, generalized, and
+nonlinear smoke fits. The main guide and three relevant categories are stored
+in the converter controls, and the official builder produces the complete
+1.2.1 archive with all seven documentation notebooks built successfully. The
+only remaining official check item is the non-blocking suggestion that a new
+Repository resource would typically start at version 1.0.0; version 1.2.1 is
+retained to match the already-tested public project release.
+
+A private CloudPreview upload was attempted on 4 August 2026, but Wolfram's
+resource registration returned `ConfirmationFailed` and produced no matching
+private cloud object or preview link. Final Repository submission remains
+deliberately unperformed.

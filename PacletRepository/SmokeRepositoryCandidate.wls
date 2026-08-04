@@ -27,8 +27,39 @@ If[!gaussianOK,
       InputForm[Quiet[fit[{"FixedEffects", "Converged", "Warnings",
         "ConvergenceReport"}]]]]]];
 
+binomialData = Flatten[Table[
+  With[{eta = -1.1 + .55 k + .12 g},
+    {N[k], "g" <> ToString[g],
+      Boole[Mod[3 k + g, 7] < Round[7./(1. + Exp[-eta])]]}],
+  {g, 1, 6}, {k, 0, 4}], 1];
+generalizedFit = Quiet[Check[
+  MarcoThiel`MMAMixedEffects`GeneralizedMixedEffectsModelFit[
+    binomialData, {1, t}, {{1}, subject}, {t, subject},
+    ExponentialFamily -> "Binomial", LikelihoodApproximation -> "Laplace",
+    OptimizationStarts -> 1, MaxIterations -> 120,
+    InnerMaxIterations -> 80, ProgressReporting -> False], $Failed]];
+generalizedOK = generalizedFit =!= $Failed &&
+  MatchQ[generalizedFit, _MarcoThiel`MMAMixedEffects`MixedEffectsModel] &&
+  NumericQ[generalizedFit[1., "g1"]] &&
+  0. < generalizedFit[1., "g1"] < 1.;
+
+nonlinearData = Flatten[Table[
+  {N[x], "n" <> ToString[g],
+    N[(82. + 2. g)*(1. - Exp[-(.38 + .01 g)*x]) + .03 Cos[x + g]]},
+  {g, 1, 4}, {x, {1., 2., 3., 5., 7.}}], 1];
+nonlinearFit = Quiet[Check[
+  MarcoThiel`MMAMixedEffects`NonlinearMixedEffectsModelFit[
+    nonlinearData, asym*(1. - Exp[-rate*t]),
+    {asym -> 85., rate -> .4}, {{asym}, subject}, {t, subject},
+    Method -> "ML", OptimizationStarts -> 1, MaxIterations -> 140,
+    InnerMaxIterations -> 90, ProgressReporting -> False], $Failed]];
+nonlinearOK = nonlinearFit =!= $Failed &&
+  MatchQ[nonlinearFit, _MarcoThiel`MMAMixedEffects`MixedEffectsModel] &&
+  NumericQ[nonlinearFit[3., "n1"]];
+
 checks = <|"Name" -> nameOK, "Context" -> contextOK,
-  "GaussianFit" -> gaussianOK|>;
+  "GaussianFit" -> gaussianOK, "GeneralizedFit" -> generalizedOK,
+  "NonlinearFit" -> nonlinearOK|>;
 Print[checks];
 If[And @@ Values[checks], Print["REPOSITORY CANDIDATE SMOKE: PASS"]; Exit[0],
   Print["REPOSITORY CANDIDATE SMOKE: FAIL"]; Exit[1]];

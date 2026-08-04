@@ -89,11 +89,11 @@ geLinkDefinition[spec_] := Switch[geLinkName[spec],
     "InverseLinkDerivative" -> Function[{e}, Exp[e]],
     "InverseLinkSecondDerivative" -> Function[{e}, Exp[e]]|>,
   "Logit", <|"Name" -> "Logit", "Link" -> Function[{m}, Log[m/(1. - m)]],
-    "LinkDerivative" -> Function[{m}, 1./(m (1. - m))],
+    "LinkDerivative" -> Function[{m}, 1./(m*(1. - m))],
     "InverseLink" -> Function[{e}, 1./(1. + Exp[-e])],
-    "InverseLinkDerivative" -> Function[{e}, With[{m = 1./(1. + Exp[-e])}, m (1. - m)]],
+    "InverseLinkDerivative" -> Function[{e}, With[{m = 1./(1. + Exp[-e])}, m*(1. - m)]],
     "InverseLinkSecondDerivative" -> Function[{e}, With[{m = 1./(1. + Exp[-e])},
-      m (1. - m) (1. - 2. m)]]|>,
+      m*(1. - m)*(1. - 2. m)]]|>,
   "Probit", <|"Name" -> "Probit", "Link" -> Function[{m}, InverseCDF[NormalDistribution[], m]],
     "LinkDerivative" -> Function[{m}, 1./PDF[NormalDistribution[],
       InverseCDF[NormalDistribution[], m]]],
@@ -152,8 +152,8 @@ geResolveFamily[family_, link_: Automatic] := Module[
     "Gaussian", {Function[{m}, 1.], Function[{m}, True],
       Function[{y, m, phi, trials}, (m - y)/phi],
       Function[{y, m, phi, trials}, 1./phi], True},
-    "Binomial", {Function[{m}, m (1. - m)], Function[{m}, 0. < m < 1.],
-      Function[{y, m, phi, trials}, (trials m - y)/(m (1. - m))],
+    "Binomial", {Function[{m}, m*(1. - m)], Function[{m}, 0. < m < 1.],
+      Function[{y, m, phi, trials}, (trials*m - y)/(m*(1. - m))],
       Function[{y, m, phi, trials}, y/m^2 + (trials - y)/(1. - m)^2], False},
     "Poisson", {Function[{m}, m], Function[{m}, m > 0.],
       Function[{y, m, phi, trials}, 1. - y/m],
@@ -321,10 +321,10 @@ gePIRLSWorkingData[eta_List, response_List, family_, OptionsPattern[]] := Module
     derivatives = geObservationDerivatives[fam, y, N[eta], phi, trials];
     curvature = Map[Max[N[#], 10.^-8] &, derivatives["SecondEta"]];
     workingResponse = N[eta - derivatives["FirstEta"]/curvature];
-    workingWeights = N[weights curvature],
+    workingWeights = N[weights*curvature],
     workingResponse = N[eta + (responseMean - modeledMean)/
       geModeledMeanDerivativeValues[fam, N[eta], phi, trials]];
-    workingWeights = N[weights dmu^2/variance]
+    workingWeights = N[weights*dmu^2/variance]
   ];
   <|"LinearPredictor" -> N[eta], "Mean" -> modeledMean,
     "ConditionalMean" -> mu,
@@ -428,7 +428,7 @@ geConditionalMode[beta_List, initialU_List, response_List, x_, z_, lambda_, fami
     If[step === $Failed || !VectorQ[step, geFiniteRealQ],
       loopFailure = Failure["SingularConditionalHessian", <|"Iteration" -> k|>];
       Break[]];
-    If[Norm[step] <= tolerance (1. + Norm[u]),
+    If[Norm[step] <= tolerance*(1. + Norm[u]),
       converged = True; requestedConverged = True; Break[]];
     factor = 1.; accepted = False;
     While[factor >= 2.^-14 && !accepted,
@@ -446,9 +446,9 @@ geConditionalMode[beta_List, initialU_List, response_List, x_, z_, lambda_, fami
     componentOptions];
   If[!FailureQ[comp],
     gradientNorm = Norm[comp["Gradient"]];
-    If[gradientNorm <= tolerance (1. + Norm[u]),
+    If[gradientNorm <= tolerance*(1. + Norm[u]),
       converged = True; requestedConverged = True,
-      If[gradientNorm <= 10. tolerance (1. + Norm[u]), converged = True]];
+      If[gradientNorm <= 10.*tolerance*(1. + Norm[u]), converged = True]];
     convergenceLevel = Which[requestedConverged, "Requested",
       converged, "Relaxed", True, "NotConverged"]];
   If[FailureQ[comp], comp, Join[comp, <|"Mode" -> u, "Iterations" -> iteration,
@@ -584,7 +584,7 @@ geAdaptiveGaussHermiteMarginalNLL[beta_List, uMode_List, response_List, x_, z_,
 Options[geResiduals] = {Weights -> Automatic, "Trials" -> Automatic,
   "Dispersion" -> 1.};
 
-geResiduals[response_List, mu_List, eta_List, family_, type_: "Response",
+geResiduals[response_List, mu_List, eta_List, family_, type_,
     OptionsPattern[]] := Module[
   {fam = If[AssociationQ[family] && KeyExistsQ[family, "VarianceFunction"], family,
       geResolveFamily[family]], n = Length[response], y = N[response], weights,
@@ -637,12 +637,12 @@ geResiduals[response_List, mu_List, eta_List, family_, type_: "Response",
         "Binomial", With[{total = #3, success = #1}, 2. (
           If[success == 0., 0., success Log[success/(total #2)]] +
           If[success == total, 0., (total - success) Log[(total - success)/
-            (total (1. - #2))]])],
+            (total*(1. - #2))]])],
         "Gamma", 2. ((#1 - #2)/#2 - Log[#1/#2]),
         "InverseGaussian", (#1 - #2)^2/(#1 #2^2),
         _, advancedUnitDeviance[#1, #2, #4, #3]] &,
         {y, geSafeMean[fam, mu], trials, responseMean}];
-      N[Sign[raw] Sqrt[weights unitDeviance]],
+      N[Sign[raw]*Sqrt[weights*unitDeviance]],
     _, Failure["UnknownResidualType", <|"Type" -> type|>]]
 ];
 

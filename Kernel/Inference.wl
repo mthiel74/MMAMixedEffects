@@ -320,7 +320,7 @@ Options[MMAMixedEffects`Private`kenwardRoger1DInference] =
 
 MMAMixedEffects`Private`kenwardRogerInference[
     beta_?VectorQ, phi_?MatrixQ, v_?MatrixQ, vDerivatives_List, x_?MatrixQ,
-    contrast_, varianceSpec_: Automatic, OptionsPattern[]] := Module[
+    contrast_, varianceSpec_, OptionsPattern[]] := Module[
   {l, rhs, level, tol, adj, moments, phiA, estimate, delta, cAdj, se, q,
    f0, f, ddf, scale, p, ci},
   l = If[VectorQ[contrast], {contrast}, contrast];
@@ -356,7 +356,7 @@ MMAMixedEffects`Private`kenwardRogerInference[
    two-sided t test.  FScaling remains 1 because no KR F moment scaling is used. *)
 MMAMixedEffects`Private`kenwardRoger1DInference[
     beta_?VectorQ, phi_?MatrixQ, v_?MatrixQ, vDerivatives_List, x_?MatrixQ,
-    contrast_?VectorQ, varianceSpec_: Automatic, OptionsPattern[]] := Module[
+    contrast_?VectorQ, varianceSpec_, OptionsPattern[]] := Module[
   {base, estimate, se, rhs, ddf, t, p, level, ci},
   base = MMAMixedEffects`Private`kenwardRogerInference[beta, phi, v,
     vDerivatives, x, contrast, varianceSpec,

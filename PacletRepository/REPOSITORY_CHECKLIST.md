@@ -12,9 +12,12 @@ Official guidance checked on 4 August 2026.
   converted `PacletInfo.wl`.
 - [x] Populate the headline image, Web Content, concise Examples, authorship,
   source URL, keywords, compatibility, disclosures, and author notes.
-- [ ] Select the main guide and repository categories in the converter-owned
+- [x] Select the main guide and repository categories in the converter-owned
   chooser controls.
-- [ ] Run **Check -> All** and resolve every error and applicable suggestion.
+- [x] Run **Check -> All** and resolve every error and applicable suggestion.
+  The sole remaining item is the Repository's non-blocking suggestion that a
+  new resource would typically start at 1.0.0; 1.2.1 is intentionally retained
+  to match the tested public project release.
 
 ## Namespace and semantic versioning
 
@@ -41,7 +44,7 @@ Official guidance checked on 4 August 2026.
   web-definition notebook.
 - [x] Confirm all seven built documentation notebooks use the qualified
   context and qualified paclet links; no unqualified references remain.
-- [ ] Run repository definition-notebook documentation validators.
+- [x] Run repository definition-notebook documentation validators.
 
 ## Licence, data and disclosures
 
@@ -58,9 +61,13 @@ Official guidance checked on 4 August 2026.
 
 ## Release and publication
 
-- [ ] Build the converted paclet from the definition notebook.
-- [ ] Install it into a clean Wolfram session and run smoke tests.
+- [x] Build the converted paclet from the definition notebook; all seven
+  documentation notebooks built successfully.
+- [x] Load the built output in a clean Wolfram session and run Gaussian,
+  generalized, and nonlinear smoke tests.
 - [ ] Perform a personal cloud deployment and inspect the generated web page.
+  The 4 August 2026 CloudPreview upload returned `ConfirmationFailed`; a
+  follow-up account query found no matching private cloud object.
 - [ ] Run the final secret/path scan on exactly the files to be submitted.
 - [ ] Obtain explicit author confirmation immediately before clicking
   **Submit to Repository**.

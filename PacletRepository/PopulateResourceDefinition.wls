@@ -104,7 +104,11 @@ notebook = replaceGroup[notebook, "SourceControlURL", {
   Cell["https://github.com/mthiel74/MMAMixedEffects", "Text"]
 }];
 notebook = replaceGroup[notebook, "Keywords", {
-  Cell["mixed effects, multilevel models, hierarchical models, repeated measures, longitudinal data, GLMM, nonlinear mixed models, REML, Laplace approximation, adaptive Gauss-Hermite quadrature, Satterthwaite, Kenward-Roger", "Text"]
+  Sequence @@ (Cell[#, "Item"] & /@ {
+    "mixed effects", "multilevel models", "hierarchical models",
+    "repeated measures", "longitudinal data", "GLMM",
+    "nonlinear mixed models", "REML", "Laplace approximation",
+    "adaptive Gauss-Hermite quadrature", "Satterthwaite", "Kenward-Roger"})
 }];
 notebook = replaceGroup[notebook, "CompatibilityWolframLanguageVersionRequired", {
   Cell["13.0+", "Text"]
@@ -118,6 +122,25 @@ notebook = replaceGroup[notebook, "Disclosures", {
 notebook = replaceGroup[notebook, "Author Notes", {
   Cell["The clinical character Maya and all patient measurements in the Community article are original fictional and synthetic material created for this project. Public benchmark datasets are attributed in THIRD_PARTY_DATA.md with their upstream package versions and licences.", "Text"]
 }];
+
+(* Store the main-guide and category choices in the converter-owned controls so
+   the notebook is complete even when populated without an interactive front
+   end.  These are the same values the chooser widgets write. *)
+notebook = notebook /. Cell[box_, "MainGuideChooser", options___] :>
+  Cell[box, "MainGuideChooser",
+    Sequence @@ DeleteCases[{options}, TaggingRules -> _],
+    TaggingRules -> {"Refreshing" -> False, "Relative" -> True,
+      "MainGuidePageString" ->
+        "Documentation/English/Guides/MMAMixedEffects.nb"}];
+
+selectedCategories = {
+  "Data Manipulation & Analysis",
+  "Scientific and Medical Data & Computation",
+  "Symbolic & Numeric Computation"
+};
+notebook = notebook /. CheckboxBox[False, {False, category_String}, options___] /;
+    MemberQ[selectedCategories, category] :>
+  CheckboxBox[category, {False, category}, options];
 
 Put[notebook, definition];
 Print["Populated Resource Definition Notebook: ", definition];

@@ -5,6 +5,7 @@ PacletObject[<|
   "Description" -> "Native Gaussian, generalized, and nonlinear mixed-effects models for Wolfram Language",
   "Creator" -> "Marco Thiel",
   "License" -> "MIT",
+  "PrimaryContext" -> "MMAMixedEffects`",
   "Extensions" -> {
     {"Kernel", "Root" -> "Kernel", "Context" -> {"MMAMixedEffects`"}},
     {"Documentation", "Language" -> "English"}

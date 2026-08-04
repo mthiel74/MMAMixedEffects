@@ -258,7 +258,8 @@ Options[nleConditionalMode] = {MaxIterations -> 120, "Tolerance" -> 10.^-9,
   "MinimumStepFactor" -> 2.^-18, "Curvature" -> "Observed"};
 
 nleConditionalMode[compiled_Association, beta_List, initialU_List, response_List,
-    parameterDesign_List, residualBlocks_Association, responseOffset_: Automatic,
+    parameterDesign_List, residualBlocks_Association,
+    responseOffset : Except[_Rule | _RuleDelayed],
     OptionsPattern[]] := Module[
   {u = N[initialU], comp, candidateComp, step, candidate, q = Length[initialU],
    tolerance = N[OptionValue["Tolerance"]], damping0 = N[OptionValue["InitialDamping"]],
@@ -279,7 +280,7 @@ nleConditionalMode[compiled_Association, beta_List, initialU_List, response_List
       residualBlocks, responseOffset, curvature];
     If[FailureQ[comp], Return[comp]];
     gradientNorm = Norm[comp["Gradient"], Infinity];
-    If[gradientNorm <= tolerance (1. + Norm[u, Infinity]), converged = True; Break[]];
+    If[gradientNorm <= tolerance*(1. + Norm[u, Infinity]), converged = True; Break[]];
     damping = damping0; directionFound = False;
     stepHessian = If[curvature === "GaussNewton",
       comp["GaussNewtonHessian"], comp["Hessian"]];
@@ -311,14 +312,20 @@ nleConditionalMode[compiled_Association, beta_List, initialU_List, response_List
   If[FailureQ[comp], Return[comp]];
   gradientNorm = Norm[comp["Gradient"], Infinity];
   convergenceLevel = Which[
-    gradientNorm <= tolerance (1. + Norm[u, Infinity]), "Requested",
-    gradientNorm <= 10. tolerance (1. + Norm[u, Infinity]), "Relaxed",
+    gradientNorm <= tolerance*(1. + Norm[u, Infinity]), "Requested",
+    gradientNorm <= 10.*tolerance*(1. + Norm[u, Infinity]), "Relaxed",
     True, "NotConverged"];
   converged = convergenceLevel =!= "NotConverged";
   Join[comp, <|"Mode" -> u, "Iterations" -> iterations,
     "Converged" -> converged, "ConvergenceLevel" -> convergenceLevel,
     "GradientNorm" -> gradientNorm|>]
 ];
+
+nleConditionalMode[compiled_Association, beta_List, initialU_List, response_List,
+    parameterDesign_List, residualBlocks_Association,
+    options : OptionsPattern[]] :=
+  nleConditionalMode[compiled, beta, initialU, response, parameterDesign,
+    residualBlocks, Automatic, options];
 
 nleLogDetSPD[m_] := Module[{ch = Quiet[Check[CholeskyDecomposition[N[m]], $Failed]]},
   If[ch === $Failed, Failure["NonPositiveDefiniteNonlinearHessian", <||>],
@@ -328,7 +335,8 @@ nleLogDetSPD[m_] := Module[{ch = Quiet[Check[CholeskyDecomposition[N[m]], $Faile
 Options[nleLaplaceComponents] = Options[nleConditionalMode];
 
 nleLaplaceComponents[compiled_Association, beta_List, initialU_List, response_List,
-    parameterDesign_List, residualBlocks_Association, responseOffset_: Automatic,
+    parameterDesign_List, residualBlocks_Association,
+    responseOffset : Except[_Rule | _RuleDelayed],
     OptionsPattern[]] := Module[{mode, logDet, q = Length[initialU], nll,
       curvature = OptionValue["Curvature"], laplaceHessian},
   mode = nleConditionalMode[compiled, beta, initialU, response, parameterDesign,
@@ -351,13 +359,26 @@ nleLaplaceComponents[compiled_Association, beta_List, initialU_List, response_Li
     "LogDetConditionalHessian" -> logDet|>]
 ];
 
+nleLaplaceComponents[compiled_Association, beta_List, initialU_List, response_List,
+    parameterDesign_List, residualBlocks_Association,
+    options : OptionsPattern[]] :=
+  nleLaplaceComponents[compiled, beta, initialU, response, parameterDesign,
+    residualBlocks, Automatic, options];
+
 nleLaplaceMarginalNLL[compiled_Association, beta_List, initialU_List, response_List,
-    parameterDesign_List, residualBlocks_Association, responseOffset_: Automatic,
+    parameterDesign_List, residualBlocks_Association,
+    responseOffset : Except[_Rule | _RuleDelayed],
     options : OptionsPattern[nleLaplaceComponents]] := Module[{fit},
   fit = nleLaplaceComponents[compiled, beta, initialU, response, parameterDesign,
     residualBlocks, responseOffset, options];
   If[FailureQ[fit], fit, fit["NegativeLogLikelihood"]]
 ];
+
+nleLaplaceMarginalNLL[compiled_Association, beta_List, initialU_List, response_List,
+    parameterDesign_List, residualBlocks_Association,
+    options : OptionsPattern[nleLaplaceComponents]] :=
+  nleLaplaceMarginalNLL[compiled, beta, initialU, response, parameterDesign,
+    residualBlocks, Automatic, options];
 
 (* Reuse GeneralizedEngine's Golub--Welsch Hermite rule and log-sum-exp when
    that module is loaded; exact local equivalents keep this module testable in
@@ -408,7 +429,8 @@ Options[nleAdaptiveGaussHermiteMarginalNLL] = Join[Options[nleConditionalMode],
 
 nleAdaptiveGaussHermiteMarginalNLL[compiled_Association, beta_List,
     initialU_List, response_List, parameterDesign_List,
-    residualBlocks_Association, responseOffset_: Automatic,
+    residualBlocks_Association,
+    responseOffset : Except[_Rule | _RuleDelayed],
     OptionsPattern[]] := Module[
   {order = OptionValue["QuadratureOrder"], maxPoints = OptionValue["MaxQuadraturePoints"],
    factor = TrueQ[OptionValue["ComponentFactorization"]], mode,
@@ -468,6 +490,12 @@ nleAdaptiveGaussHermiteMarginalNLL[compiled_Association, beta_List,
   N[mode["Objective"] - Total[localLogIntegrals]]
 ];
 
+nleAdaptiveGaussHermiteMarginalNLL[compiled_Association, beta_List,
+    initialU_List, response_List, parameterDesign_List,
+    residualBlocks_Association, options : OptionsPattern[]] :=
+  nleAdaptiveGaussHermiteMarginalNLL[compiled, beta, initialU, response,
+    parameterDesign, residualBlocks, Automatic, options];
+
 (* A deliberately slow scalar oracle for validation, never used by fitting.
    The integral is centred and evaluated relative to the mode; integrating the
    raw, very small density can otherwise make an adaptive rule miss a narrow
@@ -502,7 +530,7 @@ nleFiniteDifferenceHessian[objective_, point_List, relativeStep_: 10.^-4] := Mod
    fpp, fpm, fmp, fmm, fp, fm},
   If[!VectorQ[x, nleFiniteRealQ] || !nleFiniteRealQ[relativeStep] || relativeStep <= 0.,
     Return[Failure["InvalidFiniteDifferenceSpecification", <||>]]];
-  steps = relativeStep (1. + Abs[x]); center = nleObjectiveValue[objective, x];
+  steps = relativeStep*(1. + Abs[x]); center = nleObjectiveValue[objective, x];
   If[center === $Failed, Return[Failure["MarginalObjectiveEvaluationFailure", <||>]]];
   hessian = ConstantArray[0., {p, p}];
   Do[
