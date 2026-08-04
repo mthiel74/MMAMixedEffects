@@ -1,0 +1,9 @@
+Example,Quantity,Name,ReferenceValue,WolframValue,AbsoluteDifference,Tolerance,WolframConverged,Pass
+sleepstudy-kenward-roger,DegreesOfFreedom,Days,17.0000000000002,16.999999999999847,3.517186542012496e-13,0.002,True,True
+sleepstudy-kenward-roger,FScaling,Days,1.0,1.0,0.0,2e-06,True,True
+sleepstudy-kenward-roger,NumeratorDegreesOfFreedom,Days,1.0,1.0,0.0,1e-10,True,True
+sleepstudy-kenward-roger,PValue,Days,3.26380801821171e-06,3.2638143305785405e-06,6.312366830514549e-12,2e-08,True,True
+sleepstudy-kenward-roger,Statistic,Days,45.8529615557167,45.85294751990473,1.4035811972235024e-05,0.002,True,True
+sleepstudy-satterthwaite,DegreesOfFreedom,Days,16.9999836337662,16.999999999999776,1.6366233577258527e-05,0.002,True,True
+sleepstudy-satterthwaite,PValue,Days,3.26382456281772e-06,3.2638143305785405e-06,1.0232239179504998e-11,2e-08,True,True
+sleepstudy-satterthwaite,Statistic,Days,6.77148148898871,6.771480452597106,1.0363916036482124e-06,0.002,True,True

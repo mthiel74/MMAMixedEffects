@@ -1,0 +1,9 @@
+{
+  "allConverged": true,
+  "models": 6,
+  "numpy": "2.4.4",
+  "pandas": "2.3.3",
+  "python": "3.11.8",
+  "scipy": "1.16.3",
+  "statsmodels": "0.14.5"
+}

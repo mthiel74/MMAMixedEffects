@@ -1,0 +1,62 @@
+Notebook[{Cell[CellGroupData[{Cell["MMA MixedEffects", "GuideTitle"], 
+     Cell["Native Gaussian, generalized, and nonlinear mixed-effects modeling \
+with ordinary Wolfram expressions, structured random and residual effects, \
+small-sample inference, progress reporting, and property-driven fitted-model \
+objects.", "GuideAbstract"]}, Open]], 
+  Cell[CellGroupData[{Cell["Fit models", "GuideFunctionsSection"], 
+     Cell[TextData[{ButtonBox["MixedEffectsModelFit", BaseStyle -> "Link", 
+         ButtonData -> "paclet:MMAMixedEffects/ref/MixedEffectsModelFit"], " \
+\[LongDash] fit Gaussian ML or REML models with crossed or nested random \
+effects, residual correlation, and heteroscedasticity."}], "GuideText"], 
+     Cell[TextData[{ButtonBox["GeneralizedMixedEffectsModelFit", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/GeneralizedMixedEffectsModelFit"], " \
+\[LongDash] fit GLMMs using Laplace or adaptive Gauss-Hermite quadrature and \
+a broad response-family library."}], "GuideText"], 
+     Cell[TextData[{ButtonBox["NonlinearMixedEffectsModelFit", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/NonlinearMixedEffectsModelFit"], " \
+\[LongDash] fit nonlinear mixed models from symbolically differentiated \
+Wolfram expressions."}], "GuideText"]}, Open]], 
+  Cell[CellGroupData[{Cell["Model structure", "GuideFunctionsSection"], 
+     Cell[TextData[{ButtonBox["NestedGrouping", BaseStyle -> "Link", 
+         ButtonData -> "paclet:MMAMixedEffects/ref/NestedGrouping"], " \
+\[LongDash] construct explicit composite grouping levels for multilevel \
+designs."}], "GuideText"], Cell[TextData[{ButtonBox["MixedEffectsFamily", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/MixedEffectsFamily"], " \[LongDash] \
+construct validated core, negative-binomial, beta, lognormal, Student-t, \
+zero-inflated, and hurdle families."}], "GuideText"]}, Open]], 
+  Cell[CellGroupData[{Cell["Fitted results", "GuideFunctionsSection"], 
+     Cell[TextData[{ButtonBox["MixedEffectsModel", BaseStyle -> "Link", 
+         ButtonData -> "paclet:MMAMixedEffects/ref/MixedEffectsModel"], " \
+\[LongDash] extract estimates, covariance components, predictions, residuals, \
+likelihood criteria, inference, and convergence diagnostics."}], 
+      "GuideText"]}, Open]], 
+  Cell[CellGroupData[{Cell["Workflow", "GuideFunctionsSection"], 
+     Cell["Specify fixed bases as ordinary expressions; add one or more \
+random structures; fit; inspect convergence and singularity separately; \
+select population, conditional, or marginal prediction; then validate \
+residual and covariance assumptions.", "GuideText"], 
+     Cell["Long fits can expose ProgressReporting, EvaluationMonitor, and \
+StepMonitor without starting parallel kernels. R and Python are optional \
+external validation tools, never runtime dependencies.", "GuideText"]}, 
+    Open]], Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
+     Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", 
+         CellTags -> "New"], " | Modified in: ", Cell["1.2.1", "HistoryData", 
+         CellTags -> "Modified"], " | Obsolete in: ", 
+        Cell[" ", "HistoryData", CellTags -> "Obsolete"]}], "History"], 
+     Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"], 
+        Cell["Guide", "Categorization", CellLabel -> "Entity Type"], 
+        Cell["MMAMixedEffects", "Categorization", CellLabel -> 
+          "Paclet Name"], Cell["MMAMixedEffects`", "Categorization", 
+         CellLabel -> "Context"], 
+        Cell["MMAMixedEffects/guide/MMAMixedEffects", "Categorization", 
+         CellLabel -> "URI"]}, Closed]], 
+     Cell[CellGroupData[{Cell["Keywords", "KeywordsSection"], 
+        Cell["mixed effects, hierarchical models, GLMM, nonlinear mixed \
+models, partial pooling", "Keywords"]}, Closed]]}, Open]]}, 
+ WindowTitle -> "MMA MixedEffects", Saveable -> True, 
+ TaggingRules -> <|"Paclet" -> "MMAMixedEffects"|>, CellContext -> "Global`", 
+ StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+   CharacterEncoding -> "UTF-8"]]

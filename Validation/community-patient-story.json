@@ -1,0 +1,11 @@
+{
+	"NaiveTreatmentEstimate":0.7655621701972595,
+	"NaiveTreatmentSE":0.27007476509052514,
+	"NaiveTreatmentPValue":5.262377002634354e-3,
+	"MixedTreatmentEstimate":0.7655621701973837,
+	"MixedTreatmentSE":0.6635406911807814,
+	"MixedTreatmentPValue":0.24860138196279458,
+	"MixedConverged":true,
+	"MixedSingularFit":false,
+	"MixedWarnings":[]
+}

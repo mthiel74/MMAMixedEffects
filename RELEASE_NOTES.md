@@ -1,0 +1,48 @@
+# MMAMixedEffects 1.2.1
+
+Released 3 August 2026.
+
+## Presentation corrections
+
+- Replaced literal `[Beta]`, `[Epsilon]`, `[CapitalLambda]`, `[Theta]`, and
+  `[Tilde]` placeholders with genuine typeset Greek symbols and distribution
+  notation in the evaluated Community and demo notebooks.
+- Replaced the unlabelled vertical validation bars with a readable horizontal
+  release-gate scorecard showing five validation layers and their passed/total
+  counts.
+- Increased axis labels, frame labels, tick labels, and dark-theme figure text
+  throughout the Community post, demonstration, and Documentation Center
+  examples.
+- Re-exported and visually rechecked all notebook PDFs after these changes.
+
+## Highlights
+
+- Genuine Documentation Center pages generated with Wolfram's installed
+  `FunctionPageStylesExt` authoring template and `PacletDocumentationBuild`.
+- Six symbol pages and one guide with usage forms, details, options, properties,
+  evaluated examples, plots, cross-links, history, and searchable metadata.
+- A fully evaluated demo notebook covering more than 15 capabilities, 23 core
+  model configurations, and 18 additional documentation-derived reference
+  fits; plus a case-led educational Wolfram Community post with native
+  Wolfram graphics.
+- Notebook-native progress reporting plus `EvaluationMonitor` and
+  `StepMonitor` hooks for long fits.
+- Automatic quasi-Newton optimization with deterministic Nelder-Mead fallback
+  for Gaussian and generalized models. Generalized live cases improved by
+  approximately 20-40%; the difficult Wafer nested Gaussian reference reached
+  the strict gradient gate and improved from about 722 to 417 seconds.
+
+## Validation
+
+- 275 of 275 native Wolfram verification tests passed.
+- 18 of 18 Gaussian and nonlinear external comparisons passed.
+- 6 of 6 generalized and residual-structure comparisons passed.
+- 8 of 8 Satterthwaite and Kenward-Roger comparison quantities passed.
+- 18 of 18 additional documentation-derived models passed their declared
+  gates: six Gaussian, six generalized, and six nonlinear. The nonlinear rows
+  are explicitly labelled qualified estimator agreement because `nlme` PNLS
+  and normalized marginal Laplace are not identical estimators.
+
+R and Python are optional validation dependencies only. Fitting, prediction,
+documentation, and progress reporting do not require a server, web API, API
+key, R installation, Python installation, or network connection.

@@ -1,0 +1,26 @@
+.DS_Store
+.remember/
+**/__pycache__/
+*.py[cod]
+*.log
+tmp/
+**/write.lock
+
+# Reproducible, machine-generated inspection intermediates.
+Release/BuiltDocumentation/
+Release/GuideAudit/
+Release/PatchAudit/
+Release/Rendered/
+Release/RenderedCommunityLarge/
+Release/RenderedCommunityLargeFinal/
+Release/RenderedFinal/
+Release/RenderedFinal2/
+Release/RenderedPatch/
+Release/RenderedQA*/
+Release/RenderedV*/
+
+# Superseded staging build; the signed-off paclets are in PacletFinal.
+Release/Paclet/
+Release/PacletFinal/MMAMixedEffects-1.1.0.paclet
+Release/PacletFinal/MMAMixedEffects-1.2.0.paclet
+Release/PacletFinal/incremental/

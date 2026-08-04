@@ -1,0 +1,1382 @@
+Notebook[{Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", 
+      CellTags -> "New"], " | Modified in: ", Cell["1.2.1", "HistoryData", 
+      CellTags -> "Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", 
+      CellTags -> "Obsolete"]}], "History"], 
+  Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"], 
+     Cell["Symbol", "Categorization", CellLabel -> "Entity Type"], 
+     Cell["MMAMixedEffects", "Categorization", CellLabel -> "Paclet Name"], 
+     Cell["MMAMixedEffects`", "Categorization", CellLabel -> "Context"], 
+     Cell["MMAMixedEffects/ref/NonlinearMixedEffectsModelFit", 
+      "Categorization", CellLabel -> "URI"]}, Closed]], 
+  Cell[CellGroupData[{Cell["Keywords", "KeywordsSection"], 
+     Cell["nonlinear mixed model, nlmer, growth curve, Laplace, adaptive \
+quadrature", "Keywords"]}, Closed]], 
+  Cell[CellGroupData[{Cell["Syntax Templates", "TemplatesSection"], 
+     Cell[BoxData[""], "Template", CellLabel -> 
+       "Additional Function Template"], Cell[BoxData[""], "Template", 
+      CellLabel -> "Arguments Pattern"], Cell[BoxData[""], "Template", 
+      CellLabel -> "Local Variables"], Cell[BoxData[""], "Template", 
+      CellLabel -> "Color Equal Signs"]}, Closed]], 
+  Cell[CellGroupData[{Cell["NonlinearMixedEffectsModelFit", "ObjectName"], 
+     Cell[TextData[{Cell["   ", "ModInfo"], 
+        Cell[BoxData[RowBox[{"NonlinearMixedEffectsModelFit", "[", 
+            RowBox[{"data", ",", "model", ",", "starts", ",", 
+              RowBox[{"{", RowBox[{"randomParameters", ",", "group"}], "}"}], 
+              ",", "vars"}], "]"}]], "InlineFormula"], " \[LineSeparator]", 
+        "fits nonlinear parameters with grouped Gaussian variation.", "\n", 
+        Cell["   ", "ModInfo"], Cell[BoxData[StyleBox["NonlinearMixedEffectsM\
+odelFit[data,model,starts,{{random1,group1},{random2,group2},...},vars]", 
+           FontFamily -> "Source Code Pro"]], "InlineFormula"], 
+        " \[LineSeparator]", 
+        "fits crossed or nested nonlinear random effects."}], "Usage"], 
+     Cell[
+      "fits nonlinear Gaussian mixed-effects models from Wolfram \
+expressions.", "Notes"], Cell["model is an ordinary Wolfram expression \
+involving covariates and parameter symbols identified by starts.", "Notes"], 
+     Cell["The model is y_i = f(x_i,beta,b_i) + epsilon_i. Random effects \
+perturb named nonlinear parameters rather than adding directly to the \
+response.", "Notes"], Cell["Symbolic first and second derivatives are \
+generated with D. The conditional Hessian includes the \
+residual-times-second-derivative term, not only a Gauss-Newton \
+approximation.", "Notes"], Cell["model should be twice differentiable over \
+the fitted parameter region. Nonsmooth constructs such as Abs, Clip, \
+UnitStep, or branch points can make the symbolic Hessian discontinuous and \
+should be replaced by a scientifically appropriate smooth formulation.", 
+      "Notes"], Cell["The conditional-mode objective is pure: evaluating one \
+outer parameter point does not depend on evaluation order or a cached mode \
+from another point.", "Notes"], Cell["Laplace and adaptive Gauss-Hermite \
+integration include Gaussian normalization and residual-whitening \
+determinants.", "Notes"], Cell["Multiple random parameter blocks can be \
+crossed, nested, correlated within a block, or independent across blocks.", 
+      "Notes"], Cell["Weights, offsets, missing-row handling, residual \
+correlations, and variance functions share their Gaussian linear semantics.", 
+      "Notes"], Cell["Fixed-effect covariance is calculated from curvature of \
+the optimized marginal objective.", "Notes"], Cell["Good starting values and \
+sensible parameter scaling remain important for nonlinear models; \
+ConvergenceReport records the numerical evidence.", "Notes"], 
+     Cell["Known-group prediction adds conditional parameter offsets. \
+MarginalPredictedResponse integrates the nonlinear function over random \
+effects.", "Notes"], Cell["Long nonlinear fits report their current stage and \
+objective-evaluation count in a temporary notebook panel unless \
+ProgressReporting is False.", "Notes"], 
+     Cell["The following options can be given:", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["Method"], "TableText"], Cell[BoxData["\"ML\""], 
+           "TableText"], Cell["Use \"ML\", \"Laplace\", or \
+\"AdaptiveGaussHermite\" as convenient method aliases.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["LikelihoodApproximation"], 
+           "TableText"], Cell[BoxData["\"Laplace\""], "TableText"], 
+          Cell["Use \"Laplace\" or \"AdaptiveGaussHermite\".", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["QuadratureOrder"], 
+           "TableText"], Cell[BoxData["7"], "TableText"], 
+          Cell["Gauss-Hermite order per active independent component.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["MaxQuadraturePoints"], "TableText"], 
+          Cell[BoxData["200000"], "TableText"], 
+          Cell["Hard adaptive-quadrature grid limit.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["InnerMaxIterations"], 
+           "TableText"], Cell[BoxData["120"], "TableText"], 
+          Cell["Maximum conditional-mode iterations.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["DegreesOfFreedomMethod"], 
+           "TableText"], Cell[BoxData["\"Normal\""], "TableText"], 
+          Cell[
+           "Nonlinear fixed effects use marginal-objective normal inference."\
+, "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["ResidualCorrelation"], "TableText"], 
+          Cell[BoxData["None"], "TableText"], Cell["Within-block correlation: \
+AR1, ContinuousAR1, CompoundSymmetry, ARMA, Unstructured, Exponential, \
+Gaussian, or Spherical.", "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["ResidualGrouping"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], Cell["Expression defining \
+independent residual blocks; Automatic uses the first grouping structure.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["ResidualCovariate"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], Cell["Time index or \
+coordinate vector used by temporal or spatial residual correlation.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["VarianceFunction"], "TableText"], 
+          Cell[BoxData["\"Identity\""], "TableText"], Cell["Relative residual \
+standard deviations: Identity, ByLevel, Power, Exponential, ConstantPower, or \
+Product.", "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["VarianceCovariate"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], 
+          Cell["Numeric covariate used by a variance function.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["VarianceStrata"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], 
+          Cell["Levels used by a ByLevel variance function.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["Weights"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], Cell["Observation weights. \
+Gaussian fitters interpret these as inverse residual-variance weights; \
+generalized fitters report their frequency-weight interpretation.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["LinearOffsetFunction"], "TableText"], 
+          Cell[BoxData["None"], "TableText"], Cell["A scalar, vector, \
+function, or Wolfram expression added to the linear predictor.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["MissingDataMethod"], "TableText"], 
+          Cell[BoxData["\"Exclude\""], "TableText"], Cell["Use \"Exclude\" \
+for recorded listwise deletion or \"Fail\" to reject missing input.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["MaxIterations"], "TableText"], Cell[BoxData["600"], 
+           "TableText"], Cell["Maximum outer optimizer iterations.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["AccuracyGoal"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], 
+          Cell["Accuracy goal passed to the selected numerical optimizer.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["PrecisionGoal"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], 
+          Cell["Precision goal passed to the selected numerical optimizer.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["WorkingPrecision"], "TableText"], 
+          Cell[BoxData["MachinePrecision"], "TableText"], 
+          Cell["Working precision used by numerical optimization.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["OptimizationMethod"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], Cell["Use the validated \
+model-specific optimizer strategy, or request a supported explicit optimizer \
+method.", "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["OptimizationStarts"], "TableText"], 
+          Cell[BoxData["3"], "TableText"], Cell["Number of deterministic \
+starts; the fit with the smallest valid objective is retained.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["ConvergenceTolerance"], "TableText"], 
+          Cell[BoxData[FractionBox["5", SuperscriptBox["10", "5"]]], 
+           "TableText"], Cell["Nonlinear scaled projected-gradient tolerance; \
+this is forty times tighter than the 0.002 check used by lme4 while avoiding \
+false failure labels at machine precision.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["ConfidenceLevel"], 
+           "TableText"], Cell[BoxData["0.95`"], "TableText"], 
+          Cell["Confidence level used for reported fixed-effect intervals.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["ProgressReporting"], "TableText"], 
+          Cell[BoxData["Automatic"], "TableText"], Cell["Show a live notebook \
+progress panel with the current stage, objective evaluations, best objective, \
+start number, and elapsed time. Automatic is silent without a notebook front \
+end.", "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["EvaluationMonitor"], "TableText"], 
+          Cell[BoxData["None"], "TableText"], Cell["An expression evaluated \
+after each uncached marginal-objective evaluation; use RuleDelayed for side \
+effects.", "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["StepMonitor"], "TableText"], Cell[BoxData["None"], 
+           "TableText"], Cell["An expression evaluated after each completed \
+outer optimization start; use RuleDelayed for side effects.", "TableText"]}}, 
+        GridBoxAlignment -> {"Columns" -> {{Left}}}]], "3ColumnTableMod"], 
+     Cell["The fitted object supports the following property groups:", 
+      "Notes"], Cell["Data and design", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"Data\""], "TableText"], 
+          Cell["Rows used for fitting after missing-data processing.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"Variables\""], "TableText"], 
+          Cell["Ordered predictor and grouping variables.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["\"IncludedRowIndices\""], 
+           "TableText"], Cell["Original row indices retained for fitting.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"ExcludedRowIndices\""], "TableText"], 
+          Cell["Original row indices excluded from fitting.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData[
+            "\"FixedEffectsDesignMatrix\""], "TableText"], 
+          Cell["Fixed-effect design matrix.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData[
+            "\"RandomEffectsDesignMatrix\""], "TableText"], 
+          Cell["Sparse random-effect design matrix.", "TableText"]}}, 
+        GridBoxAlignment -> {"Columns" -> {{Left}}}]], "2ColumnTableMod"], 
+     Cell["Fixed effects", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"FixedEffects\""], "TableText"], 
+          Cell["Association of fixed-effect estimates.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData[
+            "\"ParameterTableEntries\""], "TableText"], 
+          Cell["Machine-readable parameter inference entries.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"FixedEffectCovariance\""], "TableText"], 
+          Cell["Estimated covariance matrix of fixed effects.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"FixedEffectCorrelationMatrix\""], "TableText"], 
+          Cell["Corresponding correlation matrix.", "TableText"]}}, 
+        GridBoxAlignment -> {"Columns" -> {{Left}}}]], "2ColumnTableMod"], 
+     Cell["Random and residual effects", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"RandomEffects\""], "TableText"], 
+          Cell["Conditional modes grouped by random-effect structure.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"RandomEffectCovariances\""], "TableText"], 
+          Cell["Association of estimated covariance matrices.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"ResidualVariance\""], "TableText"], 
+          Cell["Gaussian residual variance, when applicable.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData[
+            "\"ResidualParameterEstimates\""], "TableText"], 
+          Cell[
+           "Estimated residual correlation and variance-function parameters."\
+, "TableText"]}}, GridBoxAlignment -> {"Columns" -> {{Left}}}]], 
+      "2ColumnTableMod"], Cell["Predictions and residuals", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"PopulationPredictedResponse\""], "TableText"], 
+          Cell["Training predictions with random effects set to zero.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"ConditionalPredictedResponse\""], "TableText"], 
+          Cell["Training predictions using conditional random effects.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"MarginalPredictedResponse\""], "TableText"], 
+          Cell["Response-scale predictions integrated over random effects.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"Residuals\""], "TableText"], 
+          Cell["Conditional response residuals.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["\"PearsonResiduals\""], 
+           "TableText"], Cell["Variance-standardized residuals.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"DevianceResiduals\""], "TableText"], 
+          Cell["Signed deviance residuals when defined.", "TableText"]}}, 
+        GridBoxAlignment -> {"Columns" -> {{Left}}}]], "2ColumnTableMod"], 
+     Cell["Likelihood and diagnostics", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"LogLikelihood\""], "TableText"], 
+          Cell["Constants-inclusive maximized or approximated log \
+likelihood.", "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"AIC\""], "TableText"], 
+          Cell["Akaike information criterion.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["\"BIC\""], "TableText"], 
+          Cell["Bayesian information criterion.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["\"ConvergenceReport\""], 
+           "TableText"], Cell[
+           "Gradient, error, optimizer, mode, and tolerance diagnostics.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"Converged\""], "TableText"], 
+          Cell["True only when documented numerical gates pass.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"SingularFit\""], "TableText"], 
+          Cell["Whether a random-effect covariance lies on a rank boundary.", 
+           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"Warnings\""], "TableText"], 
+          Cell["Statistical and numerical warnings retained with the fit.", 
+           "TableText"]}}, GridBoxAlignment -> {"Columns" -> {{Left}}}]], 
+      "2ColumnTableMod"], Cell["Nonlinear model", "Notes"], 
+     Cell[BoxData[GridBox[{{Cell["      ", "ModInfo"], 
+          Cell[BoxData["\"ModelExpression\""], "TableText"], 
+          Cell["Original nonlinear Wolfram expression.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["\"ParameterSymbols\""], 
+           "TableText"], Cell["Ordered nonlinear parameters.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData[
+            "\"ConditionalParameterValues\""], "TableText"], 
+          Cell["Observation-level parameter values after random effects.", 
+           "TableText"]}}, GridBoxAlignment -> {"Columns" -> {{Left}}}]], 
+      "2ColumnTableMod"]}, Open]], 
+  Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
+     Cell[TextData[{ButtonBox["MixedEffectsModelFit", BaseStyle -> "Link", 
+         ButtonData -> "paclet:MMAMixedEffects/ref/MixedEffectsModelFit"], 
+        Cell[TextData[StyleBox[" \[FilledVerySmallSquare] ", 
+           "InlineSeparator"]]], ButtonBox["GeneralizedMixedEffectsModelFit", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/GeneralizedMixedEffectsModelFit"], 
+        Cell[TextData[StyleBox[" \[FilledVerySmallSquare] ", 
+           "InlineSeparator"]]], ButtonBox["MixedEffectsModel", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/MixedEffectsModel"], 
+        Cell[TextData[StyleBox[" \[FilledVerySmallSquare] ", 
+           "InlineSeparator"]]], ButtonBox["NestedGrouping", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/NestedGrouping"]}], "SeeAlso"]}, 
+    Open]], Cell[CellGroupData[{Cell["Tech Notes", "TechNotesSection"], 
+     Cell[TextData[{ButtonBox["Mixed-Effects Model Theory", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/tutorial/Mixed-Effects Model Theory"]}], 
+      "Tutorials"]}, Open]], 
+  Cell[CellGroupData[{Cell["Related Guides", "MoreAboutSection"], 
+     Cell[TextData[{ButtonBox["MMA MixedEffects", BaseStyle -> "Link", 
+         ButtonData -> "paclet:MMAMixedEffects/guide/MMA MixedEffects"]}], 
+      "MoreAbout"]}, Open]], 
+  Cell[CellGroupData[{Cell["Related Links", "RelatedLinksSection"], 
+     Cell[TextData[{ButtonBox["MixedEffectsModel", BaseStyle -> "Link", 
+         ButtonData -> "paclet:MMAMixedEffects/ref/MixedEffectsModel"], 
+        Cell[TextData[StyleBox[" \[FilledVerySmallSquare] ", 
+           "InlineSeparator"]]], ButtonBox["NestedGrouping", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:MMAMixedEffects/ref/NestedGrouping"]}], "RelatedLinks"]}, 
+    Open]], Cell[CellGroupData[{Cell["Examples Initialization", 
+      "ExamplesInitializationSection"], 
+     Cell[BoxData[RowBox[{RowBox[{"Needs", "[", "\"MMAMixedEffects`\"", 
+           "]"}], ";", RowBox[{"root", "=", RowBox[
+            {RowBox[{"PacletObject", "[", "\"MMAMixedEffects\"", "]"}], "[", 
+             "\"Location\"", "]"}]}], ";", RowBox[{"raw", "=", 
+           RowBox[{"Rest", "[", RowBox[{"Import", "[", RowBox[
+                {RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{"root", 
+                       ",", "\"Examples\"", ",", "\"OrangeData.csv\""}], 
+                     "}"}], "]"}], ",", "\"CSV\""}], "]"}], "]"}]}], ";", 
+         RowBox[{"orangeData", "=", RowBox[{RowBox[{"(", RowBox[
+                {RowBox[{"{", RowBox[{RowBox[{"#1", "\[LeftDoubleBracket]", 
+                       "1", "\[RightDoubleBracket]"}], ",", RowBox[{"#1", 
+                       "\[LeftDoubleBracket]", "2", 
+                       "\[RightDoubleBracket]"}], ",", RowBox[{"#1", 
+                       "\[LeftDoubleBracket]", "3", 
+                       "\[RightDoubleBracket]"}]}], "}"}], "&"}], ")"}], 
+             "/@", "raw"}]}], ";"}]], "ExampleInitialization"]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[InterpretationBox[GridBox[
+         {{StyleBox["Examples", "PrimaryExamplesSection"], 
+           ButtonBox[RowBox[{RowBox[{"More", " ", "Examples"}], " ", 
+              "\[RightTriangle]"}], BaseStyle -> "ExtendedExamplesLink", 
+            ButtonData :> "ExtendedExamples"]}}], $Line = 0; ]], 
+      "PrimaryExamplesSection"], 
+     Cell[
+      "Fit the Orange logistic growth model with a tree-specific asymptote:", 
+      "ExampleText"], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"orangeFit", "=", RowBox[
+             {"NonlinearMixedEffectsModelFit", "[", RowBox[{"orangeData", 
+                ",", FractionBox["asym", RowBox[{"1", "+", RowBox[{"Exp", 
+                     "[", FractionBox[RowBox[{"xmid", "-", "age"}], "scal"], 
+                     "]"}]}]], ",", RowBox[{"{", RowBox[{RowBox[{"asym", 
+                      "\[Rule]", "200.`"}], ",", RowBox[{"xmid", "\[Rule]", 
+                      "725.`"}], ",", RowBox[{"scal", "\[Rule]", "350.`"}]}], 
+                  "}"}], ",", RowBox[{"{", RowBox[{RowBox[{"{", "asym", 
+                      "}"}], ",", "tree"}], "}"}], ",", RowBox[
+                 {"{", RowBox[{"age", ",", "tree"}], "}"}]}], "]"}]}]], 
+         "Input"], Cell[BoxData[StyleBox[
+           "\"MixedEffectsModel[GaussianNonlinear, Laplace, 35 \
+observations]\"", Bold, StripOnInput -> False]], "Output", 
+         GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+     Cell["", "ExampleDelimiter"], 
+     Cell["Obtain estimates and likelihood diagnostics:", "ExampleText"], 
+     Cell[CellGroupData[{Cell[BoxData[RowBox[{"orangeFit", "[", 
+            RowBox[{"{", RowBox[{"\"FixedEffects\"", ",", 
+                "\"RandomEffectCovariances\"", ",", "\"ResidualVariance\"", 
+                ",", "\"LogLikelihood\""}], "}"}], "]"}]], "Input"], 
+        Cell[BoxData[TagBox[GridBox[{{StyleBox["\"parameter\"", Bold, 
+               StripOnInput -> False], StyleBox["\"estimate\"", Bold, 
+               StripOnInput -> False]}, {"\"asym\"", "192.053165`"}, 
+             {"\"xmid\"", "727.906345`"}, {"\"scal\"", "348.073032`"}, 
+             {"\"tree variance\"", "1001.490673`"}, {"\"residual variance\"", 
+              "61.512847`"}, {"\"log likelihood\"", RowBox[{"-", 
+                "131.571885`"}]}}, GridBoxAlignment -> 
+             {"Columns" -> {{Left}}}, AutoDelete -> False, 
+            GridBoxBackground -> {"Columns" -> {{None}}, "Rows" -> {
+                GrayLevel[0.85], GrayLevel[1]}}, GridBoxFrame -> 
+             {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize -> 
+             {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], 
+           "Grid"]], "Output", GeneratedCell -> True, CellAutoOverwrite -> 
+          True]}, Open]], Cell["", "ExampleDelimiter"], 
+     Cell["Overlay the fitted population curve on the five observed tree \
+trajectories:", "ExampleText"], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Show", "[", RowBox[{RowBox[{"ListPlot", "[", 
+                "orangeByTree", "]"}], ",", RowBox[{"Plot", "[", 
+                RowBox[{RowBox[{"orangeFit", "[", RowBox[{"Association", "[", 
+                      RowBox[{RowBox[{"age", "\[Rule]", "a"}], ",", RowBox[
+                         {"tree", "\[Rule]", "\"new\""}]}], "]"}], "]"}], 
+                  ",", RowBox[{"{", RowBox[{"a", ",", "100", ",", "1650"}], 
+                    "}"}]}], "]"}]}], "]"}]], "Input"], 
+        Cell[BoxData[GraphicsBox[{{{}, InterpretationBox[{TagBox[
+                {{TagBox[{Directive[PointSize[0.012833333333333334], 
+                     AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                     Opacity[0.62]], GeometricTransformationBox[InsetBox[
+                      BoxData[FormBox[StyleBox[GraphicsBox[{EdgeForm[], 
+                          DiskBox[{0, 0}]}, PlotRangePadding -> Scaled[0.15], 
+                          FrameTicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]], LabelStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]], 
+                          TicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]]], GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}, StripOnInput -> False], 
+                        TraditionalForm]], {0., 0.}, Automatic, Offset[5]], 
+                     {{{118., 30.}}, {{484., 58.}}, {{664., 87.}}, {{1004., 
+                     115.}}, {{1231., 120.}}, {{1372., 142.}}, {{1582., 
+                     145.}}}]}, Annotation[#1, "Charting`Private`Tag#1"] & ], 
+                  TagBox[{Directive[PointSize[0.012833333333333334], 
+                     AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                     Opacity[0.62]], GeometricTransformationBox[InsetBox[
+                      BoxData[FormBox[StyleBox[GraphicsBox[{EdgeForm[], 
+                          PolygonBox[{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}]}, 
+                          PlotRangePadding -> Scaled[0.15], 
+                          FrameTicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]], LabelStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]], 
+                          TicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]]], GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}, StripOnInput -> False], 
+                        TraditionalForm]], {0., 0.}, Automatic, Offset[5]], 
+                     {{{118., 33.}}, {{484., 69.}}, {{664., 111.}}, {{1004., 
+                     156.}}, {{1231., 172.}}, {{1372., 203.}}, {{1582., 
+                     203.}}}]}, Annotation[#1, "Charting`Private`Tag#2"] & ], 
+                  TagBox[{Directive[PointSize[0.012833333333333334], 
+                     AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                     Opacity[0.62]], GeometricTransformationBox[InsetBox[
+                      BoxData[FormBox[StyleBox[GraphicsBox[{EdgeForm[], 
+                          PolygonBox[{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}]}, 
+                          FrameTicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]], LabelStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]], 
+                          TicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]]], GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}, StripOnInput -> False], 
+                        TraditionalForm]], {0., 0.}, Automatic, Offset[5]], 
+                     {{{118., 30.}}, {{484., 51.}}, {{664., 75.}}, {{1004., 
+                     108.}}, {{1231., 115.}}, {{1372., 139.}}, {{1582., 
+                     140.}}}]}, Annotation[#1, "Charting`Private`Tag#3"] & ], 
+                  TagBox[{Directive[PointSize[0.012833333333333334], 
+                     AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                     Opacity[0.62]], GeometricTransformationBox[InsetBox[
+                      BoxData[FormBox[StyleBox[GraphicsBox[{EdgeForm[], 
+                          PolygonBox[NCache[{{0, 1}, {-1, 1 - Sqrt[3]}, 
+                          {1, 1 - Sqrt[3]}}, {{0, 1}, {-1, 
+                          -0.7320508075688772}, {1, -0.7320508075688772}}]]}, 
+                          FrameTicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]], LabelStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]], 
+                          TicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]]], GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}, StripOnInput -> False], 
+                        TraditionalForm]], {0., 0.}, Automatic, Offset[5]], 
+                     {{{118., 32.}}, {{484., 62.}}, {{664., 112.}}, {{1004., 
+                     167.}}, {{1231., 179.}}, {{1372., 209.}}, {{1582., 
+                     214.}}}]}, Annotation[#1, "Charting`Private`Tag#4"] & ], 
+                  TagBox[{Directive[PointSize[0.012833333333333334], 
+                     AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                     Opacity[0.62]], GeometricTransformationBox[InsetBox[
+                      BoxData[FormBox[StyleBox[GraphicsBox[{EdgeForm[], 
+                          PolygonBox[NCache[{{0, -1}, {-1, -1 + Sqrt[3]}, 
+                          {1, -1 + Sqrt[3]}}, {{0, -1}, {-1, 
+                          0.7320508075688772}, {1, 0.7320508075688772}}]]}, 
+                          FrameTicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]], LabelStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]], 
+                          TicksStyle -> Directive[FontFamily -> 
+                          "Source Sans Pro", FontSize -> 11, GrayLevel[
+                          0.18]]], GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}, StripOnInput -> False], 
+                        TraditionalForm]], {0., 0.}, Automatic, Offset[5]], 
+                     {{{118., 30.}}, {{484., 49.}}, {{664., 81.}}, {{1004., 
+                     125.}}, {{1231., 142.}}, {{1372., 174.}}, {{1582., 
+                     177.}}}]}, Annotation[#1, 
+                     "Charting`Private`Tag#5"] & ]}}, 
+                {"WolframDynamicHighlight", <|"Label" -> {"XYLabel"}, 
+                  "Ball" -> {"IndicatedBall"}|>}], StyleBox[DynamicBox[
+                 (Charting`HighlightActionBox["DynamicHighlight", {}, 
+                    #HighlightElements, #LayoutOptions, #Meta, 
+                    Charting`HighlightActionFunction["DynamicHighlight", 
+                     {{Annotation[{Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], GeometricTransformation[Inset[
+                          Style[Graphics[{EdgeForm[], Disk[{0, 0}]}, 
+                          PlotRangePadding -> Scaled[0.15]], 
+                          GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}], {0., 0.}, Automatic, Offset[5]], 
+                          {{{118., 30.}}, {{484., 58.}}, {{664., 87.}}, 
+                          {{1004., 115.}}, {{1231., 120.}}, {{1372., 142.}}, 
+                          {{1582., 145.}}}]}, "Charting`Private`Tag#1"], 
+                       Annotation[{Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], GeometricTransformation[Inset[
+                          Style[Graphics[{EdgeForm[], Polygon[{{-1, -1}, 
+                          {1, -1}, {1, 1}, {-1, 1}}]}, PlotRangePadding -> 
+                          Scaled[0.15]], GraphicsBoxOptions -> 
+                          {DefaultBaseStyle -> Directive[PointSize[
+                          0.012833333333333334], AbsoluteThickness[2], 
+                          RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}], 
+                          {0., 0.}, Automatic, Offset[5]], {{{118., 33.}}, 
+                          {{484., 69.}}, {{664., 111.}}, {{1004., 156.}}, 
+                          {{1231., 172.}}, {{1372., 203.}}, {{1582., 
+                          203.}}}]}, "Charting`Private`Tag#2"], Annotation[
+                        {Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], GeometricTransformation[Inset[
+                          Style[Graphics[{EdgeForm[], Polygon[{{0, 1}, 
+                          {1, 0}, {0, -1}, {-1, 0}}]}], GraphicsBoxOptions -> 
+                          {DefaultBaseStyle -> Directive[PointSize[
+                          0.012833333333333334], AbsoluteThickness[2], 
+                          RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}], 
+                          {0., 0.}, Automatic, Offset[5]], {{{118., 30.}}, 
+                          {{484., 51.}}, {{664., 75.}}, {{1004., 108.}}, 
+                          {{1231., 115.}}, {{1372., 139.}}, {{1582., 
+                          140.}}}]}, "Charting`Private`Tag#3"], Annotation[
+                        {Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], GeometricTransformation[Inset[
+                          Style[Graphics[{EdgeForm[], Polygon[{{0, 1}, {-1, 
+                          1 - Sqrt[3]}, {1, 1 - Sqrt[3]}}]}], 
+                          GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}], {0., 0.}, Automatic, Offset[5]], 
+                          {{{118., 32.}}, {{484., 62.}}, {{664., 112.}}, 
+                          {{1004., 167.}}, {{1231., 179.}}, {{1372., 209.}}, 
+                          {{1582., 214.}}}]}, "Charting`Private`Tag#4"], 
+                       Annotation[{Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], GeometricTransformation[Inset[
+                          Style[Graphics[{EdgeForm[], Polygon[{{0, -1}, 
+                          {-1, -1 + Sqrt[3]}, {1, -1 + Sqrt[3]}}]}], 
+                          GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}], {0., 0.}, Automatic, Offset[5]], 
+                          {{{118., 30.}}, {{484., 49.}}, {{664., 81.}}, 
+                          {{1004., 125.}}, {{1231., 142.}}, {{1372., 174.}}, 
+                          {{1582., 177.}}}]}, "Charting`Private`Tag#5"]}}, 
+                     <|"HighlightElements" -> <|"Label" -> {"XYLabel"}, 
+                        "Ball" -> {"IndicatedBall"}|>, "LayoutOptions" -> 
+                       <|"PanelPlotLayout" -> <||>, "PlotRange" -> 
+                         {{0, 1582.}, {0, 214.}}, "Frame" -> {{False, False}, 
+                          {False, False}}, "AxesOrigin" -> {0, 0}, 
+                        "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> 
+                         {True, True}, "LabelStyle" -> {Directive[
+                          FontFamily -> "Source Sans Pro", FontSize -> 12, 
+                          GrayLevel[0.1]]}, "AspectRatio" -> GoldenRatio^
+                          (-1), "DefaultStyle" -> {Directive[PointSize[
+                          0.012833333333333334], AbsoluteThickness[2], 
+                          RGBColor[0.18, 0.45, 0.7], Opacity[0.62]], 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], Directive[PointSize[
+                          0.012833333333333334], AbsoluteThickness[2], 
+                          RGBColor[0.18, 0.45, 0.7], Opacity[0.62]], 
+                          Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]], Directive[PointSize[
+                          0.012833333333333334], AbsoluteThickness[2], 
+                          RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}, 
+                        "HighlightLabelingFunctions" -> <|
+                          "CoordinatesToolOptions" -> ({(Identity[#1] & )[
+                          #1[[1]]], (Identity[#1] & )[#1[[2]]]} & ), 
+                          "ScalingFunctions" -> {{Identity, Identity}, 
+                          {Identity, Identity}}|>, "Primitives" -> {}, 
+                        "GCFlag" -> False|>, "Meta" -> <|
+                        "DefaultHighlight" -> {"Dynamic", None}, "Index" -> 
+                         {}, "Function" -> ListPlot, "GroupHighlight" -> 
+                         False|>|>]] & )[<|"HighlightElements" -> 
+                    <|"Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+                   "LayoutOptions" -> <|"PanelPlotLayout" -> <||>, 
+                     "PlotRange" -> {{0, 1582.}, {0, 214.}}, "Frame" -> 
+                      {{False, False}, {False, False}}, "AxesOrigin" -> 
+                      {0, 0}, "ImageSize" -> {360, 360/GoldenRatio}, 
+                     "Axes" -> {True, True}, "LabelStyle" -> {Directive[
+                        FontFamily -> "Source Sans Pro", FontSize -> 12, 
+                        GrayLevel[0.1]]}, "AspectRatio" -> GoldenRatio^(-1), 
+                     "DefaultStyle" -> {Directive[PointSize[
+                         0.012833333333333334], AbsoluteThickness[2], 
+                        RGBColor[0.18, 0.45, 0.7], Opacity[0.62]], Directive[
+                        PointSize[0.012833333333333334], AbsoluteThickness[
+                         2], RGBColor[0.18, 0.45, 0.7], Opacity[0.62]], 
+                       Directive[PointSize[0.012833333333333334], 
+                        AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                        Opacity[0.62]], Directive[PointSize[
+                         0.012833333333333334], AbsoluteThickness[2], 
+                        RGBColor[0.18, 0.45, 0.7], Opacity[0.62]], Directive[
+                        PointSize[0.012833333333333334], AbsoluteThickness[
+                         2], RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}, 
+                     "HighlightLabelingFunctions" -> <|
+                       "CoordinatesToolOptions" -> ({(Identity[#1] & )[
+                          #1[[1]]], (Identity[#1] & )[#1[[2]]]} & ), 
+                       "ScalingFunctions" -> {{Identity, Identity}, 
+                         {Identity, Identity}}|>, "Primitives" -> {}, 
+                     "GCFlag" -> False|>, "Meta" -> <|"DefaultHighlight" -> 
+                      {"Dynamic", None}, "Index" -> {}, "Function" -> 
+                      ListPlot, "GroupHighlight" -> False|>|>]], 
+                Selectable -> False]}, Annotation[{{Annotation[
+                  {Directive[PointSize[0.012833333333333334], 
+                    AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                    Opacity[0.62]], GeometricTransformation[Inset[Style[
+                      Graphics[{EdgeForm[], Disk[{0, 0}]}, 
+                       PlotRangePadding -> Scaled[0.15]], 
+                      GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                          PointSize[0.012833333333333334], AbsoluteThickness[
+                          2], RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}], 
+                     {0., 0.}, Automatic, Offset[5]], {{{118., 30.}}, {{484., 
+                    58.}}, {{664., 87.}}, {{1004., 115.}}, {{1231., 120.}}, 
+                    {{1372., 142.}}, {{1582., 145.}}}]}, 
+                  "Charting`Private`Tag#1"], Annotation[{Directive[PointSize[
+                     0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                     0.18, 0.45, 0.7], Opacity[0.62]], 
+                   GeometricTransformation[Inset[Style[Graphics[{EdgeForm[], 
+                        Polygon[{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}]}, 
+                       PlotRangePadding -> Scaled[0.15]], 
+                      GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                          PointSize[0.012833333333333334], AbsoluteThickness[
+                          2], RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}], 
+                     {0., 0.}, Automatic, Offset[5]], {{{118., 33.}}, {{484., 
+                    69.}}, {{664., 111.}}, {{1004., 156.}}, {{1231., 172.}}, 
+                    {{1372., 203.}}, {{1582., 203.}}}]}, 
+                  "Charting`Private`Tag#2"], Annotation[{Directive[PointSize[
+                     0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                     0.18, 0.45, 0.7], Opacity[0.62]], 
+                   GeometricTransformation[Inset[Style[Graphics[{EdgeForm[], 
+                        Polygon[{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}]}], 
+                      GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                          PointSize[0.012833333333333334], AbsoluteThickness[
+                          2], RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}], 
+                     {0., 0.}, Automatic, Offset[5]], {{{118., 30.}}, {{484., 
+                    51.}}, {{664., 75.}}, {{1004., 108.}}, {{1231., 115.}}, 
+                    {{1372., 139.}}, {{1582., 140.}}}]}, 
+                  "Charting`Private`Tag#3"], Annotation[{Directive[PointSize[
+                     0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                     0.18, 0.45, 0.7], Opacity[0.62]], 
+                   GeometricTransformation[Inset[Style[Graphics[{EdgeForm[], 
+                        Polygon[{{0, 1}, {-1, 1 - Sqrt[3]}, {1, 1 - Sqrt[
+                          3]}}]}], GraphicsBoxOptions -> {DefaultBaseStyle -> 
+                         Directive[PointSize[0.012833333333333334], 
+                          AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                          Opacity[0.62]]}], {0., 0.}, Automatic, Offset[5]], 
+                    {{{118., 32.}}, {{484., 62.}}, {{664., 112.}}, {{1004., 
+                    167.}}, {{1231., 179.}}, {{1372., 209.}}, {{1582., 
+                    214.}}}]}, "Charting`Private`Tag#4"], Annotation[
+                  {Directive[PointSize[0.012833333333333334], 
+                    AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                    Opacity[0.62]], GeometricTransformation[Inset[Style[
+                      Graphics[{EdgeForm[], Polygon[{{0, -1}, {-1, -1 + 
+                          Sqrt[3]}, {1, -1 + Sqrt[3]}}]}], 
+                      GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                          PointSize[0.012833333333333334], AbsoluteThickness[
+                          2], RGBColor[0.18, 0.45, 0.7], Opacity[0.62]]}], 
+                     {0., 0.}, Automatic, Offset[5]], {{{118., 30.}}, {{484., 
+                    49.}}, {{664., 81.}}, {{1004., 125.}}, {{1231., 142.}}, 
+                    {{1372., 174.}}, {{1582., 177.}}}]}, 
+                  "Charting`Private`Tag#5"]}}, <|"HighlightElements" -> 
+                 <|"Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+                "LayoutOptions" -> <|"PanelPlotLayout" -> <||>, 
+                  "PlotRange" -> {{0, 1582.}, {0, 214.}}, "Frame" -> 
+                   {{False, False}, {False, False}}, "AxesOrigin" -> {0, 0}, 
+                  "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> 
+                   {True, True}, "LabelStyle" -> {Directive[FontFamily -> 
+                      "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]]}, 
+                  "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> 
+                   {Directive[PointSize[0.012833333333333334], 
+                     AbsoluteThickness[2], RGBColor[0.18, 0.45, 0.7], 
+                     Opacity[0.62]], Directive[PointSize[
+                      0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                      0.18, 0.45, 0.7], Opacity[0.62]], Directive[PointSize[
+                      0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                      0.18, 0.45, 0.7], Opacity[0.62]], Directive[PointSize[
+                      0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                      0.18, 0.45, 0.7], Opacity[0.62]], Directive[PointSize[
+                      0.012833333333333334], AbsoluteThickness[2], RGBColor[
+                      0.18, 0.45, 0.7], Opacity[0.62]]}, 
+                  "HighlightLabelingFunctions" -> 
+                   <|"CoordinatesToolOptions" -> ({(Identity[#1] & )[
+                        #1[[1]]], (Identity[#1] & )[#1[[2]]]} & ), 
+                    "ScalingFunctions" -> {{Identity, Identity}, {Identity, 
+                       Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+                "Meta" -> <|"DefaultHighlight" -> {"Dynamic", None}, 
+                  "Index" -> {}, "Function" -> ListPlot, "GroupHighlight" -> 
+                   False|>|>, "DynamicHighlight"]], {{}, {}}}, 
+            {InterpretationBox[{TagBox[{{{{}, {}, TagBox[{Directive[Opacity[
+                       1.], AbsoluteThickness[2], RGBColor[0.89, 0.31, 0.15], 
+                      Thickness[Large]], LineBox[{{100.00003163265306, 
+                      27.150733637749887}, {100.47541277686742, 
+                      27.18258818491829}, {100.95079392108178, 
+                      27.214473937518775}, {101.90155620951049, 
+                      27.27833912337008}, {103.80308078636793, 
+                      27.40644466664866}, {107.60612994008281, 
+                      27.66416000848653}, {115.21222824751257, 
+                      28.185635891822756}, {130.4244248623721, 
+                      29.252987649269198}, {163.40795348246087, 
+                      31.68096160628427}, {194.2057195337357, 
+                      34.09160052090276}, {224.39935566925783, 
+                      36.592317893086744}, {257.15212719514966, 
+                      39.46092963417082}, {287.7191361522275, 
+                      42.28551920770315}, {320.84528049967514, 
+                      45.50714105464355}, {353.36729493137005, 
+                      48.83084884627177}, {383.70354679425105, 
+                      52.07198211286877}, {416.5989340475018, 
+                      55.73537402875104}, {447.3085587319386, 
+                      59.28917493212416}, {477.4140535006227, 
+                      62.8914750029459}, {510.07868365967647, 
+                      66.923069228866}, {540.5575512499163, 
+                      70.78998688907829}, {573.5955542305259, 
+                      75.08281515221432}, {606.0294272953827, 
+                      79.38453080145771}, {636.2775377914255, 
+                      83.45976717638393}, {669.0847836778381, 
+                      87.9319746649957}, {699.7062669954367, 
+                      92.13878211315176}, {732.8868857034051, 
+                      96.71358784257967}, {765.4633744956209, 
+                      101.20218912716544}, {795.8541007190227, 
+                      105.36966354375508}, {828.8039623327942, 
+                      109.84778314616437}, {859.5680613777517, 
+                      113.9745456415878}, {889.7280305069565, 
+                      117.9547654403329}, {922.4471350265311, 
+                      122.18419015243785}, {952.9804769772917, 
+                      126.03497077272635}, {986.072954318422, 
+                      130.09067113030002}, {1018.5613017437996, 
+                      133.94163883684456}, {1048.8638866003632, 
+                      137.40817218126023}, {1081.7256068472968, 
+                      141.02309800201851}, {1112.4015645254165, 
+                      144.25658597132292}, {1142.4733922877833, 
+                      147.29057735799665}, {1175.1043554405198, 
+                      150.42808046045002}, {1205.5495560244426, 
+                      153.2091500411904}, {1238.553891998735, 
+                      156.0646392723235}, {1269.3724654042135, 
+                      158.58264028164783}, {1299.5869088939392, 
+                      160.9143089449841}, {1332.3604877740347, 
+                      163.29343715474178}, {1362.9483040853163, 
+                      165.37684093213878}, {1396.0952557869675, 
+                      167.49009663956716}, {1428.638077572866, 
+                      169.42419049023857}, {1458.9951367899505, 
+                      171.10803639926988}, {1491.9113313974049, 
+                      172.80860056783135}, {1522.6417634360453, 
+                      174.28435123529363}, {1552.768065558933, 
+                      175.63162615675964}, {1585.4535030721904, 
+                      176.98802922296565}, {1615.953178016634, 
+                      178.1604927872738}, {1616.4851591158638, 
+                      178.18017698351554}, {1617.0171402150936, 
+                      178.19983545835245}, {1618.0811024135535, 
+                      178.2390753536694}, {1620.209026810473, 
+                      178.31724769521765}, {1624.4648756043123, 
+                      178.47236871860318}, {1632.9765731919906, 
+                      178.7777650539214}, {1633.5085542912204, 
+                      178.79663972869164}, {1634.0405353904503, 
+                      178.81548955491286}, {1635.1044975889101, 
+                      178.85311476995668}, {1637.2324219858297, 
+                      178.92806820743826}, {1641.4882707796687, 
+                      179.0767931565384}, {1642.0202518788985, 
+                      179.09527349482866}, {1642.5522329781284, 
+                      179.11372941599237}, {1643.6161951765882, 
+                      179.15056811431398}, {1645.7441195735078, 
+                      179.2239536857629}, {1646.2761006727378, 
+                      179.24223943796753}, {1646.8080817719676, 
+                      179.2605009874264}, {1647.8720439704275, 
+                      179.2969515850273}, {1648.4040250696573, 
+                      179.3151406865936}, {1648.9360061688872, 
+                      179.33330569226263}, {1649.4679872681172, 
+                      179.35144662871056}, {1649.999968367347, 
+                      179.3695635225989}}]}, Annotation[#1, 
+                      "Charting`Private`Tag#1"] & ]}}, {}}, 
+                {"WolframDynamicHighlight", <|"Label" -> {"XYLabel"}, 
+                  "Ball" -> {"InterpolatedBall"}|>}], StyleBox[DynamicBox[
+                 (Charting`HighlightActionBox["DynamicHighlight", {}, 
+                    #HighlightElements, #LayoutOptions, #Meta, 
+                    Charting`HighlightActionFunction["DynamicHighlight", 
+                     {{{{}, {}, Annotation[{Directive[Opacity[1.], 
+                          AbsoluteThickness[2], RGBColor[0.89, 0.31, 0.15], 
+                          Thickness[Large]], Line[{{100.00003163265306, 
+                          27.150733637749887}, {100.47541277686742, 
+                          27.18258818491829}, {100.95079392108178, 
+                          27.214473937518775}, {101.90155620951049, 
+                          27.27833912337008}, {103.80308078636793, 
+                          27.40644466664866}, {107.60612994008281, 
+                          27.66416000848653}, {115.21222824751257, 
+                          28.185635891822756}, {130.4244248623721, 
+                          29.252987649269198}, {163.40795348246087, 
+                          31.68096160628427}, {194.2057195337357, 
+                          34.09160052090276}, {224.39935566925783, 
+                          36.592317893086744}, {257.15212719514966, 
+                          39.46092963417082}, {287.7191361522275, 
+                          42.28551920770315}, {320.84528049967514, 
+                          45.50714105464355}, {353.36729493137005, 
+                          48.83084884627177}, {383.70354679425105, 
+                          52.07198211286877}, {416.5989340475018, 
+                          55.73537402875104}, {447.3085587319386, 
+                          59.28917493212416}, {477.4140535006227, 
+                          62.8914750029459}, {510.07868365967647, 
+                          66.923069228866}, {540.5575512499163, 
+                          70.78998688907829}, {573.5955542305259, 
+                          75.08281515221432}, {606.0294272953827, 
+                          79.38453080145771}, {636.2775377914255, 
+                          83.45976717638393}, {669.0847836778381, 
+                          87.9319746649957}, {699.7062669954367, 
+                          92.13878211315176}, {732.8868857034051, 
+                          96.71358784257967}, {765.4633744956209, 
+                          101.20218912716544}, {795.8541007190227, 
+                          105.36966354375508}, {828.8039623327942, 
+                          109.84778314616437}, {859.5680613777517, 
+                          113.9745456415878}, {889.7280305069565, 
+                          117.9547654403329}, {922.4471350265311, 
+                          122.18419015243785}, {952.9804769772917, 
+                          126.03497077272635}, {986.072954318422, 
+                          130.09067113030002}, {1018.5613017437996, 
+                          133.94163883684456}, {1048.8638866003632, 
+                          137.40817218126023}, {1081.7256068472968, 
+                          141.02309800201851}, {1112.4015645254165, 
+                          144.25658597132292}, {1142.4733922877833, 
+                          147.29057735799665}, {1175.1043554405198, 
+                          150.42808046045002}, {1205.5495560244426, 
+                          153.2091500411904}, {1238.553891998735, 
+                          156.0646392723235}, {1269.3724654042135, 
+                          158.58264028164783}, {1299.5869088939392, 
+                          160.9143089449841}, {1332.3604877740347, 
+                          163.29343715474178}, {1362.9483040853163, 
+                          165.37684093213878}, {1396.0952557869675, 
+                          167.49009663956716}, {1428.638077572866, 
+                          169.42419049023857}, {1458.9951367899505, 
+                          171.10803639926988}, {1491.9113313974049, 
+                          172.80860056783135}, {1522.6417634360453, 
+                          174.28435123529363}, {1552.768065558933, 
+                          175.63162615675964}, {1585.4535030721904, 
+                          176.98802922296565}, {1615.953178016634, 
+                          178.1604927872738}, {1616.4851591158638, 
+                          178.18017698351554}, {1617.0171402150936, 
+                          178.19983545835245}, {1618.0811024135535, 
+                          178.2390753536694}, {1620.209026810473, 
+                          178.31724769521765}, {1624.4648756043123, 
+                          178.47236871860318}, {1632.9765731919906, 
+                          178.7777650539214}, {1633.5085542912204, 
+                          178.79663972869164}, {1634.0405353904503, 
+                          178.81548955491286}, {1635.1044975889101, 
+                          178.85311476995668}, {1637.2324219858297, 
+                          178.92806820743826}, {1641.4882707796687, 
+                          179.0767931565384}, {1642.0202518788985, 
+                          179.09527349482866}, {1642.5522329781284, 
+                          179.11372941599237}, {1643.6161951765882, 
+                          179.15056811431398}, {1645.7441195735078, 
+                          179.2239536857629}, {1646.2761006727378, 
+                          179.24223943796753}, {1646.8080817719676, 
+                          179.2605009874264}, {1647.8720439704275, 
+                          179.2969515850273}, {1648.4040250696573, 
+                          179.3151406865936}, {1648.9360061688872, 
+                          179.33330569226263}, {1649.4679872681172, 
+                          179.35144662871056}, {1649.999968367347, 
+                          179.3695635225989}}]}, "Charting`Private`Tag#1"]}}, 
+                      {}}, <|"HighlightElements" -> <|"Label" -> {"XYLabel"}, 
+                        "Ball" -> {"InterpolatedBall"}|>, "LayoutOptions" -> 
+                       <|"PanelPlotLayout" -> <||>, "PlotRange" -> 
+                         {{100, 1650}, {27.150733637749887, 
+                          179.3695635225989}}, "Frame" -> {{False, False}, 
+                          {False, False}}, "AxesOrigin" -> 
+                         {100.00000000000023, 27.150733637749948}, 
+                        "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> 
+                         {True, True}, "LabelStyle" -> {Directive[
+                          FontFamily -> "Source Sans Pro", FontSize -> 12, 
+                          GrayLevel[0.1]]}, "AspectRatio" -> GoldenRatio^
+                          (-1), "DefaultStyle" -> {Directive[Opacity[1.], 
+                          AbsoluteThickness[2], RGBColor[0.89, 0.31, 0.15], 
+                          Thickness[Large]]}, "HighlightLabelingFunctions" -> 
+                         <|"CoordinatesToolOptions" -> ({(Identity[#1] & )[
+                          #1[[1]]], (Identity[#1] & )[#1[[2]]]} & ), 
+                          "ScalingFunctions" -> {{Identity, Identity}, 
+                          {Identity, Identity}}|>, "Primitives" -> {}, 
+                        "GCFlag" -> False|>, "Meta" -> <|
+                        "DefaultHighlight" -> {"Dynamic", None}, "Index" -> 
+                         {}, "Function" -> Plot, "GroupHighlight" -> 
+                         False|>|>]] & )[<|"HighlightElements" -> 
+                    <|"Label" -> {"XYLabel"}, "Ball" -> 
+                      {"InterpolatedBall"}|>, "LayoutOptions" -> 
+                    <|"PanelPlotLayout" -> <||>, "PlotRange" -> {{100, 1650}, 
+                       {27.150733637749887, 179.3695635225989}}, "Frame" -> 
+                      {{False, False}, {False, False}}, "AxesOrigin" -> 
+                      {100.00000000000023, 27.150733637749948}, 
+                     "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> 
+                      {True, True}, "LabelStyle" -> {Directive[FontFamily -> 
+                         "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]]}, 
+                     "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> 
+                      {Directive[Opacity[1.], AbsoluteThickness[2], RGBColor[
+                         0.89, 0.31, 0.15], Thickness[Large]]}, 
+                     "HighlightLabelingFunctions" -> <|
+                       "CoordinatesToolOptions" -> ({(Identity[#1] & )[
+                          #1[[1]]], (Identity[#1] & )[#1[[2]]]} & ), 
+                       "ScalingFunctions" -> {{Identity, Identity}, 
+                         {Identity, Identity}}|>, "Primitives" -> {}, 
+                     "GCFlag" -> False|>, "Meta" -> <|"DefaultHighlight" -> 
+                      {"Dynamic", None}, "Index" -> {}, "Function" -> Plot, 
+                     "GroupHighlight" -> False|>|>]], Selectable -> False]}, 
+              Annotation[{{{{}, {}, Annotation[{Directive[Opacity[1.], 
+                     AbsoluteThickness[2], RGBColor[0.89, 0.31, 0.15], 
+                     Thickness[Large]], Line[{{100.00003163265306, 
+                     27.150733637749887}, {100.47541277686742, 
+                     27.18258818491829}, {100.95079392108178, 
+                     27.214473937518775}, {101.90155620951049, 
+                     27.27833912337008}, {103.80308078636793, 
+                     27.40644466664866}, {107.60612994008281, 
+                     27.66416000848653}, {115.21222824751257, 
+                     28.185635891822756}, {130.4244248623721, 
+                     29.252987649269198}, {163.40795348246087, 
+                     31.68096160628427}, {194.2057195337357, 
+                     34.09160052090276}, {224.39935566925783, 
+                     36.592317893086744}, {257.15212719514966, 
+                     39.46092963417082}, {287.7191361522275, 
+                     42.28551920770315}, {320.84528049967514, 
+                     45.50714105464355}, {353.36729493137005, 
+                     48.83084884627177}, {383.70354679425105, 
+                     52.07198211286877}, {416.5989340475018, 
+                     55.73537402875104}, {447.3085587319386, 
+                     59.28917493212416}, {477.4140535006227, 
+                     62.8914750029459}, {510.07868365967647, 
+                     66.923069228866}, {540.5575512499163, 
+                     70.78998688907829}, {573.5955542305259, 
+                     75.08281515221432}, {606.0294272953827, 
+                     79.38453080145771}, {636.2775377914255, 
+                     83.45976717638393}, {669.0847836778381, 
+                     87.9319746649957}, {699.7062669954367, 
+                     92.13878211315176}, {732.8868857034051, 
+                     96.71358784257967}, {765.4633744956209, 
+                     101.20218912716544}, {795.8541007190227, 
+                     105.36966354375508}, {828.8039623327942, 
+                     109.84778314616437}, {859.5680613777517, 
+                     113.9745456415878}, {889.7280305069565, 
+                     117.9547654403329}, {922.4471350265311, 
+                     122.18419015243785}, {952.9804769772917, 
+                     126.03497077272635}, {986.072954318422, 
+                     130.09067113030002}, {1018.5613017437996, 
+                     133.94163883684456}, {1048.8638866003632, 
+                     137.40817218126023}, {1081.7256068472968, 
+                     141.02309800201851}, {1112.4015645254165, 
+                     144.25658597132292}, {1142.4733922877833, 
+                     147.29057735799665}, {1175.1043554405198, 
+                     150.42808046045002}, {1205.5495560244426, 
+                     153.2091500411904}, {1238.553891998735, 
+                     156.0646392723235}, {1269.3724654042135, 
+                     158.58264028164783}, {1299.5869088939392, 
+                     160.9143089449841}, {1332.3604877740347, 
+                     163.29343715474178}, {1362.9483040853163, 
+                     165.37684093213878}, {1396.0952557869675, 
+                     167.49009663956716}, {1428.638077572866, 
+                     169.42419049023857}, {1458.9951367899505, 
+                     171.10803639926988}, {1491.9113313974049, 
+                     172.80860056783135}, {1522.6417634360453, 
+                     174.28435123529363}, {1552.768065558933, 
+                     175.63162615675964}, {1585.4535030721904, 
+                     176.98802922296565}, {1615.953178016634, 
+                     178.1604927872738}, {1616.4851591158638, 
+                     178.18017698351554}, {1617.0171402150936, 
+                     178.19983545835245}, {1618.0811024135535, 
+                     178.2390753536694}, {1620.209026810473, 
+                     178.31724769521765}, {1624.4648756043123, 
+                     178.47236871860318}, {1632.9765731919906, 
+                     178.7777650539214}, {1633.5085542912204, 
+                     178.79663972869164}, {1634.0405353904503, 
+                     178.81548955491286}, {1635.1044975889101, 
+                     178.85311476995668}, {1637.2324219858297, 
+                     178.92806820743826}, {1641.4882707796687, 
+                     179.0767931565384}, {1642.0202518788985, 
+                     179.09527349482866}, {1642.5522329781284, 
+                     179.11372941599237}, {1643.6161951765882, 
+                     179.15056811431398}, {1645.7441195735078, 
+                     179.2239536857629}, {1646.2761006727378, 
+                     179.24223943796753}, {1646.8080817719676, 
+                     179.2605009874264}, {1647.8720439704275, 
+                     179.2969515850273}, {1648.4040250696573, 
+                     179.3151406865936}, {1648.9360061688872, 
+                     179.33330569226263}, {1649.4679872681172, 
+                     179.35144662871056}, {1649.999968367347, 
+                     179.3695635225989}}]}, "Charting`Private`Tag#1"]}}, {}}, 
+               <|"HighlightElements" -> <|"Label" -> {"XYLabel"}, "Ball" -> 
+                   {"InterpolatedBall"}|>, "LayoutOptions" -> 
+                 <|"PanelPlotLayout" -> <||>, "PlotRange" -> {{100, 1650}, 
+                    {27.150733637749887, 179.3695635225989}}, "Frame" -> 
+                   {{False, False}, {False, False}}, "AxesOrigin" -> 
+                   {100.00000000000023, 27.150733637749948}, "ImageSize" -> 
+                   {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+                  "LabelStyle" -> {Directive[FontFamily -> "Source Sans Pro", 
+                     FontSize -> 12, GrayLevel[0.1]]}, "AspectRatio" -> 
+                   GoldenRatio^(-1), "DefaultStyle" -> {Directive[Opacity[
+                      1.], AbsoluteThickness[2], RGBColor[0.89, 0.31, 0.15], 
+                     Thickness[Large]]}, "HighlightLabelingFunctions" -> 
+                   <|"CoordinatesToolOptions" -> ({(Identity[#1] & )[
+                        #1[[1]]], (Identity[#1] & )[#1[[2]]]} & ), 
+                    "ScalingFunctions" -> {{Identity, Identity}, {Identity, 
+                       Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+                "Meta" -> <|"DefaultHighlight" -> {"Dynamic", None}, 
+                  "Index" -> {}, "Function" -> Plot, "GroupHighlight" -> 
+                   False|>|>, "DynamicHighlight"]]}}, {Frame -> True, 
+            FrameLabel -> {FormBox["\"age (days)\"", TraditionalForm], 
+              FormBox["\"circumference (mm)\"", TraditionalForm]}, 
+            PlotRange -> All, PlotTheme -> "Scientific", ImageSize -> 520, 
+            DisplayFunction -> Identity, DisplayFunction -> Identity, 
+            PlotInteractivity :> True, DefaultBaseStyle -> {"PlotGraphics", 
+              "Graphics"}, DisplayFunction -> Identity, PlotInteractivity :> 
+             True, DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, 
+            AspectRatio -> NCache[GoldenRatio^(-1), 0.6180339887498948], 
+            Axes -> {True, True}, AxesLabel -> {None, None}, 
+            AxesOrigin -> {0, 0}, DisplayFunction :> Identity, 
+            Frame -> {{False, False}, {False, False}}, FrameLabel -> 
+             {{None, None}, {None, None}}, FrameTicks -> 
+             {{Automatic, Automatic}, {Automatic, Automatic}}, 
+            GridLines -> {None, None}, GridLinesStyle -> 
+             Directive[GrayLevel[0.5, 0.4]], Method -> 
+             {"AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> 
+               Automatic, "DefaultGraphicsInteraction" -> {"Version" -> 1.2, 
+                "TrackMousePosition" -> {True, False}, "Effects" -> 
+                 {"Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> 
+                   {"ratio" -> 2}, "Droplines" -> {"freeformCursorMode" -> 
+                     True, "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+              "DefaultMeshStyle" -> AbsolutePointSize[6], 
+              "DefaultPlotStyle" -> {Directive[RGBColor[0.24, 0.6, 0.8], 
+                 AbsoluteThickness[2]], Directive[RGBColor[0.95, 0.627, 
+                  0.1425], AbsoluteThickness[2]], Directive[RGBColor[0.455, 
+                  0.7, 0.21], AbsoluteThickness[2]], Directive[RGBColor[
+                  0.922526, 0.385626, 0.209179], AbsoluteThickness[2]], 
+                Directive[RGBColor[0.578, 0.51, 0.85], AbsoluteThickness[2]], 
+                Directive[RGBColor[0.772079, 0.431554, 0.102387], 
+                 AbsoluteThickness[2]], Directive[RGBColor[0., 0.6, 0.6], 
+                 AbsoluteThickness[2]], Directive[RGBColor[0.9, 0.36, 0.684], 
+                 AbsoluteThickness[2]], Directive[RGBColor[0.56, 0.7, 0.], 
+                 AbsoluteThickness[2]], Directive[RGBColor[0.9, 0.54, 0.], 
+                 AbsoluteThickness[2]], Directive[RGBColor[0.585, 0.5976, 
+                  0.9], AbsoluteThickness[2]], Directive[RGBColor[0.9, 0.45, 
+                  0.45], AbsoluteThickness[2]], Directive[RGBColor[
+                  0.7632186717367254, 0.8174402144034898, 0.], 
+                 AbsoluteThickness[2]], Directive[RGBColor[
+                  0.8554632469481959, 0.24885384718327969, 
+                  0.8334053873948551], AbsoluteThickness[2]], Directive[
+                 RGBColor[0.032972823413648836, 0.7396719749139476, 
+                  0.534700104525218], AbsoluteThickness[2]]}, 
+              "DomainPadding" -> Scaled[0.02], "PointSizeFunction" -> 
+               "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+              "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
+               Automatic, "HighlightStyle" -> Automatic, 
+              "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
+               "CurrentPoint", "HighlightStyle" -> Automatic, 
+              "OptimizePlotMarkers" -> True, "CoordinatesToolOptions" -> {
+                "DisplayFunction" -> ({(Identity[#1] & )[#1[[1]]], 
+                   (Identity[#1] & )[#1[[2]]]} & ), "CopiedValueFunction" -> 
+                 ({(Identity[#1] & )[#1[[1]]], (Identity[#1] & )[
+                    #1[[2]]]} & )}}, PlotInteractivity :> True, 
+            PlotRange -> {{0, 1582.}, {0, 214.}}, PlotRangeClipping -> True, 
+            PlotRangePadding -> {{Scaled[0.02], Scaled[0.02]}, 
+              {Scaled[0.02], Scaled[0.05]}}, Ticks -> {Automatic, Automatic}, 
+            PlotInteractivity :> True}, FrameTicksStyle -> 
+            Directive[FontFamily -> "Source Sans Pro", FontSize -> 11, 
+             GrayLevel[0.18]], LabelStyle -> Directive[FontFamily -> 
+              "Source Sans Pro", FontSize -> 12, GrayLevel[0.1]], 
+           TicksStyle -> Directive[FontFamily -> "Source Sans Pro", 
+             FontSize -> 11, GrayLevel[0.18]]]], "Output", 
+         GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]]}, Open]], 
+  Cell[CellGroupData[{Cell["More Examples", "ExtendedExamplesSection", 
+      CellTags -> "ExtendedExamples"], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["Scope", 
+            "ExampleSection"], $Line = 0; ]], "ExampleSection"], 
+        Cell["Fit asymptotic Loblolly growth:", "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   RowBox[{"asym", "+", RowBox[{RowBox[{"(", RowBox[{"r0", 
+                          "-", "asym"}], ")"}], " ", RowBox[{"Exp", "[", 
+                         RowBox[{RowBox[{"-", RowBox[{"Exp", "[", "lrc", 
+                          "]"}]}], " ", "age"}], "]"}]}]}], ",", RowBox[
+                    {"{", RowBox[{RowBox[{"asym", "\[Rule]", "100.`"}], ",", 
+                       RowBox[{"r0", "\[Rule]", RowBox[{"-", "8.`"}]}], ",", 
+                       RowBox[{"lrc", "\[Rule]", RowBox[{"-", "3.`"}]}]}], 
+                     "}"}], ",", RowBox[{"{", RowBox[{RowBox[{"{", "asym", 
+                         "}"}], ",", "seed"}], "}"}], ",", RowBox[
+                    {"{", RowBox[{"age", ",", "seed"}], "}"}]}], "]"}]}]], 
+            "Input"], Cell[BoxData[StyleBox[
+              "\"An nlmer-style model without formula syntax.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], 
+        Cell["Vary two correlated nonlinear parameters:", "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   RowBox[{"asym", " ", RowBox[{"(", RowBox[{"1", "-", 
+                         RowBox[{"Exp", "[", RowBox[{RowBox[{"-", "rate"}], 
+                          " ", "time"}], "]"}]}], ")"}]}], ",", RowBox[
+                    {"{", RowBox[{RowBox[{"asym", "\[Rule]", "100.`"}], ",", 
+                       RowBox[{"rate", "\[Rule]", "0.4`"}]}], "}"}], ",", 
+                   RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"asym", ",", 
+                          "rate"}], "}"}], ",", "subject"}], "}"}], ",", 
+                   RowBox[{"{", RowBox[{"time", ",", "subject"}], "}"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox[
+              "\"A 2 by 2 random-parameter covariance.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Use nested nonlinear effects:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   RowBox[{"asym", " ", RowBox[{"(", RowBox[{"1", "-", 
+                         RowBox[{"Exp", "[", RowBox[{RowBox[{"-", "rate"}], 
+                          " ", "time"}], "]"}]}], ")"}]}], ",", RowBox[
+                    {"{", RowBox[{RowBox[{"asym", "\[Rule]", "100.`"}], ",", 
+                       RowBox[{"rate", "\[Rule]", "0.4`"}]}], "}"}], ",", 
+                   RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", 
+                          "asym", "}"}], ",", "site"}], "}"}], ",", RowBox[
+                        {"{", RowBox[{RowBox[{"{", "asym", "}"}], ",", 
+                          RowBox[{"NestedGrouping", "[", RowBox[{"site", ",", 
+                          "subject"}], "]"}]}], "}"}]}], "}"}], ",", 
+                   RowBox[{"{", RowBox[{"time", ",", "site", ",", 
+                       "subject"}], "}"}]}], "]"}]}]], "Input"], 
+           Cell[BoxData[StyleBox[
+              "\"Site and subject-within-site parameter offsets.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Use AR(1) residual errors:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   "model", ",", "starts", ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "asym", "}"}], ",", "subject"}], "}"}], 
+                   ",", RowBox[{"{", RowBox[{"time", ",", "subject"}], "}"}], 
+                   ",", RowBox[{"ResidualGrouping", "\[Rule]", "subject"}], 
+                   ",", RowBox[{"ResidualCovariate", "\[Rule]", "time"}], 
+                   ",", RowBox[{"ResidualCorrelation", "\[Rule]", RowBox[
+                      {"Association", "[", RowBox[{RowBox[{"\"Type\"", 
+                          "\[Rule]", "\"AR1\""}], ",", RowBox[{"\"Phi\"", 
+                          "\[Rule]", "Automatic"}]}], "]"}]}]}], "]"}]}]], 
+            "Input"], Cell[BoxData[StyleBox["\"Random effects and serial \
+residual correlation are estimated jointly.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Use a power variance function:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   "model", ",", "starts", ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "asym", "}"}], ",", "subject"}], "}"}], 
+                   ",", RowBox[{"{", RowBox[{"time", ",", "subject"}], "}"}], 
+                   ",", RowBox[{"VarianceCovariate", "\[Rule]", "time"}], 
+                   ",", RowBox[{"VarianceFunction", "\[Rule]", RowBox[
+                      {"Association", "[", RowBox[{RowBox[{"\"Type\"", 
+                          "\[Rule]", "\"Power\""}], ",", RowBox[{"\"Power\"", 
+                          "\[Rule]", "Automatic"}]}], "]"}]}]}], "]"}]}]], 
+            "Input"], Cell[BoxData[StyleBox[
+              "\"Heteroscedastic nonlinear fit.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]]}, Open]], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[
+           Cell["Generalizations & Extensions", "ExampleSection"], 
+           $Line = 0; ]], "ExampleSection"], 
+        Cell["Use adaptive quadrature for a small random-effect dimension:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   "model", ",", "starts", ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "asym", "}"}], ",", "subject"}], "}"}], 
+                   ",", RowBox[{"{", RowBox[{"time", ",", "subject"}], "}"}], 
+                   ",", RowBox[{"LikelihoodApproximation", "\[Rule]", 
+                     "\"AdaptiveGaussHermite\""}], ",", RowBox[
+                    {"QuadratureOrder", "\[Rule]", "9"}]}], "]"}]}]], 
+            "Input"], Cell[BoxData[StyleBox[
+              "\"Directly integrated nonlinear random effects.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Add a known baseline offset:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   "model", ",", "starts", ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "asym", "}"}], ",", "subject"}], "}"}], 
+                   ",", RowBox[{"{", RowBox[{"time", ",", "subject", ",", 
+                       "baseline"}], "}"}], ",", RowBox[
+                    {"LinearOffsetFunction", "\[Rule]", "baseline"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox[
+              "\"The offset is added to the response mean.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]]}, 
+       Open]], Cell[CellGroupData[
+       {Cell[BoxData[InterpretationBox[Cell["Options", "ExampleSection"], 
+           $Line = 0; ]], "ExampleSection"], 
+        Cell["Use multiple deterministic starts:", "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   "model", ",", "starts", ",", "random", ",", "vars", ",", 
+                   RowBox[{"OptimizationStarts", "\[Rule]", "5"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox[
+              "\"The smallest finite marginal objective is retained.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Increase conditional-mode work:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"data", ",", 
+                   "model", ",", "starts", ",", "random", ",", "vars", ",", 
+                   RowBox[{"InnerMaxIterations", "\[Rule]", "250"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox[
+              "\"Useful for strongly curved models.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]]}, Open]], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["Applications", 
+            "ExampleSection"], $Line = 0; ]], "ExampleSection"], 
+        Cell["Plot population and tree-specific growth curves:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"Show", "[", RowBox[{RowBox[{"ListPlot", "[", 
+                   "orangePoints", "]"}], ",", RowBox[{"Plot", "[", 
+                   RowBox[{RowBox[{"Evaluate", "[", "curves", "]"}], ",", 
+                     RowBox[{"{", RowBox[{"age", ",", "100", ",", "1600"}], 
+                       "}"}], ",", RowBox[{"PlotLegends", "\[Rule]", 
+                       "Automatic"}]}], "]"}]}], "]"}]], "Input"], 
+           Cell[BoxData[StyleBox[
+              "\"Partial pooling of nonlinear trajectories.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], 
+        Cell["Fit the documented CO2 asymptotic-offset uptake curve:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"co2Fit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"co2", ",", 
+                   RowBox[{"asym", " ", RowBox[{"(", RowBox[{"1", "-", 
+                         RowBox[{"Exp", "[", RowBox[{RowBox[{"-", RowBox[
+                          {"Exp", "[", "lrc", "]"}]}], " ", RowBox[{"(", 
+                          RowBox[{"conc", "-", "c0"}], ")"}]}], "]"}]}], 
+                       ")"}]}], ",", RowBox[{"{", RowBox[{RowBox[{"asym", 
+                         "\[Rule]", "30.`"}], ",", RowBox[{"lrc", "\[Rule]", 
+                         RowBox[{"-", "4.5`"}]}], ",", RowBox[{"c0", 
+                         "\[Rule]", "52.`"}]}], "}"}], ",", RowBox[
+                    {"{", RowBox[{RowBox[{"{", "asym", "}"}], ",", "plant"}], 
+                     "}"}], ",", RowBox[{"{", RowBox[{"plant", ",", "conc"}], 
+                     "}"}]}], "]"}]}]], "Input"], 
+           Cell[BoxData[StyleBox["\"Reference fixed parameters = \
+{32.506383,-4.641984,48.606460}.\"", GrayLevel[0.35], StripOnInput -> 
+               False]], "Output", GeneratedCell -> True, CellAutoOverwrite -> 
+             True]}, Open]], Cell["", "ExampleDelimiter"], 
+        Cell["Fit two-compartment Indometh pharmacokinetics with correlated \
+amplitudes:", "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"indomethFit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"indometh", 
+                   ",", RowBox[{RowBox[{"a1", " ", RowBox[{"Exp", "[", 
+                         RowBox[{RowBox[{"-", RowBox[{"Exp", "[", "lrc1", 
+                          "]"}]}], " ", "time"}], "]"}]}], "+", RowBox[
+                      {"a2", " ", RowBox[{"Exp", "[", RowBox[{RowBox[{"-", 
+                          RowBox[{"Exp", "[", "lrc2", "]"}]}], " ", "time"}], 
+                         "]"}]}]}], ",", RowBox[{"{", RowBox[{RowBox[
+                        {"a1", "\[Rule]", "3.`"}], ",", RowBox[{"lrc1", 
+                         "\[Rule]", "1.`"}], ",", RowBox[{"a2", "\[Rule]", 
+                         "0.6`"}], ",", RowBox[{"lrc2", "\[Rule]", RowBox[
+                          {"-", "1.3`"}]}]}], "}"}], ",", RowBox[{"{", 
+                     RowBox[{RowBox[{"{", RowBox[{"a1", ",", "a2"}], "}"}], 
+                       ",", "subject"}], "}"}], ",", RowBox[{"{", RowBox[
+                      {"subject", ",", "time"}], "}"}]}], "]"}]}]], "Input"], 
+           Cell[BoxData[StyleBox["\"Reference fixed parameters = \
+{2.781758,.937244,.662786,-1.021519}.\"", GrayLevel[0.35], StripOnInput -> 
+               False]], "Output", GeneratedCell -> True, CellAutoOverwrite -> 
+             True]}, Open]], Cell["", "ExampleDelimiter"], 
+        Cell["Fit the Muscle Michaelis-Menten response despite short uneven \
+groups:", "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"muscleFit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"muscle", ",", 
+                   FractionBox[RowBox[{"vm", " ", "conc"}], RowBox[{"k", "+", 
+                      "conc"}]], ",", RowBox[{"{", RowBox[{RowBox[{"vm", 
+                         "\[Rule]", "37.`"}], ",", RowBox[{"k", "\[Rule]", 
+                         "1.75`"}]}], "}"}], ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "vm", "}"}], ",", "strip"}], "}"}], ",", 
+                   RowBox[{"{", RowBox[{"strip", ",", "conc"}], "}"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox[
+              "\"Reference fixed parameters = {38.002588,1.655135}.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Fit the Theophylline oral \
+pharmacokinetic model with two random log-parameters:", "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[RowBox[{"theophFit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"theoph", ",", 
+                   FractionBox[RowBox[{"dose", " ", RowBox[{"Exp", "[", 
+                        RowBox[{"lke", "+", "lka", "-", "lcl"}], "]"}], " ", 
+                      RowBox[{"(", RowBox[{RowBox[{"Exp", "[", RowBox[
+                          {RowBox[{"-", RowBox[{"Exp", "[", "lke", "]"}]}], 
+                          " ", "time"}], "]"}], "-", RowBox[{"Exp", "[", 
+                          RowBox[{RowBox[{"-", RowBox[{"Exp", "[", "lka", 
+                          "]"}]}], " ", "time"}], "]"}]}], ")"}]}], 
+                    RowBox[{RowBox[{"Exp", "[", "lka", "]"}], "-", RowBox[
+                       {"Exp", "[", "lke", "]"}]}]], ",", RowBox[{"{", 
+                     RowBox[{RowBox[{"lke", "\[Rule]", RowBox[{"-", 
+                          "2.5`"}]}], ",", RowBox[{"lka", "\[Rule]", 
+                         "0.5`"}], ",", RowBox[{"lcl", "\[Rule]", RowBox[
+                          {"-", "3.`"}]}]}], "}"}], ",", RowBox[{"{", 
+                     RowBox[{RowBox[{"{", RowBox[{"lka", ",", "lcl"}], "}"}], 
+                       ",", "subject"}], "}"}], ",", RowBox[{"{", RowBox[
+                      {"subject", ",", "dose", ",", "time"}], "}"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox["\"Reference fixed \
+parameters = {-2.454720,.465734,-3.227234}.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], Cell["Exercise a genuine zero-variance \
+boundary with the DNase logistic model:", "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[RowBox[{"dnaseFit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"dnase", ",", 
+                   FractionBox["asym", RowBox[{"1", "+", RowBox[{"Exp", "[", 
+                        FractionBox[RowBox[{"xmid", "-", "conc"}], "scal"], 
+                        "]"}]}]], ",", RowBox[{"{", RowBox[{RowBox[{"asym", 
+                         "\[Rule]", "2.3`"}], ",", RowBox[{"xmid", "\[Rule]", 
+                         "1.5`"}], ",", RowBox[{"scal", "\[Rule]", 
+                         "0.5`"}]}], "}"}], ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "asym", "}"}], ",", "run"}], "}"}], ",", 
+                   RowBox[{"{", RowBox[{"run", ",", "conc"}], "}"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox["\"nlme estimates \
+the Run variance at 1.60*10^-11; a singular fit is scientifically valid \
+here.\"", GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], 
+        Cell["Pool 50 individual ChickWeight growth curves:", "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[RowBox[{"chickFit", "=", RowBox[
+                {"NonlinearMixedEffectsModelFit", "[", RowBox[{"chick", ",", 
+                   FractionBox["asym", RowBox[{"1", "+", RowBox[{"Exp", "[", 
+                        FractionBox[RowBox[{"xmid", "-", "time"}], "scal"], 
+                        "]"}]}]], ",", RowBox[{"{", RowBox[{RowBox[{"asym", 
+                         "\[Rule]", "250.`"}], ",", RowBox[{"xmid", 
+                         "\[Rule]", "12.`"}], ",", RowBox[{"scal", "\[Rule]", 
+                         "4.`"}]}], "}"}], ",", RowBox[{"{", RowBox[
+                      {RowBox[{"{", "asym", "}"}], ",", "chick"}], "}"}], 
+                   ",", RowBox[{"{", RowBox[{"chick", ",", "time"}], "}"}]}], 
+                 "]"}]}]], "Input"], Cell[BoxData[StyleBox["\"Reference fixed \
+parameters = {297.959340,14.210442,7.115853}.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]]}, Open]], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[
+           Cell["Properties & Relations", "ExampleSection"], $Line = 0; ]], 
+         "ExampleSection"], 
+        Cell["Compare population, conditional, and marginal curves:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "[", RowBox[{"{", RowBox[
+                  {"\"PopulationPredictedResponse\"", ",", 
+                   "\"ConditionalPredictedResponse\"", ",", 
+                   "\"MarginalPredictedResponse\""}], "}"}], "]"}]], 
+            "Input"], Cell[BoxData[StyleBox[
+              "\"Three distinct nonlinear prediction targets.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]]}, 
+       Open]], Cell[CellGroupData[
+       {Cell[BoxData[InterpretationBox[Cell["Possible Issues", 
+            "ExampleSection"], $Line = 0; ]], "ExampleSection"], 
+        Cell[
+         "Diagnose weak parameter identification or a relaxed inner solve:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"fit", "[", RowBox[{"{", RowBox[
+                  {"\"FixedEffectCovariance\"", ",", "\"ConvergenceReport\"", 
+                   ",", "\"Warnings\""}], "}"}], "]"}]], "Input"], 
+           Cell[BoxData[StyleBox["\"Curvature, conditional-mode, and \
+outer-optimization diagnostics.\"", GrayLevel[0.35], StripOnInput -> False]], 
+            "Output", GeneratedCell -> True, CellAutoOverwrite -> True]}, 
+          Open]], Cell["", "ExampleDelimiter"], 
+        Cell[
+         "Check a model for nonsmooth symbolic structure before fitting:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"FreeQ", "[", RowBox[{"model", ",", 
+                 RowBox[{"Alternatives", "[", RowBox[{"Abs", "|", "Clip", 
+                     "|", "UnitStep", "|", "Sign", "|", "Floor", "|", 
+                     "Ceiling"}], "]"}]}], "]"}]], "Input"], 
+           Cell[BoxData[StyleBox["\"Use a twice-differentiable scientific \
+model when symbolic second derivatives are required.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]], 
+        Cell["", "ExampleDelimiter"], 
+        Cell["Keep adaptive quadrature within its explicit tensor budget:", 
+         "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"NonlinearMixedEffectsModelFit", "[", RowBox[
+                {"data", ",", "model", ",", "starts", ",", "random", ",", 
+                 "vars", ",", RowBox[{"LikelihoodApproximation", "\[Rule]", 
+                   "\"AdaptiveGaussHermite\""}], ",", RowBox[
+                  {"QuadratureOrder", "\[Rule]", "9"}], ",", RowBox[
+                  {"MaxQuadraturePoints", "\[Rule]", "200000"}]}], "]"}]], 
+            "Input"], Cell[BoxData[StyleBox["\"Large connected random-effect \
+dimensions fail rather than silently reverting to Laplace.\"", 
+              GrayLevel[0.35], StripOnInput -> False]], "Output", 
+            GeneratedCell -> True, CellAutoOverwrite -> True]}, Open]]}, 
+       Open]], Cell[CellGroupData[
+       {Cell[BoxData[InterpretationBox[Cell["Neat Examples", 
+            "ExampleSection"], $Line = 0; ]], "ExampleSection"], 
+        Cell["Animate shrinkage of individual growth curves toward the \
+population curve:", "ExampleText"], Cell[CellGroupData[
+          {Cell[BoxData[RowBox[{"ListAnimate", "[", "growthFrames", "]"}]], 
+            "Input"], Cell[BoxData[StyleBox[
+              "\"A nonlinear partial-pooling animation.\"", GrayLevel[0.35], 
+              StripOnInput -> False]], "Output", GeneratedCell -> True, 
+            CellAutoOverwrite -> True]}, Open]]}, Open]]}, Open]]}, 
+ WindowTitle -> "NonlinearMixedEffectsModelFit", Saveable -> True, 
+ TaggingRules -> <|"Paclet" -> "MMAMixedEffects"|>, CellContext -> "Global`", 
+ StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
+   "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]]

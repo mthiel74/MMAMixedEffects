@@ -1,0 +1,9 @@
+"Example","Quantity","Name","Value","Method","Converged"
+"sleepstudy-satterthwaite","DegreesOfFreedom","Days",16.999999999999776,"Satterthwaite",TRUE
+"sleepstudy-satterthwaite","Statistic","Days",6.771480452597106,"Satterthwaite",TRUE
+"sleepstudy-satterthwaite","PValue","Days",3.2638143305785405*^-6,"Satterthwaite",TRUE
+"sleepstudy-kenward-roger","NumeratorDegreesOfFreedom","Days",1.,"KenwardRoger",TRUE
+"sleepstudy-kenward-roger","DegreesOfFreedom","Days",16.999999999999847,"KenwardRoger",TRUE
+"sleepstudy-kenward-roger","Statistic","Days",45.85294751990473,"KenwardRoger",TRUE
+"sleepstudy-kenward-roger","PValue","Days",3.2638143305785405*^-6,"KenwardRoger",TRUE
+"sleepstudy-kenward-roger","FScaling","Days",1.,"KenwardRoger",TRUE

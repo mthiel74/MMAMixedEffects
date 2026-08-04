@@ -1,0 +1,21 @@
+(* Rebuild all evaluated notebook and PDF release artifacts in one kernel. *)
+Quiet[CloseKernels[]];
+Unprotect[$ProcessorCount]; $ProcessorCount = 1; Protect[$ProcessorCount];
+SetSystemOptions["ParallelOptions" -> "ParallelThreadNumber" -> 1];
+packageRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
+Get[FileNameJoin[{packageRoot, "Documentation", "BuildDocumentation.wls"}]];
+Remove["Global`*"];
+packageRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
+Get[FileNameJoin[{packageRoot, "Release", "BuildInProductDocumentation.wls"}]];
+Remove["Global`*"];
+packageRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
+Get[FileNameJoin[{packageRoot, "Demo", "BuildDemoNotebook.wls"}]];
+Remove["Global`*"];
+packageRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
+Get[FileNameJoin[{packageRoot, "Community", "BuildCommunityPost.wls"}]];
+Remove["Global`*"];
+packageRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
+Get[FileNameJoin[{packageRoot, "Release", "BuildPaclet.wls"}]];
+Remove["Global`*"];
+packageRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
+Get[FileNameJoin[{packageRoot, "Release", "BuildPDFs.wls"}]];

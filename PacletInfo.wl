@@ -1,0 +1,12 @@
+PacletObject[<|
+  "Name" -> "MMAMixedEffects",
+  "Version" -> "1.2.1",
+  "WolframVersion" -> "13.0+",
+  "Description" -> "Native Gaussian, generalized, and nonlinear mixed-effects models for Wolfram Language",
+  "Creator" -> "Marco Thiel",
+  "License" -> "MIT",
+  "Extensions" -> {
+    {"Kernel", "Root" -> "Kernel", "Context" -> {"MMAMixedEffects`"}},
+    {"Documentation", "Language" -> "English"}
+  }
+|>]

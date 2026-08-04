@@ -1,0 +1,855 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     33795,        846]
+NotebookOptionsPosition[     28028,        738]
+NotebookOutlinePosition[     30066,        788]
+CellTagsIndexPosition[     30023,        785]
+WindowTitle->NestedGrouping
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[GridBox[{
+   {GridBox[{
+      {
+       ItemBox[Cell[BoxData[
+         RowBox[{
+          TemplateBox[{12},
+           "Spacer1"], Cell["M M A MIXED EFFECTS SYMBOL", "PacletNameCell",
+           TextAlignment->Center,ExpressionUUID->
+           "915ec67b-12ab-4740-a46e-a5fc83a9658c"], 
+          TemplateBox[{8},
+           "Spacer1"]}]],
+         TextAlignment->Center,ExpressionUUID->
+         "7497b57d-57b6-4a84-8ecb-aba796843ce0"],
+        Background->LightDarkSwitched[
+          RGBColor[0.490196, 0.576471, 0.690196]],
+        ItemSize->Full], ""}
+     },
+     GridBoxAlignment->{"Rows" -> {{Center}}},
+     GridBoxItemSize->{"Columns" -> {Full, 
+         Scaled[0.02]}, "Rows" -> {{2.5}}}], Cell[TextData[{
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "See Also",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "e22e0655-a58d-4316-98ed-af0e9029e5a0"]
+         }],ExpressionUUID->"31658623-3301-4f16-88d1-ccd90bac223e"],
+         StripOnInput->False],{
+        StyleBox[
+          "\"MixedEffectsModelFit\"", "SeeAlsoRelated", StripOnInput -> 
+           False] :> Documentation`HelpLookup[
+          "paclet:MMAMixedEffects/ref/MixedEffectsModelFit"], 
+         StyleBox[
+          "\"GeneralizedMixedEffectsModelFit\"", "SeeAlsoRelated", 
+           StripOnInput -> False] :> 
+         Documentation`HelpLookup[
+          "paclet:MMAMixedEffects/ref/GeneralizedMixedEffectsModelFit"], 
+         StyleBox[
+          "\"NonlinearMixedEffectsModelFit\"", "SeeAlsoRelated", StripOnInput -> 
+           False] :> Documentation`HelpLookup[
+          "paclet:MMAMixedEffects/ref/NonlinearMixedEffectsModelFit"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"SeeAlso"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "e0a02f92-a5b8-4f56-9e4a-8c00225179d3"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "Related Guides",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "65c9af87-4d95-472f-bf99-8769f948617f"]
+         }],ExpressionUUID->"dfb1ad67-e80f-48a7-8aec-91f61c8bb4dc"],
+         StripOnInput->False],{
+        "\"MMA MixedEffects\"" :> 
+         Documentation`HelpLookup[
+          "paclet:MMAMixedEffects/guide/MMA MixedEffects"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"MoreAbout"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "39d5853b-951d-4c12-bf8c-5868dd93559c"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "Tech Notes",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "7826661a-f255-4214-acc3-8f874289024c"]
+         }],ExpressionUUID->"b7c962b7-896e-4466-a635-4f049fab189d"],
+         StripOnInput->False],{
+        "\"Mixed-Effects Model Theory\"" :> 
+         Documentation`HelpLookup[
+          "paclet:MMAMixedEffects/tutorial/Mixed-Effects Model Theory"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"Tutorials"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "9fa44963-0301-4a39-8715-d3c17f2969d7"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "URL",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "2a6edf5f-b099-440f-93ed-943b4f433576"]
+         }],ExpressionUUID->"4a3cdda0-4f19-44a7-97e5-1ae07299a7c7"],
+         StripOnInput->False],{
+        "\"MMAMixedEffects/ref/NestedGrouping\"" :> None, 
+         "\"Copy Wolfram Documentation Center URL\"" :> 
+         CopyToClipboard["MMAMixedEffects/ref/NestedGrouping"], Delimiter, 
+         "\"Copy web URL\"" :> 
+         Module[{DocumentationSearch`Private`nb$}, 
+           DocumentationSearch`Private`nb$ = 
+            NotebookPut[
+             Notebook[{
+               Cell[BoxData[
+                 MakeBoxes[
+                  Hyperlink[
+                   "http://reference.wolfram.com/language/MMAMixedEffects/ref/\
+NestedGrouping.html"], StandardForm]], "Input", TextClipboardType -> 
+                 "PlainText"]}, Visible -> False]]; 
+           SelectionMove[DocumentationSearch`Private`nb$, All, Notebook]; 
+           FrontEndTokenExecute[DocumentationSearch`Private`nb$, "Copy"]; 
+           NotebookClose[DocumentationSearch`Private`nb$]; Null], 
+         "\"Go to web URL\"" :> 
+         FrontEndExecute[{
+           NotebookLocate[{
+             URL[If[TrueQ[False], 
+                 "http://reference.wolfram.com/system-modeler/", 
+                 "http://reference.wolfram.com/language/"] <> 
+               "MMAMixedEffects/ref/NestedGrouping" <> ".html"], None}]}]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"URLMenu"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "ee9060ff-1ad7-478f-99a2-f1f3a2121d1d"]
+    }], "AnchorBar",
+     CacheGraphics->False,ExpressionUUID->
+     "7e24e39b-6e45-4ca3-9f26-95143684959a"]}
+  }]], "AnchorBarGrid",
+ CellID->1,ExpressionUUID->"41bf3db1-ad50-40b7-940b-f42f0f62477d"],
+
+Cell["MMAMixedEffects`", "ContextNameCell",ExpressionUUID->"63bdd29d-d108-4ec1-aa7b-2ead618517bf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[GridBox[{
+   {Cell[TextData[{
+     Cell[
+     "NestedGrouping", "ObjectName",ExpressionUUID->
+      "f1737254-4d0e-42f1-b9ed-0bc0703505a8"],
+     Cell[BoxData[
+      TemplateBox[{8},
+       "Spacer1"]],ExpressionUUID->"3e77ed0e-7f26-40fa-85f2-2ef93dc62678"],
+     Cell[BoxData[
+     ""], "ObjectNameTranslation",ExpressionUUID->
+      "8cc47f8c-5490-415d-be70-a03c593db320"]
+    }],ExpressionUUID->"ffeb8b53-fdb7-476a-9943-dc33710e2b1d"], 
+    "\[SpanFromLeft]"}
+  }]], "ObjectNameGrid",ExpressionUUID->"12e5c357-658b-4086-8b0c-\
+b97d52f1e6a0"],
+
+Cell[BoxData[GridBox[{
+   {"", Cell[TextData[{
+     Cell[BoxData[
+      StyleBox[
+       RowBox[{"NestedGrouping", "[", 
+        RowBox[{"g1", ",", "g2", ",", "..."}], "]"}],
+       FontFamily->"Source Code Pro"]], "InlineFormula",
+      FontFamily->"Source Sans Pro",ExpressionUUID->
+      "e4497ee3-7cf7-4071-8fd8-d2ab4f2ab3fb"],
+     " \[LineSeparator]",
+     "forms an ordered composite level from two or more grouping variables."
+    }],ExpressionUUID->"c8e0a69e-c208-4b64-98ac-58064a84c921"]}
+  }]], "Usage",ExpressionUUID->"3e568bc5-89eb-4b43-8aa6-f02992e3d4df"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[Cell[BoxData[Cell[TextData[{
+  Cell[BoxData[
+   DynamicBox[ToBoxes[
+     If[CurrentValue[
+        EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], 
+      Rotate[
+       Style[
+        Graphics[{
+          Thickness[0.18], 
+          RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+          Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+         PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+        0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]],
+    ImageSizeCache->{
+     13.600000000000001`, {-0.1685058593749993, 13.768505859375}}]],
+   ExpressionUUID->"136d44f4-563b-42e6-9aa5-21dc6407caba"],
+  Cell[BoxData[
+   TemplateBox[{1},
+    "Spacer1"]],ExpressionUUID->"333e5324-9866-42f7-a33b-8d6362335014"],
+  "Details and Options"
+ }], "NotesFrameText",ExpressionUUID->
+  "7ab0de31-cf8d-4f1a-b6ab-fd8d1b2d325d"]],ExpressionUUID->"b4d77704-1f36-\
+4650-b7c8-1ab0edfe037b"]], "NotesSection",
+ ShowGroupOpener->"Thumbnail",
+ WholeCellGroupOpener->True,
+ CellGroupingRules->{"SectionGrouping", 50},
+ CacheGraphics->False,
+ CellID->177744764,ExpressionUUID->"c5bd7ebd-04b3-4185-9653-06b2d84f2938"],
+
+Cell["constructs an explicit composite grouping level.", "Notes",ExpressionUUID->"5b9453a6-72d3-4a8b-87ff-0b8cc88bd40f"],
+
+Cell["NestedGrouping is inert until row values are substituted.", "Notes",ExpressionUUID->"d2f3c2a0-01d7-42e0-8d14-5453e9b7382a"],
+
+Cell["\<\
+To model classrooms nested within schools, include a school random structure \
+and a NestedGrouping[school,classroom] structure.\
+\>", "Notes",ExpressionUUID->"a1a2b1d1-4e67-4e26-ac44-d553f194c31f"],
+
+Cell["\<\
+Argument order is significant and every constituent value must be supplied \
+during prediction.\
+\>", "Notes",ExpressionUUID->"559db50c-9e8b-4af3-b082-90853f5e68b2"],
+
+Cell["NestedGrouping has no options.", "Notes",ExpressionUUID->"11144493-1648-40ca-876f-c19a65d7341f"]
+}, Closed]],
+
+Cell["", "PageDelimiter",ExpressionUUID->"21bf5cce-e52d-428e-8dcf-715e59919c2c"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[
+     MatchQ[
+      CurrentValue[
+       EvaluationNotebook[], {
+       TaggingRules, "Openers", "PrimaryExamplesSection"}, Open], 
+      Alternatives[True, Open]], 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]],
+   ImageSizeCache->{
+    13.600000000000001`, {4.251494140625001, 9.348505859375}}]],
+  ExpressionUUID->"c3bdbfb8-4838-4154-bfea-9455c8251954"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"82a5022f-e027-44a7-a4cc-0357ab24032f"],
+ "Examples",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(3)", "ExampleCount",ExpressionUUID->
+  "752cc805-47f4-4256-8b6b-45ba54b1e31f"]
+}], "PrimaryExamplesSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->206495571,ExpressionUUID->"4525ee52-60b9-4c35-a8cf-1b220f9c4a74"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<MMAMixedEffects`\>\"", "]"}], ";"}]], "Input", \
+"ExampleInitialization",
+ CellLabel->"In[1]:=",ExpressionUUID->"7c8160f3-8415-48a6-84fa-22247da5f28a"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "0fa9e609-d6b4-4b18-add8-a86920e7e129"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"6e2979b3-b061-406d-a3ed-680c54a66c5b"],
+ "Basic Examples",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "9c76a630-31c5-47e4-ac4b-1390f728657b"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->237488245,ExpressionUUID->"0cd139fc-b7e1-48a3-a98c-20beda63cca4"],
+
+Cell["Represent subjects nested within sites explicitly:", "ExampleText",ExpressionUUID->"69cad1cd-c890-4e55-b16a-a9e7b55ce4d7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"NestedGrouping", "[", 
+  RowBox[{"site", ",", "subject"}], "]"}]], "Input",
+ CellProlog:>(Needs["MMAMixedEffects`"]; Null),
+ CellLabel->"In[1]:=",ExpressionUUID->"16766bc2-fa7e-4718-b872-9d660fc88cbe"],
+
+Cell[BoxData[
+ RowBox[{"NestedGrouping", "[", 
+  RowBox[{"\<\"Site 1\"\>", ",", "\<\"Subject A\"\>"}], "]"}]], "Output",
+ GeneratedCell->True,
+ CellAutoOverwrite->True,
+ CellLabel->"Out[1]=",ExpressionUUID->"25a350be-663f-4eb1-8f3f-f5267ac57cde"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "ExampleDelimiter",ExpressionUUID->"f53e5f57-6915-4cf5-908e-3f6c9969bbe3"],
+
+Cell["Visualize the hierarchy represented by the composite keys:", \
+"ExampleText",ExpressionUUID->"a983470e-a3db-46a1-aee2-2970d821c895"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{"Study", "Site 1", "Subject 1A", "Site 2", "Subject 2A"}, {
+       DirectedEdge["Study", "Site 1"], 
+       DirectedEdge["Site 1", "Subject 1A"], 
+       DirectedEdge["Study", "Site 2"], 
+       DirectedEdge["Site 2", "Subject 2A"]}]]}, 
+    TagBox[
+     GraphicsGroupBox[
+      GraphicsComplexBox[{{0.47140452079103173`, 1.885618083164127}, {0., 
+       0.9428090415820635}, {0., 0.}, {0.9428090415820635, 
+       0.9428090415820635}, {0.9428090415820635, 0.}}, {
+        {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+         Medium], 
+         ArrowBox[{{1, 2}, {1, 4}, {2, 3}, {4, 5}}, 0.02167656814583202]}, 
+        {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+         DiskBox[1, 0.02167656814583202], DiskBox[2, 0.02167656814583202], 
+         DiskBox[3, 0.02167656814583202], DiskBox[4, 0.02167656814583202], 
+         DiskBox[5, 0.02167656814583202]}}]],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  FrameTicksStyle->{},
+  LabelStyle->{},
+  TicksStyle->{}]], "Input",
+ CellProlog:>(Needs["MMAMixedEffects`"]; Null),
+ CellLabel->"In[1]:=",ExpressionUUID->"565e626e-885a-4683-94b9-2917f82291cb"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{
+      "Study", "Site 1", "Site 2", "Subject 1A", "Subject 1B", "Subject 2A", 
+       "Subject 2B"}, {
+       DirectedEdge["Study", "Site 1"], 
+       DirectedEdge["Study", "Site 2"], 
+       DirectedEdge["Site 1", "Subject 1A"], 
+       DirectedEdge["Site 1", "Subject 1B"], 
+       DirectedEdge["Site 2", "Subject 2A"], 
+       DirectedEdge["Site 2", "Subject 2B"]}, {EdgeStyle -> {
+         GrayLevel[0.45]}, GraphLayout -> "LayeredDigraphEmbedding", 
+       ImageSize -> 520, VertexLabels -> {"Name"}, 
+       VertexStyle -> {
+        "Site 2" -> RGBColor[0.26, 0.62, 0.78], "Study" -> 
+         RGBColor[0.12, 0.4, 0.66], "Site 1" -> 
+         RGBColor[0.26, 0.62, 0.78]}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {GrayLevel[0.45], Opacity[0.7], CapForm["Round"], Arrowheads[Medium], 
+        ArrowBox[{{0., 2.}, {0., 1.}}, 0.030239520958083826`], 
+        ArrowBox[{{0., 2.}, {1., 1.}}, 0.030239520958083826`], 
+        ArrowBox[{{0., 1.}, {-1., 0.}}, 0.030239520958083826`], 
+        ArrowBox[{{0., 1.}, {0., 0.}}, 0.030239520958083826`], 
+        ArrowBox[{{1., 1.}, {1., 0.}}, 0.030239520958083826`], 
+        ArrowBox[{{1., 1.}, {2., 0.}}, 0.030239520958083826`]}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], {
+         {RGBColor[0.12, 0.4, 0.66], DiskBox[{0., 2.}, 0.030239520958083826]},
+          InsetBox["\<\"Study\"\>", Offset[{0, 2}, {0., 2.0302395209580837}], 
+          ImageScaled[{0.5, 0}],
+          BaseStyle->"Graphics"]}, {
+         {RGBColor[0.26, 0.62, 0.78], 
+          DiskBox[{0., 1.}, 0.030239520958083826]}, 
+         InsetBox["\<\"Site 1\"\>", {0.042335329341317354, 1.}, ImageScaled[{-0.25, 0.5000000000000002}],
+          BaseStyle->"Graphics"]}, {
+         {RGBColor[0.26, 0.62, 0.78], 
+          DiskBox[{1., 1.}, 0.030239520958083826]}, 
+         InsetBox["\<\"Site 2\"\>", {1.0299355984610115, 1.0299355984610115}, 
+          ImageScaled[{-0.030330085889910485, -0.03033008588991093}],
+          BaseStyle->"Graphics"]}, {DiskBox[{-1., 0.}, 0.030239520958083826], 
+         InsetBox["\<\"Subject 1A\"\>", 
+          Offset[{0, -2}, {-1., -0.030239520958083826}], ImageScaled[{0.5, 1}],
+          BaseStyle->"Graphics"]}, {DiskBox[{0., 0.}, 0.030239520958083826], 
+         InsetBox["\<\"Subject 1B\"\>", 
+          Offset[{0, -2}, {0., -0.030239520958083826}], ImageScaled[{0.5, 1}],
+          
+          BaseStyle->"Graphics"]}, {DiskBox[{1., 0.}, 0.030239520958083826], 
+         InsetBox["\<\"Subject 2A\"\>", 
+          Offset[{0, -2}, {1., -0.030239520958083826}], ImageScaled[{0.5, 1}],
+          
+          BaseStyle->"Graphics"]}, {DiskBox[{2., 0.}, 0.030239520958083826], 
+         InsetBox["\<\"Subject 2B\"\>", 
+          Offset[{0, -2}, {2., -0.030239520958083826}], ImageScaled[{0.5, 1}],
+          
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  FrameTicksStyle->{},
+  ImageSize->520,
+  LabelStyle->{},
+  TicksStyle->{}]], "Output",
+ GeneratedCell->True,
+ CellAutoOverwrite->True,
+ CellLabel->"Out[1]=",ExpressionUUID->"c14c0d26-81d6-4312-851b-28b3e3e646a3"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "9b785e44-529f-403a-8f0d-e3f338a71375"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"0fbebcd0-59b1-41aa-bfe6-8c0e5ed6edfc"],
+ "Scope",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "028a0547-16db-4158-8e94-65aa8e8ca797"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,ExpressionUUID->"a960061a-bc5c-47c6-86d9-66b7e3eb5599"],
+
+Cell["Inspect composite levels:", "ExampleText",ExpressionUUID->"28e50e0e-540d-4d35-8076-16474550f060"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"fit", "[", "\"\<GroupLevelsByFactor\>\"", "]"}]], "Input",
+ CellProlog:>(Needs["MMAMixedEffects`"]; Null),
+ CellLabel->"In[1]:=",ExpressionUUID->"e72d7f42-ec0f-49fa-9195-b9f705cd39c6"],
+
+Cell[BoxData[
+ StyleBox["\<\"NestedGrouping[siteValue,subjectValue] keys.\"\>",
+  StripOnInput->False,
+  LineColor->GrayLevel[0.35],
+  FrontFaceColor->GrayLevel[0.35],
+  BackFaceColor->GrayLevel[0.35],
+  GraphicsColor->GrayLevel[0.35],
+  FontColor->GrayLevel[0.35]]], "Output",
+ GeneratedCell->True,
+ CellAutoOverwrite->True,
+ CellLabel->"Out[1]=",ExpressionUUID->"34d474e5-8141-4ee7-9b1c-2b3cf71c2639"]
+}, Open  ]]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "6715ca0e-c236-443b-a1b9-c20b89c9b9f4"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"251562e6-4a1e-41bb-a526-89507b6ab462"],
+ "Properties & Relations",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "6f1fe4a1-1c86-4f96-9d93-6564857eee49"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,ExpressionUUID->"f9c845de-9e34-42ee-9d89-d2ba8fe9d590"],
+
+Cell["\<\
+Crossed factors use the factor directly rather than NestedGrouping:\
+\>", "ExampleText",ExpressionUUID->"a4fd5410-5c85-4e32-83b8-268029467a78"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"MixedEffectsModelFit", "[", 
+  RowBox[{"data", ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "x"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", "1", "}"}], ",", "subject"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", "1", "}"}], ",", "item"}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "subject", ",", "item"}], "}"}]}], "]"}]], "Input",
+ CellProlog:>(Needs["MMAMixedEffects`"]; Null),
+ CellLabel->"In[1]:=",ExpressionUUID->"92f8ade8-7ac0-4bab-8576-b818dc67ecff"],
+
+Cell[BoxData[
+ StyleBox["\<\"Crossed subject and item effects.\"\>",
+  StripOnInput->False,
+  LineColor->GrayLevel[0.35],
+  FrontFaceColor->GrayLevel[0.35],
+  BackFaceColor->GrayLevel[0.35],
+  GraphicsColor->GrayLevel[0.35],
+  FontColor->GrayLevel[0.35]]], "Output",
+ GeneratedCell->True,
+ CellAutoOverwrite->True,
+ CellLabel->"Out[1]=",ExpressionUUID->"084811db-dd36-4e0a-8744-adc849651319"]
+}, Open  ]]
+}, Closed]]
+}, Open  ]],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+       "RelatedFunction.png"]],
+     ImageSizeCache->{50., {26.47265625, 33.52734375}}], GridBox[{
+      {
+       StyleBox[
+        RowBox[{"See", " ", "Also"}], "SeeAlsoSection"]},
+      {Cell[TextData[{
+        ButtonBox["MixedEffectsModelFit",
+         BaseStyle->"Link",
+         ButtonData->"paclet:MMAMixedEffects/ref/MixedEffectsModelFit"],
+        Cell[TextData[StyleBox[
+        " \[FilledVerySmallSquare] ", "InlineSeparator"]],ExpressionUUID->
+         "8648fe68-1b4e-4c50-9946-494b31d1b9f3"],
+        ButtonBox["GeneralizedMixedEffectsModelFit",
+         BaseStyle->"Link",
+         ButtonData->
+          "paclet:MMAMixedEffects/ref/GeneralizedMixedEffectsModelFit"],
+        Cell[TextData[StyleBox[
+        " \[FilledVerySmallSquare] ", "InlineSeparator"]],ExpressionUUID->
+         "7f65b231-366c-435a-acda-6efa97023482"],
+        ButtonBox["NonlinearMixedEffectsModelFit",
+         BaseStyle->"Link",
+         ButtonData->
+          "paclet:MMAMixedEffects/ref/NonlinearMixedEffectsModelFit"]
+       }], "SeeAlso",ExpressionUUID->"520116a3-50c8-4107-9dac-386f742f5f6d"]}
+     }]}
+  }]], "SeeAlsoSection",ExpressionUUID->"3d5ba2b5-1ada-4476-b050-\
+f2aecbf818ab"],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+       "RelatedTechNote.png"]],
+     ImageSizeCache->{50., {26.47265625, 33.52734375}}], GridBox[{
+      {
+       StyleBox[
+        RowBox[{"Tech", " ", "Notes"}], "TechNotesSection"]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["Mixed-Effects Model Theory"]], 
+           "paclet:MMAMixedEffects/tutorial/Mixed-Effects Model Theory"},
+          "RefLinkPlain",
+          BaseStyle->{"Tutorials"}]], "Tutorials",ExpressionUUID->
+         "a66c7bf7-a82f-4f24-bbf5-ceea630a850e"]}]}
+     }]}
+  }]], "TechNotesSection",ExpressionUUID->"6b945ca1-bb4b-4c9c-b480-\
+2ee35d643817"],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, "RelatedGuide.png"]],
+     ImageSizeCache->{50., {26.47265625, 33.52734375}}], GridBox[{
+      {
+       StyleBox[
+        RowBox[{"Related", " ", "Guides"}], "MoreAboutSection"]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["MMA MixedEffects"]], 
+           "paclet:MMAMixedEffects/guide/MMA MixedEffects"},
+          "RefLinkPlain",
+          BaseStyle->{"MoreAbout"}]], "MoreAbout",ExpressionUUID->
+         "c6d6ea1b-f05f-4dc6-a5f1-519d91af4a4b"]}]}
+     }]}
+  }]], "MoreAboutSection",ExpressionUUID->"fbbd8aab-b6a2-48b3-805f-\
+4fc09c91e092"],
+
+Cell[BoxData[GridBox[{
+   {
+    TemplateBox[{29},
+     "Spacer1"], GridBox[{
+      {
+       RowBox[{
+        TemplateBox[{17},
+         "Spacer1"], 
+        StyleBox[
+         RowBox[{"Related", " ", "Links"}], "RelatedLinksSection"]}]},
+      {Cell[BoxData[{Cell[BoxData[
+         RowBox[{
+          TemplateBox[{16},
+           "Spacer1"], "\[FilledVerySmallSquare]", 
+          TemplateBox[{
+            Cell[
+             TextData[
+              Cell[
+               TextData[{
+                 Cell[
+                  BoxData[
+                   TemplateBox[{2}, "Spacer1"]]], "MixedEffectsModelFit"}]]]],
+             "paclet:MMAMixedEffects/ref/MixedEffectsModelFit", 
+            "MMAMixedEffects Package Symbol"},
+           "PackageLink",
+           BaseStyle->"RelatedLinks"]}]],ExpressionUUID->
+         "c991c049-ffb5-4f9c-92f1-dee8044017a5"], "\n", 
+       Cell[TextData[StyleBox[
+        " \[FilledVerySmallSquare] ", "InlineSeparator"]],ExpressionUUID->
+         "92ab0f6e-82c8-4a6d-84d7-c151039a00fd"], "\n", 
+        TemplateBox[{
+          Cell[
+           TextData["NonlinearMixedEffectsModelFit"]], 
+          "paclet:MMAMixedEffects/ref/NonlinearMixedEffectsModelFit", 
+          "MMAMixedEffects Package Symbol"},
+         "PackageLink",
+         BaseStyle->"RelatedLinks"]}], "RelatedLinks",ExpressionUUID->
+        "74769ff4-1815-4fff-9173-64885dfebe86"]}
+     }]}
+  }]], "RelatedLinksSection",ExpressionUUID->"9c4d4f9c-0ee7-4092-bfb0-\
+c847bfce25cc"],
+
+Cell[" ", "FooterCell",ExpressionUUID->"666e9231-fee4-4587-910a-e73a09bedbda"]
+},
+Saveable->False,
+ScreenStyleEnvironment->"Working",
+WindowSize->{900, 830},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+WindowTitle->"NestedGrouping",
+Visible->True,
+TaggingRules->{
+ "ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", 
+  "ExampleCounter" -> 1, 
+  "Openers" -> {
+   "PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}, 
+    "AllOptsTable" -> Closed}, "NewStyles" -> True, 
+  "CitationPopupData" -> $Failed, "ShowCitation" -> False, "HasOptions" -> 
+  True, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
+  "Metadata" -> {
+   "built" -> "{2026, 8, 4, 18, 29, 17.352050}", 
+    "history" -> {"1.0", "1.2.1", "", ""}, "context" -> "MMAMixedEffects`", 
+    "keywords" -> {"nesting hierarchical grouping multilevel"}, 
+    "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, "index" -> True,
+     "label" -> "M M A Mixed Effects Symbol", "language" -> "en", "paclet" -> 
+    "MMAMixedEffects", "status" -> "None", "summary" -> 
+    "NestedGrouping[g1, g2, ...] forms an ordered composite level from two or \
+more grouping variables.", "synonyms" -> {}, "tabletags" -> {}, "title" -> 
+    "NestedGrouping", "titlemodifier" -> "", "metadescription" -> "", 
+    "windowtitle" -> "NestedGrouping", "type" -> "Symbol", "uri" -> 
+    "MMAMixedEffects/ref/NestedGrouping"}},
+CellContext->"Global`",
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->Notebook[{
+   Cell[
+    StyleData[
+    StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]], 
+   Cell[
+    StyleData["Input"], CellContext -> "Global`"], 
+   Cell[
+    StyleData["Output"], CellContext -> "Global`"]}, Visible -> False, 
+  FrontEndVersion -> "15.0 for Mac OS X ARM (64-bit) (July 2, 2026)", 
+  StyleDefinitions -> "PrivateStylesheetFormatting.nb"],
+ExpressionUUID->"de87930a-f8bf-4d4e-b1ec-2a6330b08dce"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[582, 21, 6447, 161, 70, "AnchorBarGrid",ExpressionUUID->"41bf3db1-ad50-40b7-940b-f42f0f62477d",
+ CellID->1],
+Cell[7032, 184, 98, 0, 70, "ContextNameCell",ExpressionUUID->"63bdd29d-d108-4ec1-aa7b-2ead618517bf"],
+Cell[CellGroupData[{
+Cell[7155, 188, 557, 14, 70, "ObjectNameGrid",ExpressionUUID->"12e5c357-658b-4086-8b0c-b97d52f1e6a0"],
+Cell[7715, 204, 569, 12, 70, "Usage",ExpressionUUID->"3e568bc5-89eb-4b43-8aa6-f02992e3d4df"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8321, 221, 1443, 34, 70, "NotesSection",ExpressionUUID->"c5bd7ebd-04b3-4185-9653-06b2d84f2938",
+ CellGroupingRules->{"SectionGrouping", 50},
+ CellID->177744764],
+Cell[9767, 257, 120, 0, 70, "Notes",ExpressionUUID->"5b9453a6-72d3-4a8b-87ff-0b8cc88bd40f"],
+Cell[9890, 259, 129, 0, 70, "Notes",ExpressionUUID->"d2f3c2a0-01d7-42e0-8d14-5453e9b7382a"],
+Cell[10022, 261, 208, 3, 70, "Notes",ExpressionUUID->"a1a2b1d1-4e67-4e26-ac44-d553f194c31f"],
+Cell[10233, 266, 175, 3, 70, "Notes",ExpressionUUID->"559db50c-9e8b-4af3-b082-90853f5e68b2"],
+Cell[10411, 271, 102, 0, 70, "Notes",ExpressionUUID->"11144493-1648-40ca-876f-c19a65d7341f"]
+}, Closed]],
+Cell[10528, 274, 80, 0, 70, "PageDelimiter",ExpressionUUID->"21bf5cce-e52d-428e-8dcf-715e59919c2c"],
+Cell[CellGroupData[{
+Cell[10633, 278, 1400, 37, 70, "PrimaryExamplesSection",ExpressionUUID->"4525ee52-60b9-4c35-a8cf-1b220f9c4a74",
+ CellID->206495571],
+Cell[12036, 317, 204, 4, 70, "Input",ExpressionUUID->"7c8160f3-8415-48a6-84fa-22247da5f28a"],
+Cell[CellGroupData[{
+Cell[12265, 325, 1235, 31, 70, "ExampleSection",ExpressionUUID->"0cd139fc-b7e1-48a3-a98c-20beda63cca4",
+ CellID->237488245],
+Cell[13503, 358, 128, 0, 70, "ExampleText",ExpressionUUID->"69cad1cd-c890-4e55-b16a-a9e7b55ce4d7"],
+Cell[CellGroupData[{
+Cell[13656, 362, 225, 4, 70, "Input",ExpressionUUID->"16766bc2-fa7e-4718-b872-9d660fc88cbe"],
+Cell[13884, 368, 246, 5, 70, "Output",ExpressionUUID->"25a350be-663f-4eb1-8f3f-f5267ac57cde"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14167, 378, 83, 0, 70, "ExampleDelimiter",ExpressionUUID->"f53e5f57-6915-4cf5-908e-3f6c9969bbe3"],
+Cell[14253, 380, 138, 1, 70, "ExampleText",ExpressionUUID->"a983470e-a3db-46a1-aee2-2970d821c895"],
+Cell[CellGroupData[{
+Cell[14416, 385, 1395, 30, 70, "Input",ExpressionUUID->"565e626e-885a-4683-94b9-2917f82291cb"],
+Cell[15814, 417, 3329, 67, 70, "Output",ExpressionUUID->"c14c0d26-81d6-4312-851b-28b3e3e646a3"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19204, 491, 1206, 30, 70, "ExampleSection",ExpressionUUID->"a960061a-bc5c-47c6-86d9-66b7e3eb5599"],
+Cell[20413, 523, 103, 0, 70, "ExampleText",ExpressionUUID->"28e50e0e-540d-4d35-8076-16474550f060"],
+Cell[CellGroupData[{
+Cell[20541, 527, 208, 3, 70, "Input",ExpressionUUID->"e72d7f42-ec0f-49fa-9195-b9f705cd39c6"],
+Cell[20752, 532, 403, 10, 70, "Output",ExpressionUUID->"34d474e5-8141-4ee7-9b1c-2b3cf71c2639"]
+}, Open  ]]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[21204, 548, 1223, 30, 70, "ExampleSection",ExpressionUUID->"f9c845de-9e34-42ee-9d89-d2ba8fe9d590"],
+Cell[22430, 580, 153, 2, 70, "ExampleText",ExpressionUUID->"a4fd5410-5c85-4e32-83b8-268029467a78"],
+Cell[CellGroupData[{
+Cell[22608, 586, 582, 16, 70, "Input",ExpressionUUID->"92f8ade8-7ac0-4bab-8576-b818dc67ecff"],
+Cell[23193, 604, 392, 10, 70, "Output",ExpressionUUID->"084811db-dd36-4e0a-8744-adc849651319"]
+}, Open  ]]
+}, Closed]]
+}, Open  ]],
+Cell[23624, 619, 1302, 30, 70, "SeeAlsoSection",ExpressionUUID->"3d5ba2b5-1ada-4476-b050-f2aecbf818ab"],
+Cell[24929, 651, 781, 20, 70, "TechNotesSection",ExpressionUUID->"6b945ca1-bb4b-4c9c-b480-2ee35d643817"],
+Cell[25713, 673, 751, 19, 70, "MoreAboutSection",ExpressionUUID->"fbbd8aab-b6a2-48b3-805f-4fc09c91e092"],
+Cell[26467, 694, 1476, 40, 70, "RelatedLinksSection",ExpressionUUID->"9c4d4f9c-0ee7-4092-bfb0-c847bfce25cc"],
+Cell[27946, 736, 78, 0, 70, "FooterCell",ExpressionUUID->"666e9231-fee4-4587-910a-e73a09bedbda"]
+}
+]
+*)
+
+(* End of internal cache information *)

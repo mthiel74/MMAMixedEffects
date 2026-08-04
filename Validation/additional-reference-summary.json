@@ -1,0 +1,21 @@
+{
+  "models": 18,
+  "passed": 18,
+  "qualified": 6,
+  "failed": 0,
+  "by_class": {
+    "GaussianLinear": {
+      "models": 6,
+      "passed": 6
+    },
+    "Generalized": {
+      "models": 6,
+      "passed": 6
+    },
+    "Nonlinear": {
+      "models": 6,
+      "passed": 6
+    }
+  },
+  "all_passed": true
+}

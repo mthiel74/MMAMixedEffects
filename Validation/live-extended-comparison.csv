@@ -1,0 +1,7 @@
+Example,MaxFixedAbsoluteDifference,RandomVarianceRelativeDifference,LogLikelihoodAbsoluteDifference,GammaSigmaAbsoluteDifference,VarianceFunctionAbsoluteDifference,WolframConverged,Pass,Note
+cbpp-binomial-laplace,0.0005690350980351866,0.0005934438318646426,0.0002822598573288815,,,True,True,
+cbpp-binomial-aghq9,1.6776969603116143e-05,4.258356125735274e-07,,,,True,True,lme4 AGHQ likelihood constant not compared
+poisson-exposure-aghq9,4.018933992266938e-06,1.582014082440222e-06,,,,True,True,lme4 AGHQ likelihood constant not compared
+gamma-log-glmm,5.737446340248198e-08,8.829719813367354e-08,5.1292772695887834e-08,2.369154294967757e-08,,True,True,
+orthodont-compound-symmetry,1.7763568394002505e-14,,1.5049295143398922e-10,,,True,True,CS random-intercept/residual decomposition nonidentifiable
+bodyweight-varpower-time,9.462400839765905e-06,3.136610065625509e-07,9.140421752817929e-11,,7.166499595978593e-07,True,True,
