@@ -4,7 +4,7 @@
   "PacletBaseName" -> "MMAMixedEffects",
   "RepositoryName" -> "MarcoThiel/MMAMixedEffects",
   "RepositoryContext" -> "MarcoThiel`MMAMixedEffects`",
-  "ProposedVersion" -> "1.2.1",
+  "ProposedVersion" -> "1.2.2",
   "Title" -> "MMAMixedEffects",
   "Description" ->
     "Native Gaussian, generalized and nonlinear mixed-effects models for the Wolfram Language.",
@@ -37,7 +37,7 @@
     "Gaussian repeated measurements with a patient random intercept",
     "Nested clinic/patient and crossed subject/item structures",
     "Binomial or Poisson generalized mixed model",
-    "Nonlinear Orange growth model",
+    "Nonlinear logistic growth model",
     "Satterthwaite or Kenward-Roger small-sample inference"
   },
   "Compatibility" -> {

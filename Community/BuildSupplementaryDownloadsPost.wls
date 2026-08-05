@@ -25,8 +25,8 @@ linkBox[label_, url_] := ButtonBox[label, BaseStyle -> "Hyperlink",
 
 notebook = Notebook[{
   Cell["MMAMixedEffects paclet: download", "Title"],
-  Cell[TextData[{"The MMAMixedEffects 1.2.1 paclet, evaluated demo notebook, documentation guide, and ZIP bundle can be downloaded from this dedicated Dropbox folder:"}], "Text"],
-  Cell[TextData[{linkBox["Download MMAMixedEffects 1.2.1", folderURL]}],
+  Cell[TextData[{"The MMAMixedEffects 1.2.2 paclet, evaluated demo notebook, documentation guide, and ZIP bundle can be downloaded from this dedicated Dropbox folder:"}], "Text"],
+  Cell[TextData[{linkBox["Download MMAMixedEffects 1.2.2", folderURL]}],
     "Text", TextAlignment -> Center, FontSize -> 19, FontWeight -> Bold,
     FontColor -> communityBlue, Background -> RGBColor[.94, .98, 1.],
     CellFrame -> {{2, 2}, {2, 2}}, CellFrameColor -> communityBlue,
@@ -39,7 +39,7 @@ notebook = Notebook[{
   StyleDefinitions -> styleDefinitions,
   WindowSize -> {1040, 700}, WindowMargins -> {{Automatic, 70}, {Automatic, 40}},
   Magnification -> 1.15, ShowCellBracket -> True,
-  TaggingRules -> <|"Version" -> "1.2.1", "PublicFolderVerified" -> True|>,
+  TaggingRules -> <|"Version" -> "1.2.2", "PublicFolderVerified" -> True|>,
   FrontEndVersion -> $Version];
 
 Export[outNotebook, notebook, "NB"];

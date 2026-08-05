@@ -7,7 +7,12 @@ If[Length[$ScriptCommandLine] < 2,
 
 root = ExpandFileName[Last[$ScriptCommandLine]];
 info = Quiet[Check[Get[FileNameJoin[{root, "PacletInfo.wl"}]], $Failed]];
-load = Quiet[Check[Get[FileNameJoin[{root, "Kernel", "init.m"}]]; True, False]];
+(* Load exactly as an installing user does: through the PacletManager context
+   resolution, not Get[init.m], so a missing context-mapped kernel file fails
+   this gate. *)
+load = Quiet[Check[
+  PacletDirectoryLoad[root];
+  Needs["MarcoThiel`MMAMixedEffects`"]; True, False]];
 
 nameOK = info =!= $Failed && !FreeQ[info, "MarcoThiel/MMAMixedEffects"];
 contextOK = load && Length[Names["MarcoThiel`MMAMixedEffects`*"]] >= 6;

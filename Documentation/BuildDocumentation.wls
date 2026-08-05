@@ -76,11 +76,16 @@ standardExampleHeader[title_String, style_String] := Cell[BoxData[
 linksGroup[title_String, {}, sectionStyle_String, cellStyle_String,
     prefix_String] := Nothing;
 
+(* Entries are either "Name" (display text == link target) or
+   "Display Name" -> "LinkTarget" when the registered paclet URI differs
+   from the display text. *)
 linksGroup[title_String, names_List, sectionStyle_String, cellStyle_String,
     prefix_String] := Cell[CellGroupData[{
   Cell[title, sectionStyle],
-  Cell[TextData@Riffle[(ButtonBox[#, BaseStyle -> "Link",
-      ButtonData -> ("paclet:MMAMixedEffects/" <> prefix <> #)] &) /@ names,
+  Cell[TextData@Riffle[(ButtonBox[Replace[#, (label_ -> _) :> label],
+      BaseStyle -> "Link",
+      ButtonData -> ("paclet:MMAMixedEffects/" <> prefix <>
+        Replace[#, (_ -> target_) :> target])] &) /@ names,
     Cell[TextData[StyleBox[" \[FilledVerySmallSquare] ",
       "InlineSeparator"]]]], cellStyle]}, Open]];
 
@@ -100,7 +105,7 @@ extendedExamplesGroup[sections_List] := Cell[CellGroupData[Join[{
 
 metadataCells[name_String, keywords_List] := {
   Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-    " | Modified in: ", Cell["1.2.1", "HistoryData", CellTags -> "Modified"],
+    " | Modified in: ", Cell["1.2.2", "HistoryData", CellTags -> "Modified"],
     " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
     "History"],
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],
@@ -308,11 +313,11 @@ functionPage[spec_Association] := Module[
     {objectGroup,
       linksGroup["See Also", Lookup[spec, "SeeAlso", {}],
         "SeeAlsoSection", "SeeAlso", "ref/"],
-      linksGroup["Tech Notes", Lookup[spec, "TechNotes",
-        {"Mixed-Effects Model Theory"}], "TechNotesSection", "Tutorials",
-        "tutorial/"],
+      linksGroup["Tech Notes", Lookup[spec, "TechNotes", {}],
+        "TechNotesSection", "Tutorials", "tutorial/"],
       linksGroup["Related Guides", Lookup[spec, "Guides",
-        {"MMA MixedEffects"}], "MoreAboutSection", "MoreAbout", "guide/"],
+        {"MMA MixedEffects" -> "MMAMixedEffects"}], "MoreAboutSection",
+        "MoreAbout", "guide/"],
       linksGroup["Related Links", Lookup[spec, "RelatedLinks", {}],
         "RelatedLinksSection", "RelatedLinks", "ref/"],
       Cell[CellGroupData[{Cell["Examples Initialization",
@@ -724,7 +729,7 @@ guide = Notebook[{
   Cell[CellGroupData[{
     Cell["Metadata", "MetadataSection"],
     Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-      " | Modified in: ", Cell["1.2.1", "HistoryData", CellTags -> "Modified"],
+      " | Modified in: ", Cell["1.2.2", "HistoryData", CellTags -> "Modified"],
       " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
       "History"],
     Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],

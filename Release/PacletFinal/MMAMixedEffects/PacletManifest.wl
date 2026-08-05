@@ -71,6 +71,19 @@
             "File"
             ->
             File[
+                "Kernel/MMAMixedEffects.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "f4d3e49d021f747dd3ba37d46ead74f3d4873c6ecda7969c2b9d81c4300d83b0"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
                 "Kernel/NonlinearEngine.wl"
             ]
             ,
@@ -102,7 +115,7 @@
             ,
             "Hash"
             ->
-            "48755290e49723f456172180ee9be661fc2e0e2efd41df2fe84119c66d2267b5"
+            "5afcf9806a12ff85aa87265197968c53c349708c2300334f8631b8ad5199db11"
                 
         |>
         ,
@@ -116,7 +129,7 @@
             ,
             "Hash"
             ->
-            "1be46c497e271c9244ab5e25aad339656c3dd86469ac33a56d391c3466d9e4ec"
+            "d05a8b151ab437d78e8cfe6cfc5c458cc8fec1bec33d2d2b52c177305fa7ab6a"
                 
         |>
         ,
@@ -130,7 +143,7 @@
             ,
             "Hash"
             ->
-            "6ca255bea1f54491ab14b944b3d15f719c380c746c38472fc2c20bf75231eea6"
+            "c02e5f6849893ae45a88781da484f71075e20ac4e9caceda5379a460333443f6"
                 
         |>
         ,
@@ -144,7 +157,7 @@
             ,
             "Hash"
             ->
-            "db8094e729f0e9e7410d9b6ca016f05072fd9b22df405f29cab029d73333932d"
+            "8e2557732fc76c78c4f0ee08685890aed6873d86133ba7f1e33b9519d2cf88f4"
                 
         |>
         ,
@@ -158,7 +171,7 @@
             ,
             "Hash"
             ->
-            "d69aa21bbd0cab8e9e2221feddcc81fde3a8bce83d2d1fa3974786c1584b469c"
+            "3e18244dac9240a7c3cd1d8590e34e9fb0c14a0d76f48f4fc87ab059dd733523"
                 
         |>
         ,
@@ -172,7 +185,7 @@
             ,
             "Hash"
             ->
-            "f982f2b6ed1e652a556f864b06d6412626954f3b3b6a042163062138091e5cd3"
+            "ff53c53763904f662bfe3464fb13b96604f292f668242e4bebb53c7fe39d4b7c"
                 
         |>
         ,
@@ -186,7 +199,7 @@
             ,
             "Hash"
             ->
-            "dcb29c2eef50c7514a7aa4e3a3fffc54eb6c3dfcc8513bd85647ff0df8bec7f2"
+            "bdfe751c8c580644787df5785b69b5e6187ea9336ca9777cc1687378bdc40c8d"
                 
         |>
     }

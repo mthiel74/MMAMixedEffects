@@ -1,3 +1,40 @@
+# MMAMixedEffects 1.2.2
+
+Released 5 August 2026.
+
+## Upgrade note for existing installers
+
+- If you installed 1.2.1 from the Wolfram Paclet Repository, run
+  `PacletUninstall["MarcoThiel/MMAMixedEffects"]` and then
+  `PacletInstall["MarcoThiel/MMAMixedEffects"]` once 1.2.2 is live —
+  the PacletManager does not replace a locally installed broken version
+  automatically when `Needs` is evaluated.
+
+## Bug fixes
+
+- Fixed `Needs` failing to load the paclet installed from the Wolfram Paclet
+  Repository (`Needs::nocont` after `Get::noopen`).  The repository rewrites
+  the kernel context to the publisher-prefixed
+  `` MarcoThiel`MMAMixedEffects` ``, so the legacy `Kernel/init.m` fallback
+  (which only applies when the context equals the paclet name) stopped
+  working and no context-mapped file existed.  The paclet now ships
+  `Kernel/MMAMixedEffects.wl` as the context-mapped entry point, and the
+  release smoke test asserts its presence.
+- Fixed every resource-page example being inert: `PopulateResourceDefinition.wls`
+  emitted example Input cells wrapped in `HoldForm` boxes, so evaluating them
+  returned the input unchanged.  The generator now emits plain code boxes and
+  aborts if any populated Input cell still contains a `HoldForm` `TagBox`.
+- Made all resource-page examples self-contained and verified: the nested,
+  crossed, generalized, and nonlinear examples previously referenced undefined
+  variables and failed with `::data` errors; each now generates its own data
+  and carries an output cell matching the actual evaluated result.  Added the
+  Satterthwaite small-sample inference example promised by the example plan.
+- Removed dead documentation cross-links on all six reference pages (a
+  "Mixed-Effects Model Theory" tutorial that was never authored, and a guide
+  link whose URI contained a stray space).
+- Fixed `Examples/QuickStart.wls` querying the nonexistent property
+  `"RandomEffectCovariance"` (correct name: `"RandomEffectCovariances"`).
+
 # MMAMixedEffects 1.2.1
 
 Released 3 August 2026.

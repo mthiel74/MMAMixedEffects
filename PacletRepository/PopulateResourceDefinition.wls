@@ -14,8 +14,9 @@ If[!FileExistsQ[definition] || !FileExistsQ[heroPath],
 
 notebook = Quiet[Check[Get[definition], $Failed]];
 heroImage = Quiet[Import[heroPath]];
-If[Head[notebook] =!= Notebook || heroImage === $Failed,
-  Print["Could not read definition notebook or hero image. Notebook head: ",
+If[Head[notebook] =!= Notebook || Head[heroImage] =!= Image,
+  Print["Could not read definition notebook or hero image is not a single ",
+    "Image (animated GIFs import as frame lists). Notebook head: ",
     Head[notebook], "; hero head: ", Head[heroImage]]; Exit[4]];
 
 groupName[Cell[CellGroupData[{header_Cell, ___}, ___], ___]] :=
@@ -30,7 +31,8 @@ replaceGroup[expression_, name_String, newCells_List] :=
     Cell[CellGroupData[Join[{header}, newCells], state], options];
 
 inputCell[held_HoldComplete] :=
-  Cell[BoxData[ToBoxes[held /. HoldComplete -> HoldForm, StandardForm]], "Input"];
+  Cell[BoxData[ToBoxes[held /. HoldComplete -> HoldForm, StandardForm] /.
+    TagBox[boxes_, HoldForm] :> boxes], "Input"];
 outputCell[expression_] := Cell[BoxData[ToBoxes[expression, StandardForm]], "Output"];
 
 initialization = FirstCase[notebook,
@@ -55,7 +57,7 @@ notebook = replaceGroup[notebook, "Details", {
 exampleCells = DeleteCases[{
   initialization,
   Cell["Basic Examples", "Subsection"],
-  Cell["Fit repeated measurements with a patient random intercept using ordinary Wolfram expressions:", "Text"],
+  Cell["Fit repeated measurements with a patient random intercept using ordinary Wolfram expressions. The synthetic patientData is a smooth deterministic function of time and patient index, so the output is exactly reproducible; the fitted variance components quantify deviation from a linear-in-time model rather than measurement noise:", "Text"],
   inputCell[HoldComplete[
     patientData = Flatten[Table[Table[{N[t], "P" <> ToString[i],
       10. + .35 t + 1.2 Sin[i] + .15 Cos[t + i]}, {t, 0, 4}],
@@ -65,34 +67,72 @@ exampleCells = DeleteCases[{
       Method -> "REML"];
     fit[{"FixedEffects", "ResidualVariance", "Converged"}]
   ]],
-  outputCell[<|"FixedEffects" -> <|"1" -> 10.23, "time" -> .35|>,
-    "ResidualVariance" -> .011, "Converged" -> True|>],
+  outputCell[<|"FixedEffects" -> <|"1" -> 10.22, "time" -> .35|>,
+    "ResidualVariance" -> .013, "Converged" -> True|>],
   Cell["Nested and crossed designs", "Subsection"],
-  Cell["A list of random specifications adds grouping factors; NestedGrouping makes a hierarchy explicit:", "Text"],
+  Cell["A list of random specifications adds grouping factors; NestedGrouping makes a clinic/patient hierarchy explicit:", "Text"],
   inputCell[HoldComplete[
+    clinicData = Flatten[Table[{N[t], "C" <> ToString[c],
+      "P" <> ToString[c] <> ToString[p],
+      4. + .3 t + .6 Sin[c] + .4 Sin[c + 2 p] + .1 Cos[t + p]},
+      {c, 1, 3}, {p, 1, 3}, {t, 0, 3}], 2];
     nested = MarcoThiel`MMAMixedEffects`MixedEffectsModelFit[
-      data, {1, time}, {{{1}, site},
-        {{1}, MarcoThiel`MMAMixedEffects`NestedGrouping[site, patient]}},
-      {time, site, patient}]
+      clinicData, {1, time}, {{{1}, clinic},
+        {{1}, MarcoThiel`MMAMixedEffects`NestedGrouping[clinic, patient]}},
+      {time, clinic, patient}];
+    nested["Converged"]
   ]],
+  outputCell[True],
+  Cell["Crossed subject and item factors use one random specification per grouping variable:", "Text"],
   inputCell[HoldComplete[
+    ratingData = Flatten[Table[{N[x], "S" <> ToString[s], "I" <> ToString[j],
+      2. + .4 x + .7 Sin[s] + .5 Cos[j] + .1 Sin[x + s + j]},
+      {s, 1, 4}, {j, 1, 4}, {x, 0, 3}], 2];
     crossed = MarcoThiel`MMAMixedEffects`MixedEffectsModelFit[
-      data, {1, x}, {{{1}, subject}, {{1}, item}},
-      {x, subject, item}]
+      ratingData, {1, x}, {{{1}, subject}, {{1}, item}},
+      {x, subject, item}];
+    crossed["Converged"]
   ]],
+  outputCell[True],
   Cell["Generalized and nonlinear models", "Subsection"],
-  Cell["Use an explicit response family for events or counts, or give a symbolic nonlinear mean expression and starting values:", "Text"],
+  Cell["Use an explicit response family for events or counts:", "Text"],
   inputCell[HoldComplete[
+    eventData = Flatten[Table[{N[k], "P" <> ToString[g],
+      Boole[Mod[3 k + g, 7] < Round[7./(1. + Exp[1.1 - .55 k - .12 g])]]},
+      {g, 1, 6}, {k, 0, 4}], 1];
     eventFit = MarcoThiel`MMAMixedEffects`GeneralizedMixedEffectsModelFit[
       eventData, {1, treatment}, {{1}, patient},
-      {treatment, patient}, ExponentialFamily -> "Binomial"]
+      {treatment, patient}, ExponentialFamily -> "Binomial"];
+    eventFit["Converged"]
   ]],
+  outputCell[True],
+  Cell["Or give a symbolic nonlinear mean expression and starting values:", "Text"],
   inputCell[HoldComplete[
+    growthData = Flatten[Table[{N[a], "T" <> ToString[g],
+      (190. + 6. g)/(1. + Exp[(700. - a)/350.]) + 2. Cos[g + .003 a]},
+      {g, 1, 4}, {a, {118., 484., 664., 1004., 1231., 1372., 1582.}}], 1];
     growthFit = MarcoThiel`MMAMixedEffects`NonlinearMixedEffectsModelFit[
       growthData, asym/(1 + Exp[(xmid - age)/scal]),
       {asym -> 200., xmid -> 725., scal -> 350.},
-      {{asym}, tree}, {age, tree}]
+      {{asym}, tree}, {age, tree}];
+    growthFit["Converged"]
   ]],
+  outputCell[True],
+  Cell["Small-sample inference", "Subsection"],
+  Cell["Satterthwaite degrees of freedom for the repeated-measures model:", "Text"],
+  inputCell[HoldComplete[
+    patientData = Flatten[Table[Table[{N[t], "P" <> ToString[i],
+      10. + .35 t + 1.2 Sin[i] + .15 Cos[t + i]}, {t, 0, 4}],
+      {i, 1, 8}], 1];
+    satFit = MarcoThiel`MMAMixedEffects`MixedEffectsModelFit[
+      patientData, {1, time}, {{1}, patient}, {time, patient},
+      Method -> "REML", DegreesOfFreedomMethod -> "Satterthwaite"];
+    KeyTake[SelectFirst[satFit["ParameterTableEntries"],
+      #Parameter === "time" &],
+      {"Estimate", "StandardError", "DegreesOfFreedom", "Statistic"}]
+  ]],
+  outputCell[<|"Estimate" -> .353, "StandardError" -> .0128,
+    "DegreesOfFreedom" -> 31., "Statistic" -> 27.7|>],
   Cell["Inspect fit[\"ConvergenceReport\"], fit[\"SingularFit\"], fit[\"Warnings\"], the grouping levels, residual structure, and prediction target before interpreting a result.", "Text"]
 }, _Missing];
 notebook = replaceGroup[notebook, "ExampleNotebook", exampleCells];
@@ -142,8 +182,22 @@ notebook = notebook /. CheckboxBox[False, {False, category_String}, options___] 
     MemberQ[selectedCategories, category] :>
   CheckboxBox[category, {False, category}, options];
 
+(* An example Input cell containing TagBox[..., HoldForm] echoes itself back
+   unevaluated on the published page instead of running; refuse to emit one. *)
+heldInputCells = Cases[notebook,
+  Cell[BoxData[b_], "Input", ___] /; !FreeQ[b, TagBox[_, HoldForm]],
+  Infinity];
+If[heldInputCells =!= {},
+  Print["ERROR: ", Length[heldInputCells],
+    " example Input cell(s) are HoldForm-wrapped and would not evaluate."];
+  Exit[5]];
+
 Put[notebook, definition];
 Print["Populated Resource Definition Notebook: ", definition];
-Print["Remaining default-content markers: ",
-  StringCount[Import[definition, "Text"], "DefaultContent"]];
+remainingMarkers = StringCount[Import[definition, "Text"], "DefaultContent"];
+Print["Remaining default-content markers: ", remainingMarkers];
+If[remainingMarkers > 0,
+  Print["ERROR: converter placeholder content survived population; a ",
+    "TemplateGroupName in this script no longer matches the notebook."];
+  Exit[6]];
 Exit[0];

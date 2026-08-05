@@ -22,6 +22,6 @@ fit = MixedEffectsModelFit[
 ];
 
 Print["Fixed effects: ", fit["FixedEffects"]];
-Print["Random-effect variance: ", fit["RandomEffectCovariance"]];
+Print["Random-effect variance: ", fit["RandomEffectCovariances"]];
 Print["Residual standard deviation: ", fit["ResidualStandardDeviation"]];
 Print["Prediction for time 3 in group 1: ", fit[{3., 1}]];

@@ -1,7 +1,7 @@
 # Wolfram Language Paclet Repository submission
 
 This directory contains the submission dossier for MMAMixedEffects. It does
-not replace the signed-off 1.2.1 source tree and it does not submit anything
+not replace the signed-off source tree and it does not submit anything
 automatically.
 
 ## Publisher identity and repository namespace
@@ -16,10 +16,15 @@ Repository context: `MarcoThiel`MMAMixedEffects``
 
 The Wolfram Language Paclet Repository converter uses the Publisher Slug to
 prefix the paclet name and every public context. The signed-off source uses the
-context `MMAMixedEffects``. The converted repository paclet is a distinct,
-publisher-qualified resource rather than an in-place update of that name, so
-the official converter retains version **1.2.1** for this first repository
-submission. The original source remains intact.
+context `MMAMixedEffects``.
+
+**Status (5 August 2026): version 1.2.1 is live on the repository and broken.**
+The published paclet installs but `Needs["MarcoThiel`MMAMixedEffects`"]` fails
+(`Get::noopen`) because no context-mapped `Kernel/MMAMixedEffects.wl` existed,
+and every example cell on the resource page is inert (`HoldForm`-wrapped by an
+earlier version of `PopulateResourceDefinition.wls`). Version **1.2.2** is the
+fix resubmission; the converter must carry 1.2.2 from `PacletInfo.wl`. The
+original source remains intact.
 
 ## Prepared material
 
@@ -57,14 +62,18 @@ submission. The original source remains intact.
    installed documentation.
 6. Update all package, documentation, tests, demos, and Community-post `Needs`
    expressions to the prefixed context.
-7. Run the full 275-test gate, external-reference validation, documentation
+7. Run `SmokeResourceExamples.wls` against the populated definition notebook
+   and the converted paclet copy; it evaluates every example Input cell the
+   way a page visitor would and fails on messages, `$Failed`, inert
+   `HoldForm` cells, or unevaluated fit calls.
+8. Run the full 275-test gate, external-reference validation, documentation
    checks, neutral-path build, built-paclet smoke suite, secret scan, and PDF
    visual QA again. A namespace conversion is not accepted on the strength of
    mechanical replacement alone.
-8. In the definition notebook run **Check -> All**, resolve every error, then
+9. In the definition notebook run **Check -> All**, resolve every error, then
    **Build** and perform a personal deployment for preview.
-9. Inspect the deployed web page and installed documentation.
-10. Only then use **Submit to Repository**. That final submission is an
+10. Inspect the deployed web page and installed documentation.
+11. Only then use **Submit to Repository**. That final submission is an
     external publication action and requires explicit confirmation at the
     moment it is performed.
 
@@ -74,18 +83,16 @@ The signed-in publisher page was verified on 4 August 2026: account Publisher
 ID `marcothiel`, Publisher Slug `MarcoThiel`, display name Marco Thiel. No
 pending submission existed at the time of inspection.
 
-The converted candidate passes documentation-namespace and metadata repair,
-the official definition-notebook checks, and publisher-qualified Gaussian,
-generalized, and nonlinear smoke fits. The main guide and three relevant
-categories are stored in the converter controls, and the official builder
-produces the complete 1.2.1 archive with all seven documentation notebooks
-built successfully. The only official check item is the non-blocking
-suggestion that a new Repository resource would typically start at version
-1.0.0; version 1.2.1 is retained to match the already-tested public project
-release.
-
-The official local deployment was inspected on 5 August 2026. The final
-archive was submitted as submission **9110** and published directly as
-`MarcoThiel/MMAMixedEffects` version **1.2.1**. The live resource is:
+The 1.2.1 archive was submitted as submission **9110** on 5 August 2026 and
+published as `MarcoThiel/MMAMixedEffects` version **1.2.1** (see
+`SUBMISSION_RECORD.md` for the exact archive, validation evidence, and the
+submission-client workaround). The live resource is:
 
 https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/
+
+That 1.2.1 candidate verification is now void: the published paclet is broken
+as described above. All conversion, population, documentation-repair, smoke,
+and Check -> All steps must be redone from the 1.2.2 source for the fix
+resubmission. Existing installers of 1.2.1 must run
+`PacletUninstall["MarcoThiel/MMAMixedEffects"]` and reinstall once 1.2.2 is
+live; PacletManager does not upgrade them automatically on `Needs`.

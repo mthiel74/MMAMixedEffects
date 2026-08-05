@@ -14,18 +14,18 @@ Official guidance checked on 4 August 2026.
   source URL, keywords, compatibility, disclosures, and author notes.
 - [x] Select the main guide and repository categories in the converter-owned
   chooser controls.
-- [x] Run **Check -> All** and resolve every error and applicable suggestion.
-  The sole remaining item is the Repository's non-blocking suggestion that a
-  new resource would typically start at 1.0.0; 1.2.1 is intentionally retained
-  to match the tested public project release.
+- [ ] Run **Check -> All** and resolve every error and applicable suggestion.
+  (Redo for the 1.2.2 resubmission; the 1.2.1 pass is void.)
 
 ## Namespace and semantic versioning
 
 - [x] Required repository name confirmed by the official converter as
   `MarcoThiel/MMAMixedEffects`.
 - [x] Required public context confirmed as `MarcoThiel`MMAMixedEffects``.
-- [x] This is the first release of a distinct publisher-qualified resource;
-  the official converter retains the tested version 1.2.1.
+- [ ] Version 1.2.1 is LIVE on the repository and BROKEN: it cannot be loaded
+  with Needs (missing context-mapped Kernel/MMAMixedEffects.wl) and its page
+  examples are inert (HoldForm-wrapped cells). This submission is the 1.2.2
+  fix release; confirm the converter carries version 1.2.2 from PacletInfo.wl.
 - [x] Update kernel code, documentation links, definition-notebook examples,
   and notebook setup cells in the converted copy.
 - [x] Run `FixConvertedDocumentation.wls`; the official converter correctly

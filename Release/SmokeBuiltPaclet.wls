@@ -1,6 +1,8 @@
 releaseRoot = DirectoryName[$InputFileName];
 pacletParent = FileNameJoin[{releaseRoot, "PacletFinal"}];
 pacletRoot = FileNameJoin[{pacletParent, "MMAMixedEffects"}];
+expectedVersion = Lookup[First[Get[FileNameJoin[{DirectoryName[releaseRoot],
+  "PacletInfo.wl"}]]], "Version"];
 
 loaded = PacletDirectoryLoad[pacletParent];
 Needs["MMAMixedEffects`"];
@@ -48,6 +50,8 @@ checks = <|
       First@Cases[PacletFind["MMAMixedEffects"],
         p_PacletObject /; p["Location"] === pacletRoot :> p["Version"]],
       Missing["NotFound"]],
+   "ContextMappedLoaderFile" ->
+     FileExistsQ[FileNameJoin[{pacletRoot, "Kernel", "MMAMixedEffects.wl"}]],
    "PublicSymbols" -> And @@ (NameQ /@ {
        "MMAMixedEffects`MixedEffectsModelFit",
        "MMAMixedEffects`GeneralizedMixedEffectsModelFit",
@@ -72,10 +76,10 @@ checks = <|
 Print[checks];
 Export[FileNameJoin[{releaseRoot, "built-paclet-smoke.log"}],
   ToString[InputForm[checks]] <> "\n" <>
-   If[checks["PacletVersion"] === "1.2.1" &&
+   If[checks["PacletVersion"] === expectedVersion &&
      And @@ Values@KeyDrop[checks, "PacletVersion"],
     "BUILT PACLET SMOKE: PASS\n", "BUILT PACLET SMOKE: FAIL\n"], "Text"];
-If[checks["PacletVersion"] === "1.2.1" &&
+If[checks["PacletVersion"] === expectedVersion &&
    And @@ Values@KeyDrop[checks, "PacletVersion"],
   Print["BUILT PACLET SMOKE: PASS"];
   Exit[0],

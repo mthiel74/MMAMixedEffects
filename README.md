@@ -1,6 +1,6 @@
 # MMA MixedEffects
 
-`MMAMixedEffects` 1.2.1 is a native Wolfram Language package for Gaussian,
+`MMAMixedEffects` 1.2.2 is a native Wolfram Language package for Gaussian,
 generalized, and nonlinear mixed-effects models. Models are written with
 ordinary Wolfram expressions; no R formula syntax is introduced. Fitting and
 prediction run locally in the Wolfram kernel and do not require R, Python, a
