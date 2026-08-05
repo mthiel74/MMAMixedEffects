@@ -14,18 +14,18 @@ Official guidance checked on 4 August 2026.
   source URL, keywords, compatibility, disclosures, and author notes.
 - [x] Select the main guide and repository categories in the converter-owned
   chooser controls.
-- [ ] Run **Check -> All** and resolve every error and applicable suggestion.
-  (Redo for the 1.2.2 resubmission; the 1.2.1 pass is void.)
+- [x] Run the official submission scrape/check; it completed with no hints.
+  The independent page-example gate also evaluated all eight Input cells.
 
 ## Namespace and semantic versioning
 
 - [x] Required repository name confirmed by the official converter as
   `MarcoThiel/MMAMixedEffects`.
 - [x] Required public context confirmed as `MarcoThiel`MMAMixedEffects``.
-- [ ] Version 1.2.1 is LIVE on the repository and BROKEN: it cannot be loaded
+- [x] Version 1.2.1 was published broken: it could not be loaded
   with Needs (missing context-mapped Kernel/MMAMixedEffects.wl) and its page
-  examples are inert (HoldForm-wrapped cells). This submission is the 1.2.2
-  fix release; confirm the converter carries version 1.2.2 from PacletInfo.wl.
+  examples were inert (HoldForm-wrapped cells). Corrective version 1.2.2 is
+  now published and the live resource API reports version 1.2.2.
 - [x] Update kernel code, documentation links, definition-notebook examples,
   and notebook setup cells in the converted copy.
 - [x] Run `FixConvertedDocumentation.wls`; the official converter correctly
@@ -68,12 +68,12 @@ Official guidance checked on 4 August 2026.
 - [x] Perform the official local deployment and inspect its resource metadata,
   guide, examples, hero image, licence, and source link. A cloud preview is not
   required for Repository submission.
-- [x] Run the final secret/path scan on the exact 29-file built archive; no
+- [x] Run the final secret/path scan on the exact 30-file built archive; no
   credentials, private keys, email addresses, or local absolute paths found.
 - [x] Obtain explicit author confirmation before submission.
-- [x] Submit archive SHA-256
-  `adb6e3f4456ddf2138f7039b68f4093d65e54847a28b4e4e5b9dcf8e8b8ffcc6`.
-- [x] Record submission ID `9110` and verify the publisher portal reports
-  `MarcoThiel/MMAMixedEffects` version 1.2.1 as **Published**.
-- [x] Open the public resource page and verify installation instructions, the
-  guide, all six symbol pages, version, licence, and source link.
+- [x] Submit local archive SHA-256
+  `044ba48615db1aa4302f86d90dddaddb210e1f9fe1c2823bde7a77b03fa1aa64`.
+- [x] Record corrective submission ID `6922`; the live resource API reports
+  `MarcoThiel/MMAMixedEffects` version 1.2.2.
+- [x] Query the live resource metadata, download the public 1.2.2 server
+  archive, and rerun the qualified-context and three-model smoke test.

@@ -6,7 +6,7 @@ Released 5 August 2026.
 
 - If you installed 1.2.1 from the Wolfram Paclet Repository, run
   `PacletUninstall["MarcoThiel/MMAMixedEffects"]` and then
-  `PacletInstall["MarcoThiel/MMAMixedEffects"]` once 1.2.2 is live —
+  `PacletInstall["MarcoThiel/MMAMixedEffects"]` to install the published 1.2.2 update —
   the PacletManager does not replace a locally installed broken version
   automatically when `Needs` is evaluated.
 

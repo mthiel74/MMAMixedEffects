@@ -1,5 +1,52 @@
 # Paclet Repository submission record
 
+## Corrective update: version 1.2.2
+
+Submitted and published on 5 August 2026.
+
+- Repository name: `MarcoThiel/MMAMixedEffects`
+- Version: `1.2.2`
+- Submission ID: `6922`
+- UUID: `e789641f-fcef-4c39-acbb-267bd933a08a`
+- Submission result: `Success["ResourceSubmission", ...]`
+- Live resource API version after publication: `1.2.2`
+- Public page:
+  https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/
+
+### Exact 1.2.2 archives
+
+- Local submitted build: `MarcoThiel__MMAMixedEffects-1.2.2.paclet`
+- Size: 429861 bytes
+- Local SHA-256:
+  `044ba48615db1aa4302f86d90dddaddb210e1f9fe1c2823bde7a77b03fa1aa64`
+- Public server copy downloaded after publication: 429861 bytes
+- Public server SHA-256:
+  `35ffb3c9b4a41b23bb758f4154200d59055e68379edbb484016dd7557027c598`
+- Files in archive: 30
+- Documentation notebooks: 7
+
+The server copy is repackaged and therefore has a different ZIP hash from the
+local build. Its extracted contents passed the repository candidate smoke test.
+
+### Corrective validation
+
+- The publisher-qualified candidate contains the context-mapped loader
+  `Kernel/MMAMixedEffects.wl`; `Needs["MarcoThiel`MMAMixedEffects`"]` succeeds.
+- Gaussian, generalized, and nonlinear candidate smoke tests passed before
+  submission and again against the downloaded public server archive.
+- All eight resource-page Input cells evaluated; all seven stored Output cells
+  matched at their displayed precision, with no held examples or messages.
+- The complete source suite passed: 275 succeeded, 0 failed.
+- All seven documentation notebooks built successfully; none were skipped.
+- QuickStart, built-paclet smoke, documentation structure, dead-link, secret,
+  credential, email-address, and local-path checks passed.
+- The official submission scrape returned a `ResourceObject` with no hints.
+
+Version 1.2.2 corrects the 1.2.1 context-loading failure, inert and
+non-self-contained repository examples, dead documentation links, and the
+QuickStart property typo. Existing 1.2.1 installations should be uninstalled
+and reinstalled to obtain 1.2.2.
+
 Submission completed on 5 August 2026.
 
 ## Published resource

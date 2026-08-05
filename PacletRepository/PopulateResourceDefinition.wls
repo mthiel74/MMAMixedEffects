@@ -38,6 +38,14 @@ outputCell[expression_] := Cell[BoxData[ToBoxes[expression, StandardForm]], "Out
 initialization = FirstCase[notebook,
   group_Cell /; groupName[group] === "ExampleInitialization" :> group,
   Missing["NotFound"], Infinity];
+(* Some converter versions leave this exact placeholder in the generated
+   initialization cell.  Replace only that RowBox string; traversing every
+   string in the notebook would also rewrite held stylesheet programs. *)
+initialization = initialization /. {
+  "\"MyPublisherID`MyPaclet`\"" ->
+    "\"MarcoThiel`MMAMixedEffects`\"",
+  "MyPublisherID`MyPaclet`" -> "MarcoThiel`MMAMixedEffects`"
+};
 
 notebook = replaceGroup[notebook, "HeroImage", {
   Cell[BoxData[ToBoxes[heroImage, StandardForm]], "Input"]
@@ -163,6 +171,12 @@ notebook = replaceGroup[notebook, "Author Notes", {
   Cell["The clinical character Maya and all patient measurements in the Community article are original fictional and synthetic material created for this project. Public benchmark datasets are attributed in THIRD_PARTY_DATA.md with their upstream package versions and licences.", "Text"]
 }];
 
+(* These sections are optional.  Remove the converter's instructional cells
+   instead of publishing them as literal resource content. *)
+notebook = replaceGroup[notebook, "Related Resource Objects", {}];
+notebook = replaceGroup[notebook, "Source/Reference Citation", {}];
+notebook = replaceGroup[notebook, "Links", {}];
+
 (* Store the main-guide and category choices in the converter-owned controls so
    the notebook is complete even when populated without an interactive front
    end.  These are the same values the chooser widgets write. *)
@@ -192,11 +206,15 @@ If[heldInputCells =!= {},
     " example Input cell(s) are HoldForm-wrapped and would not evaluate."];
   Exit[5]];
 
+remainingDefaultCells = Cases[notebook,
+  cell_Cell /; MemberQ[
+    Flatten[Cases[cell, HoldPattern[CellTags -> tags_] :> Flatten[{tags}],
+      Infinity]], "DefaultContent"], Infinity];
+
 Put[notebook, definition];
 Print["Populated Resource Definition Notebook: ", definition];
-remainingMarkers = StringCount[Import[definition, "Text"], "DefaultContent"];
-Print["Remaining default-content markers: ", remainingMarkers];
-If[remainingMarkers > 0,
+Print["Remaining default-content cells: ", Length[remainingDefaultCells]];
+If[remainingDefaultCells =!= {},
   Print["ERROR: converter placeholder content survived population; a ",
     "TemplateGroupName in this script no longer matches the notebook."];
   Exit[6]];

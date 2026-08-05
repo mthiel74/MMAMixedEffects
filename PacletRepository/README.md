@@ -18,13 +18,14 @@ The Wolfram Language Paclet Repository converter uses the Publisher Slug to
 prefix the paclet name and every public context. The signed-off source uses the
 context `MMAMixedEffects``.
 
-**Status (5 August 2026): version 1.2.1 is live on the repository and broken.**
-The published paclet installs but `Needs["MarcoThiel`MMAMixedEffects`"]` fails
+**Status (5 August 2026): corrective version 1.2.2 is published.** Version
+1.2.1 installed but `Needs["MarcoThiel`MMAMixedEffects`"]` failed
 (`Get::noopen`) because no context-mapped `Kernel/MMAMixedEffects.wl` existed,
 and every example cell on the resource page is inert (`HoldForm`-wrapped by an
-earlier version of `PopulateResourceDefinition.wls`). Version **1.2.2** is the
-fix resubmission; the converter must carry 1.2.2 from `PacletInfo.wl`. The
-original source remains intact.
+earlier version of `PopulateResourceDefinition.wls`). Version **1.2.2** fixes
+both defects and was published as submission **6922**. The public server archive
+was downloaded after publication and passed clean `Needs`, Gaussian,
+generalized, and nonlinear smoke tests. The original source remains intact.
 
 ## Prepared material
 
@@ -90,9 +91,9 @@ submission-client workaround). The live resource is:
 
 https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/
 
-That 1.2.1 candidate verification is now void: the published paclet is broken
-as described above. All conversion, population, documentation-repair, smoke,
-and Check -> All steps must be redone from the 1.2.2 source for the fix
-resubmission. Existing installers of 1.2.1 must run
-`PacletUninstall["MarcoThiel/MMAMixedEffects"]` and reinstall once 1.2.2 is
-live; PacletManager does not upgrade them automatically on `Needs`.
+The 1.2.1 candidate verification is void. The corrective 1.2.2 conversion,
+population, documentation repair, source tests, page-example tests, archive
+build, secret scan, submission scrape, and post-publication server-archive
+smoke all passed. Existing installers of 1.2.1 should run
+`PacletUninstall["MarcoThiel/MMAMixedEffects"]` and reinstall the now-available
+1.2.2 update; PacletManager does not upgrade them automatically on `Needs`.
