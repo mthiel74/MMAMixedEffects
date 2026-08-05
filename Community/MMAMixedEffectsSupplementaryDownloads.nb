@@ -1,0 +1,103 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      3561,         94]
+NotebookOptionsPosition[      2206,         61]
+NotebookOutlinePosition[      3244,         92]
+CellTagsIndexPosition[      3201,         89]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["MMAMixedEffects paclet: download", "Title",ExpressionUUID->"d457ee73-8366-4cbc-8b3f-a6ef64548e87"],
+
+Cell["\<\
+The MMAMixedEffects 1.2.1 paclet, evaluated demo notebook, documentation \
+guide, and ZIP bundle can be downloaded from this dedicated Dropbox folder:\
+\>", "Text",ExpressionUUID->"e4cc2e0d-238e-4a23-a541-70b59d777b15"],
+
+Cell[TextData[ButtonBox["Download MMAMixedEffects 1.2.1",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://www.dropbox.com/scl/fo/5rt4xnyu8utbhzl838ybv/AC_\
+zeDEhJ6fa45u7J5jjsWw?rlkey=s32y0v4atz12hzey4syjv0f6z&st=nh1oz2ok&dl=0"], None},
+ ButtonNote->
+  "https://www.dropbox.com/scl/fo/5rt4xnyu8utbhzl838ybv/AC_\
+zeDEhJ6fa45u7J5jjsWw?rlkey=s32y0v4atz12hzey4syjv0f6z&st=nh1oz2ok&dl=0"]], \
+"Text",
+ CellFrame->{{2, 2}, {2, 2}},
+ CellMargins->{{70, 70}, {14, 16}},
+ CellFrameColor->RGBColor[0.153, 0.51, 0.64],
+ TextAlignment->Center,
+ FontSize->19,
+ FontWeight->Bold,
+ FontColor->RGBColor[0.153, 0.51, 0.64],
+ Background->RGBColor[
+  0.94, 0.98, 1.],ExpressionUUID->"7a4c3ccd-4548-4acf-81ca-93d46fbd08d8"],
+
+Cell["\<\
+The shared folder is available for view and download without a Dropbox \
+account.\
+\>", "Text",ExpressionUUID->"c0a01e19-38ad-4776-8b1e-ed4bea17d0cf"],
+
+Cell[TextData[{
+ "I will also prepare MMAMixedEffects for submission to the ",
+ ButtonBox["Wolfram Paclet Repository",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://resources.wolframcloud.com/PacletRepository/"], None},
+  ButtonNote->"https://resources.wolframcloud.com/PacletRepository/"],
+ " and will update the main Community post if it is accepted."
+}], "Text",ExpressionUUID->"abbe152c-c468-4046-965e-2a50f83544d8"]
+},
+WindowSize->{1040, 700},
+WindowMargins->{{Automatic, 70}, {Automatic, 40}},
+ShowCellBracket->True,
+TaggingRules-><|"Version" -> "1.2.1", "PublicFolderVerified" -> True|>,
+Magnification->1.15,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->Notebook[{
+   Cell[
+    StyleData[StyleDefinitions -> "Default.nb"]], 
+   Cell[
+    StyleData["Title"], CellMargins -> {{0, 3}, {18, 8}}, FontFamily -> 
+    "Roboto Condensed", FontSize -> 38, FontColor -> 
+    RGBColor[0.153, 0.51, 0.64]], 
+   Cell[
+    StyleData["Text"], CellMargins -> {{0, 10}, {8, 10}}, 
+    LineSpacing -> {1.16, 0}, FontFamily -> "Source Sans Pro", FontSize -> 
+    15]}, Visible -> False, FrontEndVersion -> 
+  "15.0 for Mac OS X ARM (64-bit) (July 2, 2026)", StyleDefinitions -> 
+  "PrivateStylesheetFormatting.nb"],
+ExpressionUUID->"4ca020e7-d0e5-4a45-a3bc-9191630fe4ac"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 104, 0, 80, "Title",ExpressionUUID->"d457ee73-8366-4cbc-8b3f-a6ef64548e87"],
+Cell[661, 22, 229, 3, 80, "Text",ExpressionUUID->"e4cc2e0d-238e-4a23-a541-70b59d777b15"],
+Cell[893, 27, 710, 17, 80, "Text",ExpressionUUID->"7a4c3ccd-4548-4acf-81ca-93d46fbd08d8"],
+Cell[1606, 46, 160, 3, 80, "Text",ExpressionUUID->"c0a01e19-38ad-4776-8b1e-ed4bea17d0cf"],
+Cell[1769, 51, 433, 8, 80, "Text",ExpressionUUID->"abbe152c-c468-4046-965e-2a50f83544d8"]
+}
+]
+*)
+
+(* End of internal cache information *)
