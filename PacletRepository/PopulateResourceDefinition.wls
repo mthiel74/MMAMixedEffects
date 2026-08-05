@@ -49,7 +49,7 @@ notebook = replaceGroup[notebook, "Details", {
   Cell["Fit Gaussian linear mixed models by ML or REML, generalized mixed models by Laplace or adaptive Gauss-Hermite quadrature, and nonlinear mixed models from symbolic Wolfram expressions.", "Notes"],
   Cell["Random-effect specifications support correlated or independent random slopes, multiple crossed factors, and explicit nested grouping. Gaussian models additionally support residual correlation structures, heteroscedastic variance functions, weights, offsets, missing-row auditing, and Satterthwaite or Kenward-Roger inference.", "Notes"],
   Cell["The release includes 275 focused Wolfram verification tests plus live reference comparisons with lme4, nlme, glmmTMB, lmerTest, pbkrtest, and statsmodels. External languages are optional validation tools and are never called by a fitting function.", "Notes"],
-  Cell["The installed guide and six reference pages document syntax, Details and Options, fitted-model properties, diagnostics, applications, and evaluated examples.", "Notes"]
+  Cell["The installed guide and six reference pages document usage syntax, detailed behavior, fitted-model properties, diagnostics, applications, and evaluated examples.", "Notes"]
 }];
 
 exampleCells = DeleteCases[{

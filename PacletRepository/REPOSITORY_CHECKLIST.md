@@ -29,12 +29,12 @@ Official guidance checked on 4 August 2026.
 - [x] Update kernel code, documentation links, definition-notebook examples,
   and notebook setup cells in the converted copy.
 - [x] Run `FixConvertedDocumentation.wls`; the official converter correctly
-  rewrites kernel contexts but leaves some built documentation contexts and
-  paclet links unchanged.
-- [x] Run the publisher-qualified candidate smoke test: paclet name, context,
-  and converged Gaussian fit pass.
-- [ ] Re-run the complete numerical and presentation gates against a
-  repository build after the definition notebook passes its official checks.
+  rewrites kernel contexts but leaves public-symbol declarations,
+  documentation categorization metadata, URIs, paclet tags, paclet object
+  lookups, and some links unchanged.
+- [x] Confirm the signed-off 275-test source release, then run the
+  publisher-qualified archive smoke test: paclet name, public context, and
+  converged Gaussian, generalized, and nonlinear fits pass.
 
 ## Documentation
 
@@ -65,9 +65,15 @@ Official guidance checked on 4 August 2026.
   documentation notebooks built successfully.
 - [x] Load the built output in a clean Wolfram session and run Gaussian,
   generalized, and nonlinear smoke tests.
-- [ ] Perform a personal cloud deployment and inspect the generated web page.
-  The 4 August 2026 CloudPreview upload returned `ConfirmationFailed`; a
-  follow-up account query found no matching private cloud object.
-- [ ] Run the final secret/path scan on exactly the files to be submitted.
-- [ ] Obtain explicit author confirmation immediately before clicking
-  **Submit to Repository**.
+- [x] Perform the official local deployment and inspect its resource metadata,
+  guide, examples, hero image, licence, and source link. A cloud preview is not
+  required for Repository submission.
+- [x] Run the final secret/path scan on the exact 29-file built archive; no
+  credentials, private keys, email addresses, or local absolute paths found.
+- [x] Obtain explicit author confirmation before submission.
+- [x] Submit archive SHA-256
+  `adb6e3f4456ddf2138f7039b68f4093d65e54847a28b4e4e5b9dcf8e8b8ffcc6`.
+- [x] Record submission ID `9110` and verify the publisher portal reports
+  `MarcoThiel/MMAMixedEffects` version 1.2.1 as **Published**.
+- [x] Open the public resource page and verify installation instructions, the
+  guide, all six symbol pages, version, licence, and source link.

@@ -34,10 +34,14 @@ submission. The original source remains intact.
 - `PopulateResourceDefinition.wls` fills the official converted definition
   notebook with the hero, landing-page copy, concise examples, authorship,
   source link, keywords, compatibility, disclosures, and provenance note.
-- `FixConvertedDocumentation.wls` repairs documentation contexts and paclet
-  links that the official converter leaves at the unqualified source name.
+- `FixConvertedDocumentation.wls` declares all six public symbols and repairs
+  documentation contexts, categorization metadata, URIs, paclet tags, paclet
+  object lookups, and links that the official converter leaves at the
+  unqualified source name.
 - `SmokeRepositoryCandidate.wls` verifies the publisher-qualified name,
-  public context, and a converged Gaussian fit.
+  public context, and converged Gaussian, generalized, and nonlinear fits.
+- `SUBMISSION_RECORD.md` records the exact submitted archive, validation
+  evidence, submission identifier, client workaround, and public URL.
 
 ## Safe conversion workflow
 
@@ -70,16 +74,18 @@ The signed-in publisher page was verified on 4 August 2026: account Publisher
 ID `marcothiel`, Publisher Slug `MarcoThiel`, display name Marco Thiel. No
 pending submission existed at the time of inspection.
 
-The converted candidate passes documentation-namespace repair, the official
-definition-notebook checks, and publisher-qualified Gaussian, generalized, and
-nonlinear smoke fits. The main guide and three relevant categories are stored
-in the converter controls, and the official builder produces the complete
-1.2.1 archive with all seven documentation notebooks built successfully. The
-only remaining official check item is the non-blocking suggestion that a new
-Repository resource would typically start at version 1.0.0; version 1.2.1 is
-retained to match the already-tested public project release.
+The converted candidate passes documentation-namespace and metadata repair,
+the official definition-notebook checks, and publisher-qualified Gaussian,
+generalized, and nonlinear smoke fits. The main guide and three relevant
+categories are stored in the converter controls, and the official builder
+produces the complete 1.2.1 archive with all seven documentation notebooks
+built successfully. The only official check item is the non-blocking
+suggestion that a new Repository resource would typically start at version
+1.0.0; version 1.2.1 is retained to match the already-tested public project
+release.
 
-A private CloudPreview upload was attempted on 4 August 2026, but Wolfram's
-resource registration returned `ConfirmationFailed` and produced no matching
-private cloud object or preview link. Final Repository submission remains
-deliberately unperformed.
+The official local deployment was inspected on 5 August 2026. The final
+archive was submitted as submission **9110** and published directly as
+`MarcoThiel/MMAMixedEffects` version **1.2.1**. The live resource is:
+
+https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/

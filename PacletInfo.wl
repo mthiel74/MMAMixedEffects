@@ -7,7 +7,19 @@ PacletObject[<|
   "License" -> "MIT",
   "PrimaryContext" -> "MMAMixedEffects`",
   "Extensions" -> {
-    {"Kernel", "Root" -> "Kernel", "Context" -> {"MMAMixedEffects`"}},
+    {
+      "Kernel",
+      "Root" -> "Kernel",
+      "Context" -> {"MMAMixedEffects`"},
+      "Symbols" -> {
+        "MMAMixedEffects`MixedEffectsModelFit",
+        "MMAMixedEffects`GeneralizedMixedEffectsModelFit",
+        "MMAMixedEffects`NonlinearMixedEffectsModelFit",
+        "MMAMixedEffects`MixedEffectsModel",
+        "MMAMixedEffects`MixedEffectsFamily",
+        "MMAMixedEffects`NestedGrouping"
+      }
+    },
     {"Documentation", "Language" -> "English"}
   }
 |>]
