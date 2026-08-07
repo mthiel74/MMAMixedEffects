@@ -1,5 +1,5 @@
 Notebook[{Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", 
-      CellTags -> "New"], " | Modified in: ", Cell["1.2.3", "HistoryData", 
+      CellTags -> "New"], " | Modified in: ", Cell["1.2.4", "HistoryData", 
       CellTags -> "Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", 
       CellTags -> "Obsolete"]}], "History"], 
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"], 

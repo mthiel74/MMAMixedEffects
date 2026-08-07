@@ -1,12 +1,23 @@
 {
   "comparisons": 2,
+  "data_md5": "b3c56d4ca1cfc0adb894aea34d9b567e",
   "failed": [],
+  "inference_comparisons": 4,
+  "inference_failed": [],
+  "inference_passed": 4,
   "passed": 2,
   "tolerances": {
     "contrast": 1e-05,
-    "contrast_se": 0.0002,
     "fixed": 1e-05,
+    "fixed_covariance": 0.0002,
+    "inference_df": 0.005,
+    "inference_estimate": 1e-05,
+    "inference_interval": 0.0005,
+    "inference_p_value": 2e-05,
+    "inference_standard_error": 0.0002,
     "log_likelihood": 0.0002,
+    "normal_p_value": 0.0002,
+    "standard_error": 0.0002,
     "variance_relative": 0.0005
   }
 }

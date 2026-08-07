@@ -105,7 +105,7 @@ extendedExamplesGroup[sections_List] := Cell[CellGroupData[Join[{
 
 metadataCells[name_String, keywords_List] := {
   Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-    " | Modified in: ", Cell["1.2.3", "HistoryData", CellTags -> "Modified"],
+    " | Modified in: ", Cell["1.2.4", "HistoryData", CellTags -> "Modified"],
     " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
     "History"],
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],
@@ -210,7 +210,7 @@ nestedHierarchy = Graph[
 
 patientResult = Grid[{
   {Style["visit-5 analysis", Bold], Style["contrast", Bold], Style["SE", Bold],
-    Style["p-value", Bold], Style["decision", Bold]},
+    Style["normal-Wald p-value", Bold], Style["decision", Bold]},
   {"independent rows", 1.4279, .5755, .0131, "significant"},
   {"patient random intercept", 1.4279, .8004, .0744, "not significant"}},
   Frame -> All, Background -> {None, {LightGray, White, RGBColor[.93, .97, 1]}},
@@ -236,7 +236,7 @@ docVisualExamples = <|
     {"Fit a treatment-by-time patient random-intercept model with seeded IID residual errors:",
       "patientFit=MixedEffectsModelFit[patientData,{1,time,treatment,time treatment},{{1},patient},{time,treatment,patient},Method->\"REML\"]",
       Style["MixedEffectsModel[GaussianLinear, REML, 144 observations, 24 groups]", Bold]},
-    {"Compare the pre-specified visit-5 contrast with a row-independent fit:",
+    {"Compare an illustrative visit-5 contrast with a row-independent fit:",
       "rowFit=LinearModelFit[patientData[[All,{1,2,4}]],{1,time,treatment,time treatment},{time,treatment}];\nc={0.,0.,1.,5.};\nsummary[beta_,cov_]:=With[{e=c.beta,s=Sqrt[c.cov.c]},{e,s,2(1-CDF[NormalDistribution[],Abs[e/s]])}];\n{summary[Values[rowFit[\"BestFitParameters\"]],rowFit[\"CovarianceMatrix\"]],summary[Values[patientFit[\"FixedEffects\"]],patientFit[\"FixedEffectCovariance\"]]}", patientResult},
     {"Visualize all patient trajectories and the population trends:",
       "Show[ListLinePlot[patientTrajectories],populationCurves]",
@@ -736,7 +736,7 @@ guide = Notebook[{
   Cell[CellGroupData[{
     Cell["Metadata", "MetadataSection"],
     Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-      " | Modified in: ", Cell["1.2.3", "HistoryData", CellTags -> "Modified"],
+      " | Modified in: ", Cell["1.2.4", "HistoryData", CellTags -> "Modified"],
       " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
       "History"],
     Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],

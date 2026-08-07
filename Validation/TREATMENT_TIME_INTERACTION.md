@@ -18,7 +18,9 @@ b_i ~ N(0, tau^2),     epsilon_ij ~ IID N(0, sigma^2).
 
 Residual errors are conditionally IID; repeated observations remain
 marginally correlated because they share `b_i`. At visit `t`, the treatment
-contrast is `beta_2 + t beta_3`. The release gate pre-specifies visit 5.
+contrast is `beta_2 + t beta_3`. The synthetic demonstration explicitly
+defines visit 5 as its illustrative final-visit estimand; this is not a claim
+of protocol pre-specification.
 
 ## Independent implementations
 
@@ -30,11 +32,18 @@ fit that exact CSV:
 - `RunTreatmentTimeRReference.R` — `lme4::lmer`;
 - `RunTreatmentTimePythonReference.py` — `statsmodels.MixedLM`.
 
-`CompareTreatmentTimeReferences.py` requires agreement for all four fixed
-effects, both variance components, REML log likelihood, visit-5 contrast, and
-visit-5 standard error. The fixed, likelihood, contrast, contrast-SE, and
-relative variance tolerances are respectively `1e-5`, `2e-4`, `1e-5`, `2e-4`,
-and `5e-4`.
+`CompareTreatmentTimeReferences.py` verifies the data MD5 and software
+versions, then requires agreement for all four fixed effects, the complete
+4-by-4 fixed-effect covariance matrix, both variance components, REML log
+likelihood, interaction uncertainty, and every visit-specific contrast and
+standard error. It also compares Satterthwaite and Kenward-Roger estimates,
+standard errors, degrees of freedom, intervals, and p-values with R
+`lmerTest`/`pbkrtest`. All tolerances are declared in the comparison program
+and recorded in `treatment-time-summary.json`.
+
+`RunTreatmentTimeSensitivity.wls` adds converged random-slope and categorical-
+visit sensitivity fits. These are longitudinal LMM checks, not a relabelling
+of the demonstration as a residual-only regulatory MMRM.
 
 The current Wolfram estimates are
 
@@ -53,7 +62,10 @@ The current Wolfram estimates are
 Both external comparisons pass. The row-independent and mixed fits estimate
 the same visit-5 mean difference in this balanced example, but the standard
 errors differ: 0.5755 versus 0.8004. Treating 144 rows as independent produces
-`p = 0.0131`; respecting 24 randomized patients produces `p = 0.0744`.
+`p = 0.0131`; respecting 24 patients assigned at patient level produces
+`p = 0.0744` with normal-Wald inference and `p = 0.0874` with Kenward-Roger
+degrees of freedom. The interaction has estimate 0.3051, SE 0.0565, and
+Kenward-Roger `p = 3.58e-7`.
 
 ## Reproduce
 
@@ -64,6 +76,8 @@ R_LIBS_USER=/path/to/R/library Rscript Validation/RunTreatmentTimeRReference.R
 /path/to/scientific-python Validation/RunTreatmentTimePythonReference.py
 /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
   -script Validation/RunTreatmentTimeWolframReference.wls
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
+  -script Validation/RunTreatmentTimeSensitivity.wls
 /path/to/scientific-python Validation/CompareTreatmentTimeReferences.py
 ```
 

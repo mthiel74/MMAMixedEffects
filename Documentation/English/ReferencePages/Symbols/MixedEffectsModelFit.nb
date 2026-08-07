@@ -1,5 +1,5 @@
 Notebook[{Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", 
-      CellTags -> "New"], " | Modified in: ", Cell["1.2.3", "HistoryData", 
+      CellTags -> "New"], " | Modified in: ", Cell["1.2.4", "HistoryData", 
       CellTags -> "Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", 
       CellTags -> "Obsolete"]}], "History"], 
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"], 
@@ -328,9 +328,10 @@ random-intercept model with seeded IID residual errors:", "ExampleText"],
          "Input"], Cell[BoxData[StyleBox["\"MixedEffectsModel[GaussianLinear, \
 REML, 144 observations, 24 groups]\"", Bold, StripOnInput -> False]], 
          "Output", GeneratedCell -> True, CellAutoOverwrite -> True]}, 
-       Open]], Cell["", "ExampleDelimiter"], Cell["Compare the pre-specified \
-visit-5 contrast with a row-independent fit:", "ExampleText"], 
-     Cell[CellGroupData[
+       Open]], Cell["", "ExampleDelimiter"], 
+     Cell[
+      "Compare an illustrative visit-5 contrast with a row-independent fit:", 
+      "ExampleText"], Cell[CellGroupData[
        {Cell[BoxData[RowBox[{RowBox[{"rowFit", "=", RowBox[{"LinearModelFit", 
                 "[", RowBox[{RowBox[{"patientData", "\[LeftDoubleBracket]", 
                     RowBox[{"All", ",", RowBox[{"{", RowBox[{"1", ",", "2", 
@@ -363,8 +364,8 @@ visit-5 contrast with a row-independent fit:", "ExampleText"],
         Cell[BoxData[TagBox[GridBox[{{StyleBox["\"visit-5 analysis\"", Bold, 
                StripOnInput -> False], StyleBox["\"contrast\"", Bold, 
                StripOnInput -> False], StyleBox["\"SE\"", Bold, 
-               StripOnInput -> False], StyleBox["\"p-value\"", Bold, 
-               StripOnInput -> False], StyleBox["\"decision\"", Bold, 
+               StripOnInput -> False], StyleBox["\"normal-Wald p-value\"", 
+               Bold, StripOnInput -> False], StyleBox["\"decision\"", Bold, 
                StripOnInput -> False]}, {"\"independent rows\"", "1.4279`", 
               "0.5755`", "0.0131`", "\"significant\""}, 
              {"\"patient random intercept\"", "1.4279`", "0.8004`", 

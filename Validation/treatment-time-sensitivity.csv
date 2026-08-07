@@ -1,0 +1,4 @@
+"Model","FinalVisitContrast","FinalVisitSE","LogLikelihood","ResidualVariance","Converged","SingularFit"
+"Linear visit + random intercept",1.4279328827211435,0.8004021558622143,-178.04933323035712,0.3357161721421594,TRUE,FALSE
+"Linear visit + random intercept and slope",1.4279328827211877,0.7948950543727937,-177.9334178481305,0.32652096430682287,TRUE,FALSE
+"Categorical visit + random intercept",1.3130060556494478,0.8167355181306721,-176.07643676448384,0.3340538614507746,TRUE,FALSE

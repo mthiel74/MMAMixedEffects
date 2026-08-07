@@ -27,10 +27,13 @@ both defects and was published as submission **6922**. The public server archive
 was downloaded after publication and passed clean `Needs`, Gaussian,
 generalized, and nonlinear smoke tests. The original source remains intact.
 
-**Update candidate (7 August 2026):** version 1.2.3 is prepared locally with
-the treatment-by-time IID example, 285 passing tests, rebuilt documentation,
-and a clean built-paclet smoke test. It has not been submitted to the Wolfram
-Paclet Repository; publication remains a separate author-confirmed action.
+**Update candidate (7 August 2026):** version 1.2.4 is prepared locally with
+the adversarially reviewed treatment-by-time IID example, 295 passing tests,
+expanded R/Python and small-sample validation, rebuilt documentation, and a
+clean built-paclet smoke test. A disposable publisher-qualified conversion also
+passed namespace and Gaussian, generalized, and nonlinear smoke checks. It has
+not been submitted to the Wolfram Paclet Repository; publication remains a
+separate author-confirmed action.
 
 ## Prepared material
 
@@ -72,7 +75,7 @@ Paclet Repository; publication remains a separate author-confirmed action.
    and the converted paclet copy; it evaluates every example Input cell the
    way a page visitor would and fails on messages, `$Failed`, inert
    `HoldForm` cells, or unevaluated fit calls.
-8. Run the full 285-test gate, external-reference validation, documentation
+8. Run the full 295-test gate, external-reference validation, documentation
    checks, neutral-path build, built-paclet smoke suite, secret scan, and PDF
    visual QA again. A namespace conversion is not accepted on the strength of
    mechanical replacement alone.

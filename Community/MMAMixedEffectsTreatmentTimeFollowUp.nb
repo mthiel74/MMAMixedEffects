@@ -1,15 +1,29 @@
 Notebook[{Cell["When treatment changes with time", "Title"], 
   Cell["A short MMAMixedEffects follow-up: an interaction, IID residuals, and \
 independent validation", "Subtitle"], 
-  Cell["Marco Thiel - MMAMixedEffects 1.2.3 - evaluated 7 August 2026", 
+  Cell["Marco Thiel - MMAMixedEffects 1.2.4 - evaluated 7 August 2026", 
    "Subsubtitle", FontSlant -> Italic, FontColor -> GrayLevel[0.42]], 
   Cell[TextData[{StyleBox["A reader made a good suggestion.", 
-      FontWeight -> Bold], " In the original opening example, treatment \
-shifted the entire trajectory by a constant amount and the reproducible \
-residual term followed a deterministic sine pattern. This follow-up makes the \
+      FontWeight -> Bold], " In the ", 
+     ButtonBox["original MMAMixedEffects post", BaseStyle -> "Hyperlink", 
+      ButtonData -> {URL["https://github.com/mthiel74/MMAMixedEffects/blob/ma\
+in/Community/MMAMixedEffectsCommunityPost.nb"], None}], ", treatment shifted \
+the entire trajectory by a constant amount and the reproducible residual term \
+followed a deterministic sine pattern. This separate follow-up makes the \
 longitudinal assumptions more transparent: treatment changes the slope over \
 time, patient random intercepts create repeated-measure dependence, and the \
 observation-level residuals are seeded IID Gaussian draws."}], "Text"], 
+  Cell[TextData[{StyleBox["Run this notebook from the repository checkout.", 
+      FontWeight -> Bold], " The first cell deliberately loads the local \
+source used to generate these results. It does not install an older online \
+paclet or require R or Python for ordinary package use."}], "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"repoRoot", "=", 
+        RowBox[{"DirectoryName", "[", RowBox[{"NotebookDirectory", "[", 
+            "]"}], "]"}]}], ";", RowBox[{"Get", "[", 
+        RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{"repoRoot", ",", 
+              "\"Kernel\"", ",", "\"PublicAPI.wl\""}], "}"}], "]"}], "]"}], 
+      ";", RowBox[{"ClearAll", "[", RowBox[{"time", ",", "treatment", ",", 
+          "patient"}], "]"}], ";"}]], "Input"], 
   Cell[BoxData[GraphicsBox[
      {{{}, InterpretationBox[
         {TagBox[{{{}, {}, TagBox[{Hue[0.67, 0.6, 0.6], Directive[PointSize[
@@ -2042,6 +2056,13 @@ observation-level residuals are seeded IID Gaussian draws."}], "Text"],
           {3, FormBox["3", TraditionalForm]}, 
           {4, FormBox["4", TraditionalForm]}, 
           {5, FormBox["5", TraditionalForm]}}, None}}, 
+      Epilog -> InsetBox[BoxData[FormBox[FrameBox[TemplateBox[
+            {StyleBox["\"blue\"", RGBColor[0.12, 0.47, 0.72], Bold, 
+              StripOnInput -> False], "\" control   \"", 
+             StyleBox["\"orange\"", RGBColor[0.9, 0.32, 0.16], Bold, 
+              StripOnInput -> False], "\" treatment\""}, "RowDefault"], 
+           Background -> GrayLevel[1], FrameStyle -> GrayLevel[0.85], 
+           StripOnInput -> False], TraditionalForm]], Scaled[{0.25, 0.9}]], 
       ImagePadding -> {{70, 18}, {54, 18}}, PlotRange -> 
        {{-0.2, 5.2}, {5.5, 16.8}}, PlotTheme -> "Scientific", 
       ImageSize -> 720, DisplayFunction -> Identity, 
@@ -2182,7 +2203,39 @@ because both contain ", StyleBox["b", FontSlant -> Italic],
   Cell[TextData[{"The estimated interaction is ", StyleBox["0.3051", 
       FontFamily -> "Source Code Pro"], " response units per visit. It \
 answers whether the two trajectories change at different rates. It is not \
-itself the treatment difference at a particular visit."}], "Text"], 
+itself the treatment difference at a particular visit. The table reports the \
+Kenward-Roger small-sample result, independently matched to R's \
+lmerTest/pbkrtest implementation."}], "Text"], 
+  Cell[BoxData[TagBox[GridBox[{{StyleBox["\"estimand\"", Bold, 
+         StripOnInput -> False], StyleBox["\"estimate\"", Bold, 
+         StripOnInput -> False], StyleBox["\"SE\"", Bold, 
+         StripOnInput -> False], StyleBox["\"df\"", Bold, 
+         StripOnInput -> False], StyleBox["\"95% interval\"", Bold, 
+         StripOnInput -> False], StyleBox["\"p-value\"", Bold, 
+         StripOnInput -> False]}, {"\"time x treatment slope\"", 
+        TagBox[InterpretationBox[StyleBox["\"0.3051\"", 
+           ShowStringCharacters -> False], 0.30507331788908976, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.0565\"", 
+           ShowStringCharacters -> False], 0.05654464499441459, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"118.00\"", 
+           ShowStringCharacters -> False], 118.00000000000063, 
+          AutoDelete -> True], NumberForm[#1, {7, 2}] & ], 
+        TemplateBox[{TagBox[InterpretationBox[StyleBox["\"0.193\"", 
+             ShowStringCharacters -> False], 0.1930995265616588, 
+            AutoDelete -> True], NumberForm[#1, {7, 3}] & ], "\", \"", 
+          TagBox[InterpretationBox[StyleBox["\"0.417\"", 
+             ShowStringCharacters -> False], 0.4170471092165207, 
+            AutoDelete -> True], NumberForm[#1, {7, 3}] & ]}, "RowDefault"], 
+        "\"3.58 x 10^-7\""}}, GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+      AutoDelete -> False, GridBoxBackground -> {"Columns" -> {{None}}, 
+        "Rows" -> {RGBColor[0.91, 0.94, 0.97], GrayLevel[1]}}, 
+      GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+      GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+        "Rows" -> {{Automatic}}}, GridBoxSpacings -> {"Columns" -> {{0.85}}, 
+        "Rows" -> {{0.75}}}, BaseStyle -> {FontSize -> 13}], "Grid"]], 
+   "Output", ShowCellLabel -> False, TextAlignment -> Center], 
   Cell["Visit-specific estimands", "Subsection"], 
   Cell[BoxData[FormBox[RowBox[{"\[CapitalDelta]", "(", "t", ")", "=", 
        SubscriptBox["\[Beta]", "2"], "+", 
@@ -2200,25 +2253,25 @@ itself the treatment difference at a particular visit."}], "Text"],
            RowBox[{"c", "[", "t", "]"}]}]]}], ";"}]], "Input"], 
   Cell[BoxData[GraphicsBox[{{GrayLevel[0.55], Dashing[{Small, Small}], 
        LineBox[{{-0.25, 0}, {5.25, 0}}]}, {{RGBColor[0.9, 0.31, 0.14], 
-        AbsoluteThickness[2], LineBox[{{-0.07, -1.225469867211229}, 
-          {-0.07, 1.0306024537627652}}], PointSize[0.015], 
-        PointBox[{-0.07, -0.097433706724232}]}, {RGBColor[0.9, 0.31, 0.14], 
+        AbsoluteThickness[2], LineBox[{{-0.07, -1.225469867211257}, 
+          {-0.07, 1.0306024537627358}}], PointSize[0.015], 
+        PointBox[{-0.07, -0.09743370672426055}]}, {RGBColor[0.9, 0.31, 0.14], 
         AbsoluteThickness[2], LineBox[{{0.9299999999999999, 
-           -0.6392416508822167}, {0.9299999999999999, 1.0545208732119138}}], 
+           -0.6392416508822331}, {0.9299999999999999, 1.0545208732118962}}], 
         PointSize[0.015], PointBox[{0.9299999999999999, 
-          0.20763961116484858}]}, {RGBColor[0.9, 0.31, 0.14], 
-        AbsoluteThickness[2], LineBox[{{1.93, -0.15029462620205858}, 
-          {1.93, 1.175720484309917}}], PointSize[0.015], 
-        PointBox[{1.93, 0.5127129290539292}]}, {RGBColor[0.9, 0.31, 0.14], 
-        AbsoluteThickness[2], LineBox[{{2.93, 0.15477869168702252}, 
-          {2.93, 1.4807938021989973}}], PointSize[0.015], 
-        PointBox[{2.93, 0.8177862469430098}]}, {RGBColor[0.9, 0.31, 0.14], 
-        AbsoluteThickness[2], LineBox[{{3.93, 0.2759783027850262}, 
-          {3.93, 1.9697408268791547}}], PointSize[0.015], 
-        PointBox[{3.93, 1.1228595648320905}]}, {RGBColor[0.9, 0.31, 0.14], 
-        AbsoluteThickness[2], LineBox[{{4.93, 0.2998967222341753}, 
-          {4.93, 2.555969043208167}}], PointSize[0.015], 
-        PointBox[{4.93, 1.427932882721171}]}}, 
+          0.20763961116483154}]}, {RGBColor[0.9, 0.31, 0.14], 
+        AbsoluteThickness[2], LineBox[{{1.93, -0.15029462620206369}, 
+          {1.93, 1.175720484309911}}], PointSize[0.015], 
+        PointBox[{1.93, 0.5127129290539236}]}, {RGBColor[0.9, 0.31, 0.14], 
+        AbsoluteThickness[2], LineBox[{{2.93, 0.1547786916870284}, 
+          {2.93, 1.480793802199003}}], PointSize[0.015], 
+        PointBox[{2.93, 0.8177862469430157}]}, {RGBColor[0.9, 0.31, 0.14], 
+        AbsoluteThickness[2], LineBox[{{3.93, 0.275978302785043}, 
+          {3.93, 1.9697408268791725}}], PointSize[0.015], 
+        PointBox[{3.93, 1.1228595648321078}]}, {RGBColor[0.9, 0.31, 0.14], 
+        AbsoluteThickness[2], LineBox[{{4.93, 0.2998967222342033}, 
+          {4.93, 2.5559690432081963}}], PointSize[0.015], 
+        PointBox[{4.93, 1.4279328827212}]}}, 
       {{RGBColor[0.1, 0.5, 0.76], AbsoluteThickness[2.5], 
         LineBox[{{0.07, -1.6662219322142449}, {0.07, 1.4713545187656345}}], 
         PointSize[0.017], PointBox[{0.07, -0.09743370672430525}]}, 
@@ -2245,10 +2298,11 @@ itself the treatment difference at a particular visit."}], "Text"],
            "RowDefault"], Background -> GrayLevel[1], FrameStyle -> 
            GrayLevel[0.85], StripOnInput -> False], TraditionalForm]], 
        Scaled[{0.36, 0.9}]]}, Frame -> True, FrameLabel -> 
-      {FormBox["\"visit\"", TraditionalForm], None}, 
+      {FormBox["\"visit\"", TraditionalForm], 
+       FormBox["\"estimated treatment difference\"", TraditionalForm]}, 
      PlotLabel -> FormBox[StyleBox[
-        "\"Treatment contrast with 95% interval\"", FontFamily -> 
-         "Source Sans Pro", FontSize -> 17, GrayLevel[0.08], 
+        "\"Estimated treatment difference with 95% interval\"", 
+        FontFamily -> "Source Sans Pro", FontSize -> 17, GrayLevel[0.08], 
         StripOnInput -> False], TraditionalForm], 
      LabelStyle -> Directive[FontFamily -> "Source Sans Pro", FontSize -> 17, 
        GrayLevel[0.08]], FrameTicksStyle -> 
@@ -2269,46 +2323,48 @@ itself the treatment difference at a particular visit."}], "Text"],
       {{-0.3, 5.3}, {-1.95, 3.45}}, ImageSize -> 720]], "Output", 
    ShowCellLabel -> False, TextAlignment -> Center], 
   Cell["Both analyses estimate the same balanced-design mean trajectory. \
-Their uncertainty differs because only the mixed model recognises 24 \
-randomized patients rather than 144 independent experimental units.", "Text", 
-   FontSlant -> Italic, FontSize -> 11, FontColor -> GrayLevel[0.36], 
+Their uncertainty differs because only the mixed model recognises 24 patients \
+assigned at patient level rather than 144 independent experimental units.", 
+   "Text", FontSlant -> Italic, FontSize -> 11, FontColor -> GrayLevel[0.36], 
    CellMargins -> {{65, 65}, {2, 12}}], 
   Cell["3. The clinical question is a contrast, not one coefficient", 
-   "Section"], Cell[TextData[{"At visit 5 the estimated treatment difference \
-is 1.428. The row-independent calculation reports p=0.013; the patient model \
-reports p=0.074. Meanwhile, the treatment-by-time interaction is clearly \
-positive. These are not contradictory results: one asks whether slopes \
-differ, while the other asks whether the groups differ at a specified visit."}\
-], "Text"], 
-  Cell[BoxData[TagBox[GridBox[{{StyleBox["\"analysis\"", Bold, 
+   "Section"], Cell[TextData[{"For this illustration, define the final-visit \
+treatment difference before looking at the fit. At visit 5 its estimate is \
+1.428. The invalid row-independent calculation reports p=0.013; the patient \
+model reports p=0.074 with a normal Wald reference and p=0.087 with \
+Kenward-Roger degrees of freedom. The interaction estimate is 0.305 (SE \
+0.057, 95% interval 0.193 to 0.417; p=3.58 x 10^-7). These are not \
+contradictory results: one asks whether slopes differ, while the other asks \
+whether the groups differ at a specified visit."}], "Text"], 
+  Cell[BoxData[TagBox[GridBox[{{StyleBox["\"analysis and inference\"", Bold, 
          StripOnInput -> False], StyleBox["\"visit-5 estimate\"", Bold, 
          StripOnInput -> False], StyleBox["\"SE\"", Bold, 
          StripOnInput -> False], StyleBox["\"95% interval\"", Bold, 
          StripOnInput -> False], StyleBox["\"p-value\"", Bold, 
-         StripOnInput -> False]}, {"\"independent rows\"", 
+         StripOnInput -> False]}, {"\"independent rows, normal Wald\"", 
         TagBox[InterpretationBox[StyleBox["\"1.4279\"", 
-           ShowStringCharacters -> False], 1.427932882721171, 
+           ShowStringCharacters -> False], 1.4279328827212, 
           AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
         TagBox[InterpretationBox[StyleBox["\"0.5755\"", 
-           ShowStringCharacters -> False], 0.5755286533096917, 
+           ShowStringCharacters -> False], 0.5755286533096922, 
           AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
         TemplateBox[{TagBox[InterpretationBox[StyleBox["\"0.300\"", 
-             ShowStringCharacters -> False], 0.2998967222341753, 
+             ShowStringCharacters -> False], 0.2998967222342033, 
             AutoDelete -> True], NumberForm[#1, {7, 3}] & ], "\", \"", 
           TagBox[InterpretationBox[StyleBox["\"2.556\"", 
-             ShowStringCharacters -> False], 2.555969043208167, 
+             ShowStringCharacters -> False], 2.5559690432081963, 
             AutoDelete -> True], NumberForm[#1, {7, 3}] & ]}, "RowDefault"], 
         TagBox[InterpretationBox[StyleBox["\"0.0131\"", 
-           ShowStringCharacters -> False], 0.013098481110048965, 
+           ShowStringCharacters -> False], 0.013098481110047189, 
           AutoDelete -> True], NumberForm[#1, {6, 4}] & ]}, 
-       {"\"patient random intercept\"", TagBox[InterpretationBox[
-          StyleBox["\"1.4279\"", ShowStringCharacters -> False], 
-          1.4279328827211435, AutoDelete -> True], 
-         NumberForm[#1, {7, 4}] & ], TagBox[InterpretationBox[
-          StyleBox["\"0.8004\"", ShowStringCharacters -> False], 
-          0.8004021558622143, AutoDelete -> True], 
-         NumberForm[#1, {7, 4}] & ], TemplateBox[
-         {TagBox[InterpretationBox[StyleBox["\"-0.141\"", 
+       {"\"patient random intercept, normal Wald\"", 
+        TagBox[InterpretationBox[StyleBox["\"1.4279\"", 
+           ShowStringCharacters -> False], 1.4279328827211435, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.8004\"", 
+           ShowStringCharacters -> False], 0.8004021558622143, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TemplateBox[{TagBox[InterpretationBox[StyleBox["\"-0.141\"", 
              ShowStringCharacters -> False], -0.1408553427687964, 
             AutoDelete -> True], NumberForm[#1, {7, 3}] & ], "\", \"", 
           TagBox[InterpretationBox[StyleBox["\"2.997\"", 
@@ -2316,31 +2372,55 @@ differ, while the other asks whether the groups differ at a specified visit."}\
             AutoDelete -> True], NumberForm[#1, {7, 3}] & ]}, "RowDefault"], 
         TagBox[InterpretationBox[StyleBox["\"0.0744\"", 
            ShowStringCharacters -> False], 0.07442053134845605, 
+          AutoDelete -> True], NumberForm[#1, {6, 4}] & ]}, 
+       {"\"patient random intercept, Kenward-Roger\"", 
+        TagBox[InterpretationBox[StyleBox["\"1.4279\"", 
+           ShowStringCharacters -> False], 1.4279328827211435, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.8004\"", 
+           ShowStringCharacters -> False], 0.8004021558622137, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TemplateBox[{TagBox[InterpretationBox[StyleBox["\"-0.226\"", 
+             ShowStringCharacters -> False], -0.22612643802112142, 
+            AutoDelete -> True], NumberForm[#1, {7, 3}] & ], "\", \"", 
+          TagBox[InterpretationBox[StyleBox["\"3.082\"", 
+             ShowStringCharacters -> False], 3.0819922034634084, 
+            AutoDelete -> True], NumberForm[#1, {7, 3}] & ]}, "RowDefault"], 
+        TagBox[InterpretationBox[StyleBox["\"0.0874\"", 
+           ShowStringCharacters -> False], 0.08737602581731552, 
           AutoDelete -> True], NumberForm[#1, {6, 4}] & ]}}, 
       GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> False, 
       GridBoxBackground -> {"Columns" -> {{None}}, 
         "Rows" -> {RGBColor[0.91, 0.94, 0.97], GrayLevel[1], 
-          RGBColor[0.93, 0.97, 1.]}}, GridBoxFrame -> {"Columns" -> {{True}}, 
-        "Rows" -> {{True}}}, GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+          RGBColor[0.93, 0.97, 1.], GrayLevel[1]}}, 
+      GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+      GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
         "Rows" -> {{Automatic}}}, GridBoxSpacings -> {"Columns" -> {{0.85}}, 
         "Rows" -> {{0.75}}}, BaseStyle -> {FontSize -> 13}], "Grid"]], 
    "Output", ShowCellLabel -> False, TextAlignment -> Center], 
-  Cell[TextData[{StyleBox["Practical lesson.", FontWeight -> Bold], " \
-Pre-specify the visit or contrast that represents the clinical estimand. Do \
-not interpret the treatment main effect as an overall treatment effect when \
-an interaction is present: here it is the treatment contrast at time zero."}]\
-, "Text"], Cell["4. Checked independently in R and Python", "Section"], 
+  Cell[TextData[{StyleBox["Practical lesson.", FontWeight -> Bold], " In a \
+real protocol, pre-specify the visit or contrast that represents the clinical \
+estimand. In this synthetic example, visit 5 is an explicitly defined \
+illustrative estimand, not a claim of protocol pre-specification. Do not \
+interpret the treatment main effect as an overall treatment effect when an \
+interaction is present: here it is the treatment contrast at time zero."}], 
+   "Text"], Cell["4. Checked independently in R and Python", "Section"], 
   Cell[TextData[
     {"The exact CSV generated above was refitted with current R ", 
      StyleBox["lme4::lmer", FontFamily -> "Source Code Pro"], 
      " and Python's ", StyleBox["MixedLM", FontFamily -> "Source Code Pro"], 
      ". No reference result was copied into the Wolfram fitting function. The \
-comparison gate checks all four fixed effects, both variance components, the \
-REML log likelihood, and the visit-5 contrast standard error."}], "Text"], 
+gate records the data MD5 and runtime/library versions, then checks all four \
+fixed effects, the complete 4 by 4 fixed-effect covariance matrix, both \
+variance components, the REML log likelihood, the interaction interval and \
+p-value, and all six visit-specific contrasts and standard errors. A second \
+gate checks Satterthwaite and Kenward-Roger estimates, standard errors, \
+degrees of freedom, intervals, and p-values against R."}], "Text"], 
   Cell[BoxData[TagBox[GridBox[{{"\"implementation\"", "\"time x treatment\"", 
         "\"patient variance\"", "\"residual variance\"", 
         "\"log likelihood\"", "\"visit-5 SE\"", "\"status\""}, 
-       {"\"Wolfram\"", TagBox[InterpretationBox[StyleBox["\"0.305073\"", 
+       {"\"Wolfram 15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)\"", 
+        TagBox[InterpretationBox[StyleBox["\"0.305073\"", 
            ShowStringCharacters -> False], 0.30507331788908976, 
           AutoDelete -> True], NumberForm[#1, {8, 6}] & ], 
         TagBox[InterpretationBox[StyleBox["\"3.668010\"", 
@@ -2355,7 +2435,7 @@ REML log likelihood, and the visit-5 contrast standard error."}], "Text"],
         TagBox[InterpretationBox[StyleBox["\"0.800402\"", 
            ShowStringCharacters -> False], 0.8004021558622143, 
           AutoDelete -> True], NumberForm[#1, {8, 6}] & ], "\"PASS\""}, 
-       {"\"R-lme4\"", TagBox[InterpretationBox[StyleBox["\"0.305073\"", 
+       {"\"R-lme4 2.0.1\"", TagBox[InterpretationBox[StyleBox["\"0.305073\"", 
            ShowStringCharacters -> False], 0.305073317889085, 
           AutoDelete -> True], NumberForm[#1, {8, 6}] & ], 
         TagBox[InterpretationBox[StyleBox["\"3.668011\"", 
@@ -2370,7 +2450,7 @@ REML log likelihood, and the visit-5 contrast standard error."}], "Text"],
         TagBox[InterpretationBox[StyleBox["\"0.800402\"", 
            ShowStringCharacters -> False], 0.800402184814478, 
           AutoDelete -> True], NumberForm[#1, {8, 6}] & ], "\"PASS\""}, 
-       {"\"Python-statsmodels\"", TagBox[InterpretationBox[
+       {"\"Python-statsmodels 0.14.5\"", TagBox[InterpretationBox[
           StyleBox["\"0.305073\"", ShowStringCharacters -> False], 
           0.30507331788908965, AutoDelete -> True], 
          NumberForm[#1, {8, 6}] & ], TagBox[InterpretationBox[
@@ -2393,46 +2473,145 @@ REML log likelihood, and the visit-5 contrast standard error."}], "Text"],
       GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
         "Rows" -> {{Automatic}}}, GridBoxSpacings -> {"Columns" -> {{0.65}}, 
         "Rows" -> {{0.65}}}, BaseStyle -> {FontFamily -> "Source Sans Pro", 
-        FontSize -> 11}], "Grid"]], "Output", ShowCellLabel -> False, 
+        FontSize -> 12}], "Grid"]], "Output", ShowCellLabel -> False, 
    TextAlignment -> Center], 
-  Cell[TextData[{"Both cross-library comparisons pass: maximum fixed-effect \
-differences are below 1e-5, variance differences below 5e-4 relative, \
-log-likelihood differences below 2e-4, and visit-5 SE differences below \
-2e-4."}], "Text"], Cell["5. What I would add for a real trial", "Section"], 
+  Cell[TextData[{"All ", StyleBox["2", FontFamily -> "Source Code Pro"], 
+     " model comparisons and all ", StyleBox["4", 
+      FontFamily -> "Source Code Pro"], " small-sample inference comparisons \
+pass. The pass counts above are read from the comparison output; they are not \
+hard-coded notebook claims."}], "Text"], 
+  Cell["5. From this demonstration to a trial analysis", "Section"], 
+  Cell[TextData[
+    {StyleBox[
+      "The first two sensitivity checks are evaluated, not just recommended."\
+, FontWeight -> Bold], " The final-visit conclusion is shown under a patient \
+random slope and under categorical visit indicators with treatment-by-visit \
+interactions. All three native fits converge without a singularity warning."}]\
+, "Text"], 
+  Cell[BoxData[TagBox[GridBox[{{"\"sensitivity model\"", 
+        "\"visit-5 estimate\"", "\"SE\"", "\"residual variance\"", 
+        "\"converged\"", "\"singular\""}, 
+       {"\"Linear visit + random intercept\"", 
+        TagBox[InterpretationBox[StyleBox["\"1.4279\"", 
+           ShowStringCharacters -> False], 1.4279328827211435, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.8004\"", 
+           ShowStringCharacters -> False], 0.8004021558622143, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.3357\"", 
+           ShowStringCharacters -> False], 0.3357161721421594, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], "\"PASS\"", 
+        "\"no\""}, {"\"Linear visit + random intercept and slope\"", 
+        TagBox[InterpretationBox[StyleBox["\"1.4279\"", 
+           ShowStringCharacters -> False], 1.4279328827211877, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.7949\"", 
+           ShowStringCharacters -> False], 0.7948950543727937, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.3265\"", 
+           ShowStringCharacters -> False], 0.32652096430682287, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], "\"PASS\"", 
+        "\"no\""}, {"\"Categorical visit + random intercept\"", 
+        TagBox[InterpretationBox[StyleBox["\"1.3130\"", 
+           ShowStringCharacters -> False], 1.3130060556494478, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.8167\"", 
+           ShowStringCharacters -> False], 0.8167355181306721, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], 
+        TagBox[InterpretationBox[StyleBox["\"0.3341\"", 
+           ShowStringCharacters -> False], 0.3340538614507746, 
+          AutoDelete -> True], NumberForm[#1, {7, 4}] & ], "\"PASS\"", 
+        "\"no\""}}, GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+      AutoDelete -> False, GridBoxBackground -> {"Columns" -> {{None}}, 
+        "Rows" -> {RGBColor[0.91, 0.94, 0.97], GrayLevel[1]}}, 
+      GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+      GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+        "Rows" -> {{Automatic}}}, GridBoxSpacings -> {"Columns" -> {{0.72}}, 
+        "Rows" -> {{0.68}}}, BaseStyle -> {FontFamily -> "Source Sans Pro", 
+        FontSize -> 12}], "Grid"]], "Output", ShowCellLabel -> False, 
+   TextAlignment -> Center], 
   Cell[TextData[{StyleBox["Use categorical visit unless a linear trajectory \
-is scientifically justified.", FontWeight -> Bold], " A conventional MMRM \
-usually includes treatment, categorical visit, treatment-by-visit, and \
-relevant baseline terms, with a pre-specified within-patient covariance. The \
-compact random-intercept model here is a longitudinal mixed model, not a \
-claim that every trial should use a linear time trend."}], "Text"], 
+is scientifically justified.", FontWeight -> Bold], " Here the linear \
+data-generating mechanism is known because the data are synthetic, so the \
+linear model is the primary demonstration. A conventional trial MMRM often \
+includes treatment, categorical visit, treatment-by-visit, and relevant \
+baseline terms, with a pre-specified within-patient covariance. The compact \
+random-intercept and random-slope analyses above are longitudinal LMMs; they \
+should not be relabelled as a residual-only regulatory MMRM."}], "Text"], 
   Cell[TextData[{StyleBox["Check covariance sensitivity.", 
-      FontWeight -> Bold], " Compare defensible structures such as random \
-slopes, AR(1), compound symmetry, or unstructured residual covariance. Choose \
-them from the design and a pre-specified analysis plan, not by searching for \
-the smallest p-value."}], "Text"], 
+      FontWeight -> Bold], " The random-slope row is one such check. \
+Depending on the design, defensible alternatives may also include AR(1), \
+compound symmetry, or unstructured residual covariance. Choose them from the \
+design and a pre-specified analysis plan, not by searching for the smallest \
+p-value."}], "Text"], 
   Cell[TextData[{StyleBox["Handle inference and missingness explicitly.", 
-      FontWeight -> Bold], " For small samples, consider Satterthwaite or \
-Kenward-Roger inference. Report confidence intervals, convergence and \
-singularity diagnostics, missing-row handling, and the assumption under which \
-incomplete outcomes are analysed."}], "Text"], 
+      FontWeight -> Bold], " The tables above now use explicit normal-Wald \
+and Kenward-Roger labels. A trial report should also state confidence \
+intervals, convergence and singularity diagnostics, missing-row handling, and \
+the assumption under which incomplete outcomes are analysed."}], "Text"], 
   Cell[TextData[{StyleBox["Separate three questions.", FontWeight -> Bold], " \
 The interaction, each visit-specific contrast, and a global treatment \
 hypothesis are different estimands. A useful report states which one drives \
 the decision and why."}], "Text"], Cell["6. Reproduce the check", "Section"], 
-  Cell[BoxData[RowBox[{RowBox[{"PacletInstall", "[", 
-        RowBox[{"\"MarcoThiel/MMAMixedEffects\"", ",", 
-          RowBox[{"UpdatePacletSites", "\[Rule]", "True"}]}], "]"}], ";", 
-      RowBox[{"Needs", "[", "\"MarcoThiel`MMAMixedEffects`\"", "]"}], ";"}]], 
-   "Input"], 
-  Cell[BoxData[RowBox[{RowBox[{"RunProcess", "[", 
-        RowBox[{"{", RowBox[{"\"Rscript\"", ",", 
-            "\"Validation/RunTreatmentTimeRReference.R\""}], "}"}], "]"}], 
-      ";", RowBox[{"RunProcess", "[", 
-        RowBox[{"{", RowBox[{"\"python\"", ",", 
-            "\"Validation/RunTreatmentTimePythonReference.py\""}], "}"}], 
-        "]"}], ";", RowBox[{"<<", 
-        "\"Validation/RunTreatmentTimeWolframReference.wls\""}], ";"}]], 
-   "Input"]}, WindowTitle -> "Treatment by time in MMAMixedEffects", 
+  Cell[TextData[{"Clone or download the ", ButtonBox["public repository", 
+      BaseStyle -> "Hyperlink", ButtonData -> 
+       {URL["https://github.com/mthiel74/MMAMixedEffects"], None}], " and \
+open this notebook inside its Community folder. The package itself has no R, \
+Python, API, or network dependency. Those programs are used only to repeat \
+the independent validation."}], "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"repoRoot", "=", 
+        RowBox[{"DirectoryName", "[", RowBox[{"NotebookDirectory", "[", 
+            "]"}], "]"}]}], ";", RowBox[{"validationDir", "=", 
+        RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{"repoRoot", ",", 
+              "\"Validation\""}], "}"}], "]"}]}], ";", 
+      RowBox[{"pythonCandidates", "=", RowBox[{"DeleteDuplicates", "[", 
+          RowBox[{"Select", "[", RowBox[{RowBox[{"{", RowBox[
+                 {RowBox[{"Environment", "[", "\"MMAMIXEDEFFECTS_PYTHON\"", 
+                    "]"}], ",", RowBox[{"FileNameJoin", "[", RowBox[
+                     {"{", RowBox[{"$HomeDirectory", ",", "\"anaconda3\"", 
+                        ",", "\"bin\"", ",", "\"python3\""}], "}"}], "]"}], 
+                  ",", RowBox[{"FindExecutable", "[", "\"python3\"", "]"}], 
+                  ",", RowBox[{"FindExecutable", "[", "\"python\"", "]"}]}], 
+                "}"}], ",", "StringQ"}], "]"}], "]"}]}], ";", 
+      RowBox[{"scientificPython", "=", RowBox[{"SelectFirst", "[", 
+          RowBox[{"pythonCandidates", ",", RowBox[
+             {RowBox[{RowBox[{RowBox[{"RunProcess", "[", RowBox[{"{", 
+                      RowBox[{"#1", ",", "\"-c\"", ",", 
+                        "\"import numpy,pandas,scipy,statsmodels\""}], "}"}], 
+                    "]"}], "[", "\"ExitCode\"", "]"}], "\[Equal]", "0"}], 
+              "&"}], ",", RowBox[{"Missing", "[", "\"NoScientificPython\"", 
+              "]"}]}], "]"}]}], ";"}]], "Input"], 
+  Cell[BoxData[RowBox[{RowBox[{"rRun", "=", RowBox[{"RunProcess", "[", 
+          RowBox[{"{", RowBox[{RowBox[{"FindExecutable", "[", "\"Rscript\"", 
+                "]"}], ",", RowBox[{"FileNameJoin", "[", RowBox[
+                 {"{", RowBox[{"validationDir", ",", 
+                    "\"RunTreatmentTimeRReference.R\""}], "}"}], "]"}]}], 
+            "}"}], "]"}]}], ";", RowBox[{"pythonRun", "=", 
+        RowBox[{"RunProcess", "[", RowBox[{"{", RowBox[{"scientificPython", 
+              ",", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[
+                   {"validationDir", ",", 
+                    "\"RunTreatmentTimePythonReference.py\""}], "}"}], 
+                "]"}]}], "}"}], "]"}]}], ";", 
+      RowBox[{"wlRun", "=", RowBox[{"RunProcess", "[", 
+          RowBox[{"{", RowBox[{RowBox[{"FindExecutable", "[", 
+                "\"wolframscript\"", "]"}], ",", "\"-file\"", ",", 
+              RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[
+                   {"validationDir", ",", 
+                    "\"RunTreatmentTimeWolframReference.wls\""}], "}"}], 
+                "]"}]}], "}"}], "]"}]}], ";", 
+      RowBox[{"gateRun", "=", RowBox[{"RunProcess", "[", 
+          RowBox[{"{", RowBox[{"scientificPython", ",", RowBox[{
+                "FileNameJoin", "[", RowBox[{"{", RowBox[{"validationDir", 
+                    ",", "\"CompareTreatmentTimeReferences.py\""}], "}"}], 
+                "]"}]}], "}"}], "]"}]}], ";", 
+      RowBox[{"Association", "[", RowBox[{RowBox[{"\"R\"", "\[Rule]", 
+            RowBox[{"rRun", "[", "\"ExitCode\"", "]"}]}], ",", 
+          RowBox[{"\"Python\"", "\[Rule]", RowBox[{"pythonRun", "[", 
+              "\"ExitCode\"", "]"}]}], ",", RowBox[{"\"Wolfram\"", "\[Rule]", 
+            RowBox[{"wlRun", "[", "\"ExitCode\"", "]"}]}], ",", 
+          RowBox[{"\"Gate\"", "\[Rule]", RowBox[{"gateRun", "[", 
+              "\"ExitCode\"", "]"}]}]}], "]"}]}]], "Input"]}, 
+ WindowTitle -> "Treatment by time in MMAMixedEffects", 
  WindowSize -> {1180, 880}, Saveable -> True, 
  StyleDefinitions -> Notebook[
    {Cell[StyleData[StyleDefinitions -> "Default.nb"]], 
@@ -2456,6 +2635,7 @@ the decision and why."}], "Text"], Cell["6. Reproduce the check", "Section"],
      CellMargins -> {{42, 3}, {4, 7}}]}, Visible -> False, 
    StyleDefinitions -> "PrivateStylesheetFormatting.nb"], 
  TaggingRules -> <|"WolframCommunityPost" -> True, 
-   "MMAMixedEffectsVersion" -> "1.2.3", "EvaluationStatus" -> "Evaluated", 
+   "MMAMixedEffectsVersion" -> "1.2.4", "EvaluationStatus" -> "Evaluated", 
    "OriginalCommunityNotebookModified" -> False, 
-   "CrossLibraryComparisonsPassed" -> 2|>]
+   "CrossLibraryComparisonsPassed" -> 2, "SmallSampleComparisonsPassed" -> 
+    4|>]

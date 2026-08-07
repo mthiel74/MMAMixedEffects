@@ -8,6 +8,7 @@ testFiles = FileNameJoin[{testDirectory, #}] & /@ {
   "InferenceTests.wlt",
   "PublicAPITests.wlt",
   "TreatmentTimeInteractionTests.wlt",
+  "TreatmentTimeRobustnessTests.wlt",
   "PublicNonlinearTests.wlt",
   "PublicReferenceRegression.wlt",
   "PublicNonlinearReferenceTests.wlt",

@@ -1,3 +1,31 @@
+# MMAMixedEffects 1.2.4
+
+Released 7 August 2026.
+
+## Adversarially reviewed treatment-by-time follow-up
+
+- Corrected the separate Community follow-up so a fresh evaluation loads the
+  checked-out source before the first fit and never installs an older online
+  paclet.
+- Expanded the live R/Python gate to check the data hash, software versions,
+  all four fixed effects, the complete fixed-effect covariance matrix, both
+  variance components, REML likelihood, interaction uncertainty, and every
+  visit-specific contrast and standard error.
+- Added direct Satterthwaite and Kenward-Roger validation against R
+  `lmerTest`/`pbkrtest`, including degrees of freedom, intervals and p-values.
+- Added 10 further native robustness tests, bringing the full gate to 295.
+- Added a repeatable 96-test spot-check runner for the original public
+  Gaussian, generalized, nonlinear, and inference interfaces.
+- Replaced Section 5's unevaluated recommendations with converged categorical-
+  visit and random-slope sensitivity fits, while distinguishing these LMMs
+  from a residual-only regulatory MMRM.
+- Removed redundant refits from contrast inference and removed unrelated
+  `LinearModelFit` initialization from the headless validation path.
+
+The original Community notebook remains unchanged. No fitting-engine code was
+changed; 1.2.4 strengthens the example, validation, tests, reproducibility and
+release evidence.
+
 # MMAMixedEffects 1.2.3
 
 Released 7 August 2026.
@@ -9,9 +37,9 @@ Released 7 August 2026.
   patient-level random-intercept dependence. The original Community notebook
   is unchanged.
 - Added visit-specific treatment contrasts with covariance-propagated standard
-  errors and a direct comparison with a row-independent `LinearModelFit`. The
+  errors and a direct comparison with a row-independent calculation. The
   example distinguishes the interaction, the time-zero treatment coefficient,
-  and the pre-specified visit-5 estimand.
+  and the illustrative visit-5 estimand.
 - Added live reference fits of the exact same CSV with R `lme4::lmer` and
   Python `statsmodels.MixedLM`. Both comparisons pass fixed-effect, variance,
   REML likelihood, contrast, and contrast-standard-error tolerances.

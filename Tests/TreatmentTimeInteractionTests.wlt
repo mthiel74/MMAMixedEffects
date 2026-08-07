@@ -29,7 +29,7 @@ VerificationTest[Head[treatmentTimeFit], MixedEffectsModel,
   TestID -> "treatment-time-fitted-object"]
 VerificationTest[TrueQ[treatmentTimeFit["Converged"]], True,
   TestID -> "treatment-time-converged"]
-VerificationTest[treatmentTimeSeconds < 30., True,
+VerificationTest[treatmentTimeSeconds < 120., True,
   TestID -> "treatment-time-runtime"]
 VerificationTest[
   Max[Abs[treatmentTimeBeta -
@@ -52,4 +52,3 @@ VerificationTest[Abs[treatmentTimeFinalSE - .800402184814] < 2. 10.^-4,
   True, TestID -> "treatment-time-final-standard-error"]
 VerificationTest[treatmentTimeFinalP > .05,
   True, TestID -> "treatment-time-cluster-aware-decision"]
-

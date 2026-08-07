@@ -39,7 +39,7 @@ validationParseField[text_String] := Module[{clean = validationCSVUnquote[text]}
     clean === "" || MemberQ[{"NA", "NaN", "null", "NULL"}, clean],
       Missing["NotAvailable"],
     StringMatchQ[clean,
-      RegularExpression["[-+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?"]],
+      RegularExpression["[-+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:(?:[eE]|\\*\\^)[-+]?[0-9]+)?"]],
       Quiet[Check[ToExpression[
         StringReplace[clean,
           RegularExpression["([eE])(?=[-+]?[0-9]+$)"] -> "*^"], InputForm],

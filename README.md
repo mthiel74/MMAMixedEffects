@@ -1,6 +1,6 @@
 # MMA MixedEffects
 
-`MMAMixedEffects` 1.2.3 is a native Wolfram Language package for Gaussian,
+`MMAMixedEffects` 1.2.4 is a native Wolfram Language package for Gaussian,
 generalized, and nonlinear mixed-effects models. Models are written with
 ordinary Wolfram expressions; no R formula syntax is introduced. Fitting and
 prediction run locally in the Wolfram kernel and do not require R, Python, a
@@ -283,10 +283,13 @@ crossed, nested, generalized, residual-correlation, heteroscedastic, nonlinear,
 and small-sample-inference cases. R and Python are validation tools only and are
 never runtime dependencies.
 
-The native gate contains 285 checks. Ten of these are dedicated to the
-treatment-by-time example and verify convergence, run time, all fixed effects,
-both variance components, the REML likelihood, and the pre-specified visit-5
-contrast and decision.
+The native gate contains 295 checks. Twenty are dedicated to the
+treatment-by-time example: ten core regression checks and ten additional
+robustness checks covering exact IID regeneration, patient-level assignment,
+row and group-label invariance, time centering, all six visit contrasts,
+sensitivity models, explicit missing-row handling, and small-sample agreement
+with R. Visit 5 is an explicitly defined illustrative estimand in this
+synthetic example, not a claim of protocol pre-specification.
 
 The evaluated walkthrough is `Demo/MMAMixedEffectsDemo.nb`. Official-style
 function pages are under `Documentation/English/ReferencePages/Symbols`, and

@@ -1,5 +1,9 @@
 {
   "converged": true,
+  "data_md5": "b3c56d4ca1cfc0adb894aea34d9b567e",
+  "numpy": "2.4.4",
+  "pandas": "2.3.3",
   "python": "3.11.8",
+  "scipy": "1.16.3",
   "statsmodels": "0.14.5"
 }

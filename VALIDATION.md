@@ -20,7 +20,7 @@ run results.
 ## Native Wolfram verification
 
 `Tests/RunAllTests.wls` runs every maintained test file in a fresh kernel.
-The final result is 285 succeeded and 0 failed:
+The final result is 295 succeeded and 0 failed:
 
 | Suite | Tests |
 |---|---:|
@@ -31,12 +31,13 @@ The final result is 285 succeeded and 0 failed:
 | Small-sample inference | 32 |
 | User-facing Gaussian/generalized interface | 45 |
 | Treatment-by-time IID longitudinal regression | 10 |
+| Treatment-by-time robustness and inference | 10 |
 | User-facing nonlinear interface | 19 |
 | Gaussian external-reference regressions | 15 |
 | Nonlinear external-reference regressions | 7 |
 | Satterthwaite/Kenward-Roger regressions | 8 |
 | Additional documentation-reference regressions | 18 |
-| **Total** | **285** |
+| **Total** | **295** |
 
 These tests cover likelihood identities and constants, sparse random designs,
 crossed and nested grouping factors, covariance boundaries, residual
@@ -46,10 +47,13 @@ Laplace and adaptive quadrature, nonlinear derivatives and modes, fitted-model
 properties and predictions, progress reporting and monitor hooks, optimizer
 fallback, convergence diagnostics, and small-sample inference.
 
-The treatment-by-time suite uses 24 randomized patients observed at six
+The treatment-by-time suite uses 24 patients assigned at patient level and observed at six
 visits, seeded IID Gaussian observation errors, and a patient random intercept.
-It checks the full fitted result and the pre-specified visit-5 contrast against
-live R and Python reference fits. See
+It checks the full fitted result and the explicitly defined illustrative
+visit-5 contrast against live R and Python reference fits. The adversarial
+extension also checks the full fixed-effect covariance, all visit contrasts,
+small-sample inference, invariances, sensitivity models, and explicit
+missing-row exclusion. See
 `Validation/TREATMENT_TIME_INTERACTION.md`.
 
 Run the gate with:
@@ -58,6 +62,17 @@ Run the gate with:
 /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
   -script "Tests/RunAllTests.wls"
 ```
+
+For a faster regression check of the original user-facing Gaussian,
+generalized, nonlinear, and inference interfaces, run:
+
+```sh
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
+  -script "Tests/RunOriginalFunctionalitySpotChecks.wls"
+```
+
+That focused gate contains 96 tests; it complements rather than replaces the
+295-test release gate.
 
 ## Live Gaussian and nonlinear comparisons
 
@@ -168,7 +183,7 @@ same machine:
 Automatic now begins with quasi-Newton optimization and applies the same
 independent scaled-gradient audit as every other fit. A nonconverged result is
 continued with deterministic Nelder-Mead refinement. The 6/6 extended
-comparison and 285/285 native gate were rerun after this change.
+comparison remains covered by the current 295/295 native release gate.
 
 ## Reproduce all live comparisons
 
