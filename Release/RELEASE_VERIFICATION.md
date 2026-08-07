@@ -34,7 +34,10 @@ Verified on 7 August 2026 with Wolfram Language 15.0.1 for macOS ARM.
   predictions, convergence reports, and the expected public symbols.
 - A disposable publisher-qualified conversion to
   `MarcoThiel/MMAMixedEffects` passed its namespace audit and fresh Gaussian,
-  generalized, and nonlinear smoke fits. No online submission was performed.
+  generalized, and nonlinear smoke fits. The official build was published as
+  Paclet Repository submission **0643**. The public 1.2.4 server build was then
+  installed after a forced site refresh and passed the same fresh-kernel smoke
+  checks.
 
 ## Community follow-up
 

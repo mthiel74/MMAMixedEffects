@@ -27,13 +27,15 @@ both defects and was published as submission **6922**. The public server archive
 was downloaded after publication and passed clean `Needs`, Gaussian,
 generalized, and nonlinear smoke tests. The original source remains intact.
 
-**Update candidate (7 August 2026):** version 1.2.4 is prepared locally with
-the adversarially reviewed treatment-by-time IID example, 295 passing tests,
-expanded R/Python and small-sample validation, rebuilt documentation, and a
-clean built-paclet smoke test. A disposable publisher-qualified conversion also
-passed namespace and Gaussian, generalized, and nonlinear smoke checks. It has
-not been submitted to the Wolfram Paclet Repository; publication remains a
-separate author-confirmed action.
+**Published update (7 August 2026): version 1.2.4 is live.** It contains the
+adversarially reviewed treatment-by-time IID example, 295 passing tests,
+expanded R/Python and small-sample validation, and rebuilt documentation. The
+official build completed all seven documentation pages, the submission scrape
+returned no hints, and the update was published as submission **0643**. The
+public page contains an explicit **What's new in version 1.2.4** example section
+as well as Wolfram's automatic **Version History**. A forced site refresh,
+public installation, fresh `Needs`, and Gaussian, generalized, and nonlinear
+smoke tests all passed against the server-published 1.2.4 paclet.
 
 ## Prepared material
 
@@ -99,9 +101,9 @@ submission-client workaround). The live resource is:
 
 https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/
 
-The 1.2.1 candidate verification is void. The corrective 1.2.2 conversion,
-population, documentation repair, source tests, page-example tests, archive
-build, secret scan, submission scrape, and post-publication server-archive
-smoke all passed. Existing installers of 1.2.1 should run
-`PacletUninstall["MarcoThiel/MMAMixedEffects"]` and reinstall the now-available
-1.2.2 update; PacletManager does not upgrade them automatically on `Needs`.
+The 1.2.1 candidate verification is void. The corrective 1.2.2 release fixed
+the namespace and example failures, and version 1.2.4 is now the current public
+release. If a local paclet-site cache still selects an older version, use
+`PacletInstall["MarcoThiel/MMAMixedEffects", UpdatePacletSites -> True]`.
+The current public 1.2.4 installation passed fresh-kernel namespace and
+Gaussian, generalized, and nonlinear smoke tests.

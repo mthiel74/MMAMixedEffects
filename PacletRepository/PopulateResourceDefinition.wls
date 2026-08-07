@@ -19,6 +19,17 @@ If[Head[notebook] =!= Notebook || Head[heroImage] =!= Image,
     "Image (animated GIFs import as frame lists). Notebook head: ",
     Head[notebook], "; hero head: ", Head[heroImage]]; Exit[4]];
 
+(* A definition notebook copied from an earlier release retains both the
+   converter-owned directory chooser and an initialization-cell path.  Point
+   every exact occurrence of that former root at the directory containing the
+   current definition notebook before populating any web content. *)
+candidateRoot = ExpandFileName[FileNameDrop[definition]];
+previousRoot = FirstCase[notebook,
+  HoldPattern["PacletDirectory" -> path_String] :> path,
+  Missing["NotFound"], Infinity];
+If[StringQ[previousRoot] && previousRoot =!= candidateRoot,
+  notebook = notebook /. previousRoot -> candidateRoot];
+
 groupName[Cell[CellGroupData[{header_Cell, ___}, ___], ___]] :=
   FirstCase[header,
     HoldPattern["TemplateGroupName" -> name_] :> name,
@@ -44,7 +55,10 @@ initialization = FirstCase[notebook,
 initialization = initialization /. {
   "\"MyPublisherID`MyPaclet`\"" ->
     "\"MarcoThiel`MMAMixedEffects`\"",
-  "MyPublisherID`MyPaclet`" -> "MarcoThiel`MMAMixedEffects`"
+  "MyPublisherID`MyPaclet`" -> "MarcoThiel`MMAMixedEffects`",
+  HoldPattern[RowBox[{"PacletDirectoryLoad", "[", _, "]"}]] :>
+    RowBox[{"PacletDirectoryLoad", "[",
+      "\"" <> candidateRoot <> "\"", "]"}]
 };
 
 notebook = replaceGroup[notebook, "HeroImage", {
@@ -216,6 +230,7 @@ remainingDefaultCells = Cases[notebook,
 
 Put[notebook, definition];
 Print["Populated Resource Definition Notebook: ", definition];
+Print["Paclet directory: ", candidateRoot];
 Print["Remaining default-content cells: ", Length[remainingDefaultCells]];
 If[remainingDefaultCells =!= {},
   Print["ERROR: converter placeholder content survived population; a ",

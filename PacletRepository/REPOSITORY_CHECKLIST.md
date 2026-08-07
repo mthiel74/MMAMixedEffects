@@ -2,6 +2,24 @@
 
 Official guidance checked on 4 August 2026.
 
+## Version 1.2.4 update (7 August 2026)
+
+- [x] Add the treatment-by-time IID example and explicit **What's new in
+  version 1.2.4** web-page section.
+- [x] Pass the 295-test native gate and 96-test original-functionality spot
+  check.
+- [x] Pass two model and four inference comparisons against R and Python.
+- [x] Evaluate all eight repository example Input cells and compare all six
+  stored output-bearing cells.
+- [x] Convert to the publisher-qualified namespace and pass fresh Gaussian,
+  generalized, and nonlinear candidate smoke tests.
+- [x] Build all seven documentation notebooks with the official builder.
+- [x] Scan the exact 30-file archive for credentials and private paths.
+- [x] Submit as submission **0643** and confirm portal status `Published`.
+- [x] Confirm the public page's update section and automatic version history.
+- [x] Force-refresh the public paclet index, install 1.2.4, and pass the
+  fresh-kernel public-name, context, and three-engine smoke test.
+
 ## Definition notebook
 
 - [x] Official blank Paclet Resource Definition Notebook retained.
@@ -32,7 +50,7 @@ Official guidance checked on 4 August 2026.
   rewrites kernel contexts but leaves public-symbol declarations,
   documentation categorization metadata, URIs, paclet tags, paclet object
   lookups, and some links unchanged.
-- [x] Confirm the signed-off 275-test source release, then run the
+- [x] Confirm the signed-off 295-test source release, then run the
   publisher-qualified archive smoke test: paclet name, public context, and
   converged Gaussian, generalized, and nonlinear fits pass.
 

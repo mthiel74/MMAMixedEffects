@@ -1,5 +1,55 @@
 # Paclet Repository submission record
 
+## Validated update: version 1.2.4
+
+Submitted and published on 7 August 2026.
+
+- Repository name: `MarcoThiel/MMAMixedEffects`
+- Version: `1.2.4`
+- Submission ID: `0643`
+- UUID: `e789641f-fcef-4c39-acbb-267bd933a08a`
+- Submission result: `Success["ResourceSubmission", ...]`
+- Publisher portal status: `Published`
+- Public page:
+  https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/
+
+### Exact 1.2.4 archive
+
+- Official publisher-qualified build:
+  `MarcoThiel__MMAMixedEffects-1.2.4.paclet`
+- Persistent local copy:
+  `outputs/MMAMixedEffects Paclet Repository Candidate 1.2.4 Clean/MarcoThiel/MMAMixedEffects/build/MarcoThiel__MMAMixedEffects-1.2.4.paclet`
+- Size: 432961 bytes
+- SHA-256:
+  `2c193f2fcfb29a75caeaf3fe0656cffe254c1b6d29c70a509bd6834d81c9e25a`
+- Files in the official local build: 30
+- Documentation notebooks: 7
+- Installed public server build location ended in:
+  `Paclets/Repository/MarcoThiel__MMAMixedEffects-1.2.4`
+
+### Update validation
+
+- The complete native suite passed: 295 succeeded, 0 failed.
+- Explicit original-functionality spot checks passed: 96 succeeded, 0 failed.
+- Two live model comparisons and four small-sample-inference comparisons
+  passed against R `lme4`, `lmerTest`, `pbkrtest`, and Python `statsmodels`.
+- All eight repository example Input cells evaluated; all six stored
+  output-bearing cells matched, without messages or held fit calls.
+- The official submission scrape returned a `ResourceObject` with no hints.
+- All seven documentation notebooks built successfully; none failed.
+- The archive scan found no credentials, email addresses, Dropbox links,
+  private keys, or private local paths.
+- The public page displays the explicit **What's new in version 1.2.4** section
+  and the automatic **Version History**, including 1.2.4 dated 7 August 2026.
+- `PacletFindRemote[..., UpdatePacletSites -> True]` returned 1.2.4, and a
+  forced public install loaded version 1.2.4 in a fresh kernel.
+- Fresh public-install smoke tests passed for the public name and context and
+  for Gaussian, generalized, and nonlinear fitting.
+
+An initially stale local `ResourceObject` cache still reported 1.2.2. The live
+web page, publisher portal, refreshed remote paclet index, installed public
+version, and fresh-kernel smoke tests independently confirm 1.2.4.
+
 ## Corrective update: version 1.2.2
 
 Submitted and published on 5 August 2026.
