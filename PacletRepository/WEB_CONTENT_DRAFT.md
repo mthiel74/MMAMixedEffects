@@ -9,6 +9,15 @@ nested and crossed data. Models are specified with ordinary Wolfram
 expressions—there is no R-style formula syntax and no fitting-time dependency
 on R, Python, a server or an API.
 
+## What's new in version 1.2.4
+
+Version 1.2.4 strengthens the longitudinal workflow with a treatment-by-time
+example, conditionally IID residual errors, pre-specified visit contrasts,
+Satterthwaite and Kenward-Roger inference checks, and random-slope and
+categorical-visit sensitivity analyses. The fitting engines are unchanged;
+this patch concentrates on independently validated examples, regression
+protection, documentation and reproducibility.
+
 ## Why mixed effects?
 
 Repeated rows from the same patient, school, site, subject, item, animal or
@@ -23,7 +32,7 @@ Needs["MarcoThiel`MMAMixedEffects`"];
 
 fit = MixedEffectsModelFit[
   patientData,
-  {1, time, treatment},
+  {1, time, treatment, time treatment},
   {{1}, patient},
   {time, treatment, patient},
   Method -> "REML"
@@ -52,7 +61,7 @@ fit[newData]
 
 ## Validation
 
-The release contains 275 focused Wolfram verification tests and live reference
+The release contains 295 focused Wolfram verification tests and live reference
 comparisons with R `lme4`, `nlme`, `glmmTMB`, `lmerTest`, `pbkrtest` and Python
 `statsmodels`. External languages are optional validation tools and are never
 called while fitting a model.
