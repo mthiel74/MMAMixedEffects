@@ -105,7 +105,7 @@ extendedExamplesGroup[sections_List] := Cell[CellGroupData[Join[{
 
 metadataCells[name_String, keywords_List] := {
   Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-    " | Modified in: ", Cell["1.2.2", "HistoryData", CellTags -> "Modified"],
+    " | Modified in: ", Cell["1.2.3", "HistoryData", CellTags -> "Modified"],
     " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
     "History"],
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],
@@ -141,15 +141,22 @@ orangePlot = Show[
   Frame -> True, FrameLabel -> {"age (days)", "circumference (mm)"},
   PlotRange -> All, PlotTheme -> "Scientific", ImageSize -> 520];
 
+BlockRandom[
+  SeedRandom[6, Method -> "MersenneTwister"];
+  docPatientIntercepts = RandomVariate[NormalDistribution[0., 2.2], 24];
+  docIIDErrors = RandomVariate[NormalDistribution[0., .55], {24, 6}];
+];
 docPatientData = Flatten[Table[With[{tr = Boole[OddQ[i]]},
   Table[{N[t], tr, "P" <> IntegerString[i, 10, 2],
-    N[10. + .35 t + .8 tr + 2.2 Sin[1.33 i] +
-      .55 Sin[.91 i + 1.17 t]]}, {t, 0, 5}]], {i, 24}], 1];
+    N[10. + .35 t - .20 tr + .30 tr t + docPatientIntercepts[[i]] +
+      docIIDErrors[[i, t + 1]]]}, {t, 0, 5}]], {i, 24}], 1];
 docPatientGroups = Values@GroupBy[docPatientData, #[[3]] &];
 patientTrajectoryPlot = Show[
   ListLinePlot[(#[[All, {1, 4}]]) & /@ docPatientGroups,
     PlotStyle -> Directive[Opacity[.34], Thin], PlotMarkers -> {Automatic, 3}],
-  Plot[{10. + .35 t, 10. + .35 t + .8}, {t, 0, 5},
+  Plot[{10.2988403435488 + .362358281008224 t,
+      10.2988403435488 + .362358281008224 t - .0974337067243053 +
+        .30507331788909 t}, {t, 0, 5},
     PlotStyle -> {Directive[RGBColor[.08, .44, .74], Thick],
       Directive[RGBColor[.90, .31, .14], Thick]}],
   Frame -> True, FrameLabel -> {"visit time", "outcome"}, PlotRange -> All,
@@ -202,10 +209,10 @@ nestedHierarchy = Graph[
   EdgeStyle -> GrayLevel[.45]];
 
 patientResult = Grid[{
-  {Style["analysis", Bold], Style["treatment", Bold], Style["SE", Bold],
+  {Style["visit-5 analysis", Bold], Style["contrast", Bold], Style["SE", Bold],
     Style["p-value", Bold], Style["decision", Bold]},
-  {"independent rows", .7656, .2701, .0053, "significant"},
-  {"patient random intercept", .7656, .6635, .2486, "not significant"}},
+  {"independent rows", 1.4279, .5755, .0131, "significant"},
+  {"patient random intercept", 1.4279, .8004, .0744, "not significant"}},
   Frame -> All, Background -> {None, {LightGray, White, RGBColor[.93, .97, 1]}},
   Alignment -> Left];
 
@@ -226,11 +233,11 @@ nonlinearResult = Grid[{
 
 docVisualExamples = <|
   "MixedEffectsModelFit" -> {
-    {"Fit a patient random-intercept model and obtain a Wolfram-style fitted object:",
-      "patientFit=MixedEffectsModelFit[patientData,{1,time,treatment},{{1},patient},{time,treatment,patient},Method->\"REML\"]",
+    {"Fit a treatment-by-time patient random-intercept model with seeded IID residual errors:",
+      "patientFit=MixedEffectsModelFit[patientData,{1,time,treatment,time treatment},{{1},patient},{time,treatment,patient},Method->\"REML\"]",
       Style["MixedEffectsModel[GaussianLinear, REML, 144 observations, 24 groups]", Bold]},
-    {"Compare the scientific decision with a row-independent fit:",
-      "patientFit[\"ParameterTableEntries\"]", patientResult},
+    {"Compare the pre-specified visit-5 contrast with a row-independent fit:",
+      "rowFit=LinearModelFit[patientData[[All,{1,2,4}]],{1,time,treatment,time treatment},{time,treatment}];\nc={0.,0.,1.,5.};\nsummary[beta_,cov_]:=With[{e=c.beta,s=Sqrt[c.cov.c]},{e,s,2(1-CDF[NormalDistribution[],Abs[e/s]])}];\n{summary[Values[rowFit[\"BestFitParameters\"]],rowFit[\"CovarianceMatrix\"]],summary[Values[patientFit[\"FixedEffects\"]],patientFit[\"FixedEffectCovariance\"]]}", patientResult},
     {"Visualize all patient trajectories and the population trends:",
       "Show[ListLinePlot[patientTrajectories],populationCurves]",
       patientTrajectoryPlot},
@@ -282,7 +289,7 @@ docVisualExamples = <|
 |>;
 
 docInitializations = <|
-  "MixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; patientData=Flatten[Table[With[{tr=Boole[OddQ[i]]},Table[{N[t],tr,\"P\"<>IntegerString[i,10,2],N[10+.35t+.8tr+2.2Sin[1.33i]+.55Sin[.91i+1.17t]]},{t,0,5}]],{i,24}],1];",
+  "MixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; BlockRandom[SeedRandom[6,Method->\"MersenneTwister\"];patientIntercepts=RandomVariate[NormalDistribution[0.,2.2],24];iidErrors=RandomVariate[NormalDistribution[0.,.55],{24,6}]];patientData=Flatten[Table[With[{tr=Boole[OddQ[i]]},Table[{N[t],tr,\"P\"<>IntegerString[i,10,2],N[10.+.35t-.20tr+.30tr t+patientIntercepts[[i]]+iidErrors[[i,t+1]]]},{t,0,5}]],{i,24}],1];",
   "GeneralizedMixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; root=PacletObject[\"MMAMixedEffects\"][\"Location\"]; raw=Rest@Import[FileNameJoin[{root,\"Validation\",\"Data\",\"cbpp.csv\"}],\"CSV\"]; cbppData=({Boole[#[[1]]==\"2\"],Boole[#[[1]]==\"3\"],Boole[#[[1]]==\"4\"],#[[2]],#[[4]],#[[3]]}&/@raw);",
   "NonlinearMixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; root=PacletObject[\"MMAMixedEffects\"][\"Location\"]; raw=Rest@Import[FileNameJoin[{root,\"Examples\",\"OrangeData.csv\"}],\"CSV\"]; orangeData=({#[[1]],#[[2]],#[[3]]}&/@raw);",
   "MixedEffectsModel" -> "Needs[\"MMAMixedEffects`\"];",
@@ -729,7 +736,7 @@ guide = Notebook[{
   Cell[CellGroupData[{
     Cell["Metadata", "MetadataSection"],
     Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-      " | Modified in: ", Cell["1.2.2", "HistoryData", CellTags -> "Modified"],
+      " | Modified in: ", Cell["1.2.3", "HistoryData", CellTags -> "Modified"],
       " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
       "History"],
     Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],

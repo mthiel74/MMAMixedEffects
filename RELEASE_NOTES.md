@@ -1,3 +1,29 @@
+# MMAMixedEffects 1.2.3
+
+Released 7 August 2026.
+
+## Longitudinal treatment follow-up
+
+- Added a separate evaluated Wolfram Community follow-up showing a
+  treatment-by-time interaction, seeded IID Gaussian observation errors, and
+  patient-level random-intercept dependence. The original Community notebook
+  is unchanged.
+- Added visit-specific treatment contrasts with covariance-propagated standard
+  errors and a direct comparison with a row-independent `LinearModelFit`. The
+  example distinguishes the interaction, the time-zero treatment coefficient,
+  and the pre-specified visit-5 estimand.
+- Added live reference fits of the exact same CSV with R `lme4::lmer` and
+  Python `statsmodels.MixedLM`. Both comparisons pass fixed-effect, variance,
+  REML likelihood, contrast, and contrast-standard-error tolerances.
+- Added 10 native Wolfram regression tests for this example and expanded the
+  release gate to 285 tests.
+- Updated the official-style `MixedEffectsModelFit` page with the interaction
+  model, IID data generation, fitted trajectories, and the visit-5 comparison.
+
+No fitting engine was changed in 1.2.3. The version is released only after the
+existing implementation reproduced both independent reference fits and the
+complete native suite passed.
+
 # MMAMixedEffects 1.2.2
 
 Released 5 August 2026.

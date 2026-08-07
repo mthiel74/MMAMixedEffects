@@ -21,10 +21,10 @@ info = Quiet[Check[Get[pacletInfoFile], $Failed]];
 metadata = If[Head[info] === PacletObject,
   Quiet[Check[info["PacletInfo"], Missing["NotFound"]]],
   Missing["NotFound"]];
-If[!AssociationQ[metadata] || Lookup[metadata, "Version", None] =!= "1.2.2" ||
+If[!AssociationQ[metadata] || Lookup[metadata, "Version", None] =!= "1.2.3" ||
     !MemberQ[{"MMAMixedEffects", "MarcoThiel/MMAMixedEffects"},
       Lookup[metadata, "Name", None]],
-  Print["Candidate PacletInfo is not the expected 1.2.2 source: ",
+  Print["Candidate PacletInfo is not the expected 1.2.3 source: ",
     InputForm[metadata]]; Exit[4]];
 
 publicContext = "MarcoThiel`MMAMixedEffects`";
@@ -70,7 +70,7 @@ remaining = Select[textFiles,
   StringContainsQ[Import[#, "String"], oldContext] &];
 checks = <|
   "Name" -> (metadata["Name"] === "MarcoThiel/MMAMixedEffects"),
-  "Version" -> (metadata["Version"] === "1.2.2"),
+  "Version" -> (metadata["Version"] === "1.2.3"),
   "Context" -> (metadata["PrimaryContext"] === publicContext),
   "Symbols" -> (Length[publicSymbols] === 6),
   "Loader" -> FileExistsQ[loaderFile],

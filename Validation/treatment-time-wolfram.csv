@@ -1,0 +1,2 @@
+"Implementation","Method","FixedIntercept","FixedTime","FixedTreatment","FixedTreatmentTime","RandomInterceptVariance","ResidualVariance","LogLikelihood","FinalVisitContrast","FinalVisitSE","FinalVisitPValue","Converged","ElapsedSeconds"
+"Wolfram","REML",10.298840343548834,0.3623582810082239,-0.09743370672430525,0.30507331788908976,3.6680103383883145,0.3357161721421594,-178.04933323035712,1.4279328827211435,0.8004021558622143,0.07442053134845605,TRUE,3.029687

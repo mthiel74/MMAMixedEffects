@@ -20,7 +20,7 @@ run results.
 ## Native Wolfram verification
 
 `Tests/RunAllTests.wls` runs every maintained test file in a fresh kernel.
-The final result is 275 succeeded and 0 failed:
+The final result is 285 succeeded and 0 failed:
 
 | Suite | Tests |
 |---|---:|
@@ -30,12 +30,13 @@ The final result is 275 succeeded and 0 failed:
 | Nonlinear engine | 22 |
 | Small-sample inference | 32 |
 | User-facing Gaussian/generalized interface | 45 |
+| Treatment-by-time IID longitudinal regression | 10 |
 | User-facing nonlinear interface | 19 |
 | Gaussian external-reference regressions | 15 |
 | Nonlinear external-reference regressions | 7 |
 | Satterthwaite/Kenward-Roger regressions | 8 |
 | Additional documentation-reference regressions | 18 |
-| **Total** | **275** |
+| **Total** | **285** |
 
 These tests cover likelihood identities and constants, sparse random designs,
 crossed and nested grouping factors, covariance boundaries, residual
@@ -44,6 +45,12 @@ auditing, normalized advanced families, zero-inflated and hurdle responses,
 Laplace and adaptive quadrature, nonlinear derivatives and modes, fitted-model
 properties and predictions, progress reporting and monitor hooks, optimizer
 fallback, convergence diagnostics, and small-sample inference.
+
+The treatment-by-time suite uses 24 randomized patients observed at six
+visits, seeded IID Gaussian observation errors, and a patient random intercept.
+It checks the full fitted result and the pre-specified visit-5 contrast against
+live R and Python reference fits. See
+`Validation/TREATMENT_TIME_INTERACTION.md`.
 
 Run the gate with:
 
@@ -161,7 +168,7 @@ same machine:
 Automatic now begins with quasi-Newton optimization and applies the same
 independent scaled-gradient audit as every other fit. A nonconverged result is
 continued with deterministic Nelder-Mead refinement. The 6/6 extended
-comparison and 275/275 native gate were rerun after this change.
+comparison and 285/285 native gate were rerun after this change.
 
 ## Reproduce all live comparisons
 
@@ -169,7 +176,9 @@ comparison and 275/275 native gate were rerun after this change.
 Rscript Validation/RunRReferenceSuite.R
 Rscript Validation/RunRExtendedReferenceSuite.R
 Rscript Validation/RunRAdditionalReferenceSuite.R
+Rscript Validation/RunTreatmentTimeRReference.R
 /path/to/scientific-python Validation/RunPythonReferenceSuite.py
+/path/to/scientific-python Validation/RunTreatmentTimePythonReference.py
 
 /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
   -script Validation/RunWolframLiveGaussianSuite.wls
@@ -181,11 +190,14 @@ Rscript Validation/RunRAdditionalReferenceSuite.R
   -script Validation/RunWolframLiveInferenceSuite.wls
 /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
   -script Validation/RunWolframAdditionalReferenceSuite.wls
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
+  -script Validation/RunTreatmentTimeWolframReference.wls
 
 /path/to/scientific-python Validation/CompareLiveResults.py
 /path/to/scientific-python Validation/CompareExtendedResults.py
 /path/to/scientific-python Validation/CompareInferenceResults.py
 /path/to/scientific-python Validation/CompareAdditionalResults.py
+/path/to/scientific-python Validation/CompareTreatmentTimeReferences.py
 ```
 
 Each long Wolfram runner uses one bounded task kernel. The package never

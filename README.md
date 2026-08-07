@@ -1,6 +1,6 @@
 # MMA MixedEffects
 
-`MMAMixedEffects` 1.2.2 is a native Wolfram Language package for Gaussian,
+`MMAMixedEffects` 1.2.3 is a native Wolfram Language package for Gaussian,
 generalized, and nonlinear mixed-effects models. Models are written with
 ordinary Wolfram expressions; no R formula syntax is introduced. Fitting and
 prediction run locally in the Wolfram kernel and do not require R, Python, a
@@ -45,6 +45,30 @@ independentFit = MixedEffectsModelFit[
   {day, subject}
 ];
 ```
+
+For longitudinal treatment data, include a treatment-by-time term when the
+scientific question allows the treatment difference to change over visits:
+
+```wl
+fit = MixedEffectsModelFit[
+  patientData,
+  {1, time, treatment, time treatment},
+  {{1}, patient},
+  {time, treatment, patient},
+  Method -> "REML"
+];
+
+c[t_] := {0., 0., 1., t};
+delta[t_] := c[t].Values[fit["FixedEffects"]];
+se[t_] := Sqrt[c[t].fit["FixedEffectCovariance"].c[t]];
+```
+
+The treatment main effect is then the contrast at time zero, not an overall
+treatment effect. A visit-specific estimand is `delta[t]`. The reproducible
+IID-residual example, its separate evaluated Community follow-up, and live
+comparisons with R `lme4` and Python `statsmodels` are in
+`Validation/TREATMENT_TIME_INTERACTION.md` and
+`Community/MMAMixedEffectsTreatmentTimeFollowUp.nb`.
 
 Crossed and explicitly nested factors use the same list syntax:
 
@@ -258,6 +282,11 @@ native Wolfram package. The comparison tables include correlated, independent,
 crossed, nested, generalized, residual-correlation, heteroscedastic, nonlinear,
 and small-sample-inference cases. R and Python are validation tools only and are
 never runtime dependencies.
+
+The native gate contains 285 checks. Ten of these are dedicated to the
+treatment-by-time example and verify convergence, run time, all fixed effects,
+both variance components, the REML likelihood, and the pre-specified visit-5
+contrast and decision.
 
 The evaluated walkthrough is `Demo/MMAMixedEffectsDemo.nb`. Official-style
 function pages are under `Documentation/English/ReferencePages/Symbols`, and

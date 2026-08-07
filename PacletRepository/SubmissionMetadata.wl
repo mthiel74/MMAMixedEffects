@@ -4,7 +4,7 @@
   "PacletBaseName" -> "MMAMixedEffects",
   "RepositoryName" -> "MarcoThiel/MMAMixedEffects",
   "RepositoryContext" -> "MarcoThiel`MMAMixedEffects`",
-  "ProposedVersion" -> "1.2.2",
+  "ProposedVersion" -> "1.2.3",
   "Title" -> "MMAMixedEffects",
   "Description" ->
     "Native Gaussian, generalized and nonlinear mixed-effects models for the Wolfram Language.",
@@ -34,7 +34,7 @@
     "ProgressReporting may create a temporary notebook progress panel and does not persistently modify the front end."
   },
   "ExamplePlan" -> {
-    "Gaussian repeated measurements with a patient random intercept",
+    "Gaussian treatment-by-time repeated measurements with IID residuals",
     "Nested clinic/patient and crossed subject/item structures",
     "Binomial or Poisson generalized mixed model",
     "Nonlinear logistic growth model",

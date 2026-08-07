@@ -1,0 +1,12 @@
+{
+  "comparisons": 2,
+  "failed": [],
+  "passed": 2,
+  "tolerances": {
+    "contrast": 1e-05,
+    "contrast_se": 0.0002,
+    "fixed": 1e-05,
+    "log_likelihood": 0.0002,
+    "variance_relative": 0.0005
+  }
+}

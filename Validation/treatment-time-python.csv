@@ -1,0 +1,2 @@
+Implementation,Method,FixedIntercept,FixedTime,FixedTreatment,FixedTreatmentTime,RandomInterceptVariance,ResidualVariance,LogLikelihood,FinalVisitContrast,FinalVisitSE,FinalVisitPValue,Converged
+Python-statsmodels,REML,10.29884034354883,0.3623582810082237,-0.09743370672426438,0.30507331788908965,3.6679888865491552,0.3357165368744345,-178.0493332305761,1.427932882721184,0.8003999423063857,0.07441972966814263,True

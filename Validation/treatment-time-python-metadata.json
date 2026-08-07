@@ -1,0 +1,5 @@
+{
+  "converged": true,
+  "python": "3.11.8",
+  "statsmodels": "0.14.5"
+}
