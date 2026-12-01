@@ -4,7 +4,7 @@
   "PacletBaseName" -> "MMAMixedEffects",
   "RepositoryName" -> "MarcoThiel/MMAMixedEffects",
   "RepositoryContext" -> "MarcoThiel`MMAMixedEffects`",
-  "ProposedVersion" -> "1.2.4",
+  "ProposedVersion" -> "1.2.5",
   "Title" -> "MMAMixedEffects",
   "Description" ->
     "Native Gaussian, generalized and nonlinear mixed-effects models for the Wolfram Language.",

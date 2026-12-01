@@ -105,7 +105,7 @@ extendedExamplesGroup[sections_List] := Cell[CellGroupData[Join[{
 
 metadataCells[name_String, keywords_List] := {
   Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-    " | Modified in: ", Cell["1.2.4", "HistoryData", CellTags -> "Modified"],
+    " | Modified in: ", Cell["1.2.5", "HistoryData", CellTags -> "Modified"],
     " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
     "History"],
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],
@@ -736,7 +736,7 @@ guide = Notebook[{
   Cell[CellGroupData[{
     Cell["Metadata", "MetadataSection"],
     Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New"],
-      " | Modified in: ", Cell["1.2.4", "HistoryData", CellTags -> "Modified"],
+      " | Modified in: ", Cell["1.2.5", "HistoryData", CellTags -> "Modified"],
       " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete"]}],
       "History"],
     Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"],

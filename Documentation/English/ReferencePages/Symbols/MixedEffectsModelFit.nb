@@ -1,5 +1,5 @@
 Notebook[{Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", 
-      CellTags -> "New"], " | Modified in: ", Cell["1.2.4", "HistoryData", 
+      CellTags -> "New"], " | Modified in: ", Cell["1.2.5", "HistoryData", 
       CellTags -> "Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", 
       CellTags -> "Obsolete"]}], "History"], 
   Cell[CellGroupData[{Cell["Categorization", "CategorizationSection"], 
@@ -127,16 +127,16 @@ for recorded listwise deletion or \"Fail\" to reject missing input.",
            "TableText"]}, {Cell["      ", "ModInfo"], 
           Cell[BoxData["WorkingPrecision"], "TableText"], 
           Cell[BoxData["MachinePrecision"], "TableText"], 
-          Cell["Working precision used by numerical optimization.", 
-           "TableText"]}, {Cell["      ", "ModInfo"], 
-          Cell[BoxData["OptimizationMethod"], "TableText"], 
-          Cell[BoxData["Automatic"], "TableText"], Cell["Use the validated \
-model-specific optimizer strategy, or request a supported explicit optimizer \
-method.", "TableText"]}, {Cell["      ", "ModInfo"], 
-          Cell[BoxData["OptimizationStarts"], "TableText"], 
-          Cell[BoxData["3"], "TableText"], Cell["Number of deterministic \
-starts; the fit with the smallest valid objective is retained.", 
-           "TableText"]}, {Cell["      ", "ModInfo"], 
+          Cell["Accepted for compatibility; fits use machine precision and \
+other settings produce a message.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["OptimizationMethod"], 
+           "TableText"], Cell[BoxData["Automatic"], "TableText"], 
+          Cell["Use the validated model-specific optimizer strategy, or \
+request a supported explicit optimizer method.", "TableText"]}, 
+         {Cell["      ", "ModInfo"], Cell[BoxData["OptimizationStarts"], 
+           "TableText"], Cell[BoxData["3"], "TableText"], 
+          Cell["Number of deterministic starts; the fit with the smallest \
+valid objective is retained.", "TableText"]}, {Cell["      ", "ModInfo"], 
           Cell[BoxData["ConvergenceTolerance"], "TableText"], 
           Cell[BoxData[FractionBox["1", SuperscriptBox["10", "5"]]], 
            "TableText"], Cell[

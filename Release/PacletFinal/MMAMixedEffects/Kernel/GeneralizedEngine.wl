@@ -11,11 +11,12 @@
 Begin["MMAMixedEffects`Private`"];
 
 ClearAll[
-  geFiniteRealQ, geNormalizeVector, geNormalizeTrials, geValidWeightsQ, geLinkName,
+  geFiniteRealQ, glFastRealArrayQ, glRealMatrixQ, glRealVectorQ, geNormalizeVector, geNormalizeTrials, geValidWeightsQ, geLinkName,
   geLinkDefinition, geResolveFamily, geFamilyNames, geSafeMean,
   geFamilyParameters, geVarianceValues, geModeledResponseMeanValues,
   geModeledMeanDerivativeValues,
   geValidateResponse, geResponseMean, geLogDensity, geLogLikelihood,
+  geLogLikelihoodVectorized,
   geInverseLinkValues, gePIRLSWorkingData, geOffsetValues,
   geRandomLinearPredictor, geObservationDerivatives,
   geConditionalComponents, geConditionalMode, geLogDetSPD,
@@ -28,21 +29,39 @@ ClearAll[
 geFiniteRealQ[x_] := Quiet[TrueQ[NumericQ[N[x]] && Im[N[x]] == 0 &&
     -Infinity < N[x] < Infinity]];
 
+(* Array-level validation: one packing attempt instead of an elementwise
+   predicate.  Arrays that do not pack fall back to the elementwise test, so
+   the set of accepted arrays is unchanged. *)
+glFastRealArrayQ[a_] := Module[{values, packed},
+  values = Which[
+    Head[a] === SparseArray, Flatten[{a["NonzeroValues"], a["Background"]}],
+    ListQ[a], a,
+    True, Return[False]];
+  If[values === {}, Return[True]];
+  packed = Quiet[Developer`ToPackedArray[N[values]]];
+  Developer`PackedArrayQ[packed, Real] &&
+    TrueQ[Total[Abs[packed], Infinity] < Infinity]
+];
+glRealMatrixQ[m_] := MatrixQ[m] &&
+  (glFastRealArrayQ[m] || MatrixQ[m, geFiniteRealQ]);
+glRealVectorQ[v_] := VectorQ[v] &&
+  (glFastRealArrayQ[v] || VectorQ[v, geFiniteRealQ]);
+
 geNormalizeVector[value_, n_Integer, default_] := Which[
   value === Automatic || value === None, ConstantArray[N[default], n],
   geFiniteRealQ[value], ConstantArray[N[value], n],
-  VectorQ[value, geFiniteRealQ] && Length[value] == n, N[value],
+  glRealVectorQ[value] && Length[value] == n, N[value],
   True, Failure["InvalidVector", <|"ExpectedLength" -> n, "Value" -> value|>]
 ];
 
 geNormalizeTrials[value_, n_Integer] := Module[{v = geNormalizeVector[value, n, 1.]},
   If[FailureQ[v], Return[v]];
-  If[AllTrue[v, IntegerQ[Round[#]] && # >= 1. && Abs[# - Round[#]] < 10.^-10 &],
+  If[v === {} || TrueQ[Min[v] >= 1. && Max[Abs[v - Round[v]]] < 10.^-10],
     Round[v], Failure["InvalidTrials", <|"Value" -> value|>]]
 ];
 
-geValidWeightsQ[weights_] := VectorQ[weights, geFiniteRealQ] &&
-  AllTrue[weights, TrueQ[# >= 0.] &];
+geValidWeightsQ[weights_] := glRealVectorQ[weights] &&
+  (weights === {} || TrueQ[Min[weights] >= 0.]);
 
 geLinkName[x_] := Module[{s = ToLowerCase[ToString[Unevaluated[x], InputForm]]},
   s = Last[StringSplit[StringReplace[s, "\"" -> ""], "`"]];
@@ -247,16 +266,16 @@ geModeledMeanDerivativeValues[family_Association, eta_List, dispersion_, trials_
 geValidateResponse[family_, response_List, trials_: Automatic] := Module[
   {fam = If[AssociationQ[family] && KeyExistsQ[family, "VarianceFunction"], family,
       geResolveFamily[family]], y = N[response], m},
-  If[FailureQ[fam] || !VectorQ[y, geFiniteRealQ], Return[False]];
+  If[FailureQ[fam] || !glRealVectorQ[y], Return[False]];
   m = geNormalizeTrials[trials, Length[y]]; If[FailureQ[m], Return[False]];
   If[KeyExistsQ[fam, "SupportQ"],
     Return[And @@ MapThread[TrueQ[fam["SupportQ"][#1, #2]] &, {y, m}]]];
   Switch[fam["Family"],
     "Gaussian", True,
-    "Binomial", And @@ MapThread[0. <= #1 <= #2 && Abs[#1 - Round[#1]] < 10.^-10 &,
-      {y, m}],
-    "Poisson", AllTrue[y, # >= 0. && Abs[# - Round[#]] < 10.^-10 &],
-    "Gamma" | "InverseGaussian", AllTrue[y, # > 0. &], _, False]
+    "Binomial", y === {} || TrueQ[Min[y] >= 0. && Min[m - y] >= 0. &&
+      Max[Abs[y - Round[y]]] < 10.^-10],
+    "Poisson", y === {} || TrueQ[Min[y] >= 0. && Max[Abs[y - Round[y]]] < 10.^-10],
+    "Gamma" | "InverseGaussian", y === {} || TrueQ[Min[y] > 0.], _, False]
 ];
 
 geResponseMean[family_Association, y_List, trials_List] :=
@@ -290,8 +309,42 @@ geLogLikelihood[family_, y_List, mu_List, dispersion_: 1., weights_: Automatic,
   w = geNormalizeVector[weights, n, 1.]; m = geNormalizeTrials[trials, n];
   If[FailureQ[w] || FailureQ[m] || !geValidWeightsQ[w],
     Return[Failure["InvalidLikelihoodInputs", <||>]]];
+  With[{fast = geLogLikelihoodVectorized[family, N[y], N[mu], dispersion, w, m]},
+    If[fast =!= None, Return[fast]]];
   Total[MapThread[geLogDensity[family, #1, #2, dispersion, #3, #4] &,
     {N[y], N[mu], w, m}]]
+];
+
+(* Whole-vector evaluation of the five core exponential-family densities.
+   The formulas are those of geLogDensity; only the looping differs.  Returns
+   None whenever an input is outside the plain case (advanced family, a
+   non-machine-real entry, a nonpositive dispersion, a negative weight), so
+   the elementwise definition above remains the reference and the fallback. *)
+geLogLikelihoodVectorized[family_, y_List, mu_List, dispersion_, w_List, trials_List] := Module[
+  {fam = If[AssociationQ[family] && KeyExistsQ[family, "VarianceFunction"], family,
+      geResolveFamily[family]], phi = N[dispersion], keep, yy, mm, ww, kk, a, terms, total},
+  If[!AssociationQ[fam] || KeyExistsQ[fam, "LogDensityFunction"] ||
+      !MemberQ[{"Gaussian", "Binomial", "Poisson", "Gamma", "InverseGaussian"},
+        fam["Family"]] || y === {} || !geFiniteRealQ[phi] || phi <= 0. ||
+      !glFastRealArrayQ[y] || !glFastRealArrayQ[mu] || !glFastRealArrayQ[w] ||
+      !glFastRealArrayQ[trials] || Min[w] < 0., Return[None]];
+  keep = Flatten[Position[w, _?Positive, {1}, Heads -> False]];
+  If[keep === {}, Return[0.]];
+  yy = N[y[[keep]]]; ww = N[w[[keep]]]; kk = N[trials[[keep]]];
+  mm = geSafeMean[fam, N[mu[[keep]]]];
+  terms = Quiet[Switch[fam["Family"],
+    "Gaussian", -.5 (Log[2. Pi phi] + (yy - mm)^2/phi),
+    "Binomial", LogGamma[kk + 1.] - LogGamma[yy + 1.] - LogGamma[kk - yy + 1.] +
+      yy Log[mm] + (kk - yy) Log[1. - mm],
+    "Poisson", yy Log[mm] - mm - LogGamma[yy + 1.],
+    "Gamma", a = 1./phi; (a - 1.) Log[yy] - yy/(phi mm) - LogGamma[a] -
+      a Log[phi mm],
+    "InverseGaussian", -.5 (Log[2. Pi phi yy^3] + (yy - mm)^2/(phi yy mm^2))]];
+  (* Any non-machine-real term (a boundary logarithm, for instance) is left to
+     the elementwise reference so that edge behaviour is identical. *)
+  If[!glFastRealArrayQ[terms] || Length[terms] =!= Length[yy], Return[None]];
+  total = ww.terms;
+  If[geFiniteRealQ[total], total, None]
 ];
 
 geInverseLinkValues[family_Association, eta_List] :=
@@ -337,11 +390,11 @@ gePIRLSWorkingData[eta_List, response_List, family_, OptionsPattern[]] := Module
 geOffsetValues[offset_, n_Integer, observations_: Automatic] := Module[{v},
   v = Which[offset === None || offset === Automatic, ConstantArray[0., n],
     geFiniteRealQ[offset], ConstantArray[N[offset], n],
-    VectorQ[offset, geFiniteRealQ] && Length[offset] == n, N[offset],
+    glRealVectorQ[offset] && Length[offset] == n, N[offset],
     Head[offset] === Function && observations =!= Automatic && Length[observations] == n,
       Quiet[Check[N[offset /@ observations], $Failed]],
     True, $Failed];
-  If[v === $Failed || !VectorQ[v, geFiniteRealQ] || Length[v] =!= n,
+  If[v === $Failed || !glRealVectorQ[v] || Length[v] =!= n,
     Failure["InvalidLinearOffsetFunction", <|"Value" -> offset|>], v]
 ];
 
@@ -425,7 +478,7 @@ geConditionalMode[beta_List, initialU_List, response_List, x_, z_, lambda_, fami
       componentOptions];
     If[FailureQ[comp], loopFailure = comp; Break[]];
     step = Quiet[Check[-LinearSolve[comp["Hessian"], comp["Gradient"]], $Failed]];
-    If[step === $Failed || !VectorQ[step, geFiniteRealQ],
+    If[step === $Failed || !glRealVectorQ[step],
       loopFailure = Failure["SingularConditionalHessian", <|"Iteration" -> k|>];
       Break[]];
     If[Norm[step] <= tolerance*(1. + Norm[u]),

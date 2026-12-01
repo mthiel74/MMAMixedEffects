@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     64978,       1454]
-NotebookOptionsPosition[     58912,       1342]
-NotebookOutlinePosition[     61138,       1395]
-CellTagsIndexPosition[     61095,       1392]
+NotebookDataLength[     64974,       1454]
+NotebookOptionsPosition[     58910,       1342]
+NotebookOutlinePosition[     61136,       1395]
+CellTagsIndexPosition[     61093,       1392]
 WindowTitle->MixedEffectsFamily
 WindowFrame->Normal*)
 
@@ -27,11 +27,11 @@ Cell[BoxData[GridBox[{
           TemplateBox[{12},
            "Spacer1"], Cell["M M A MIXED EFFECTS SYMBOL", "PacletNameCell",
            TextAlignment->Center,ExpressionUUID->
-           "e12839cb-40ab-47f0-b14b-e72e6ee92894"], 
+           "befd9dc5-3606-4ab6-8a3d-fbbd3a304dd9"], 
           TemplateBox[{8},
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
-         "3e39bd5f-0c1d-4c3b-b7e9-787649fe3766"],
+         "06c01cce-113c-4e09-936c-e07ea3159d24"],
         Background->LightDarkSwitched[
           RGBColor[0.490196, 0.576471, 0.690196]],
         ItemSize->Full], ""}
@@ -52,8 +52,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "4a1e9bd7-fc04-4356-9e12-2bc6eaee3e3e"]
-         }],ExpressionUUID->"2ea671c0-b1c0-4ce9-bca9-a73e2a89c93c"],
+           "f4f1b86e-9eea-4f64-9aa4-44849626312a"]
+         }],ExpressionUUID->"66066e9c-e412-4c16-bf26-854fdc7bf4d3"],
          StripOnInput->False],{
         StyleBox[
           "\"GeneralizedMixedEffectsModelFit\"", "SeeAlsoRelated", 
@@ -69,7 +69,7 @@ Cell[BoxData[GridBox[{
         MenuStyle->"SeeAlso"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "5b9c55d2-da03-4dd6-92a0-a31ea2123de8"],
+      "a08d5d8c-2b2c-4b52-85df-e6016b7dfaec"],
      "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
 \[ThickSpace]",
      Cell[BoxData[
@@ -85,8 +85,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "6c42defb-3d68-40eb-87e7-94968178af61"]
-         }],ExpressionUUID->"a781e465-bbf2-421a-ba79-45b476511abc"],
+           "34ee73ad-d20a-4423-a27a-60408ef74258"]
+         }],ExpressionUUID->"dc7bea29-95dd-47da-9e34-dc14aa7d61cb"],
          StripOnInput->False],{
         "\"MMA MixedEffects\"" :> 
          Documentation`HelpLookup[
@@ -96,7 +96,7 @@ Cell[BoxData[GridBox[{
         MenuStyle->"MoreAbout"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "75bd5d09-c2d1-4a19-9dec-f3532370c505"],
+      "a187a4af-5516-4fc9-80ab-2d86dae9f831"],
      "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
 \[ThickSpace]",
      Cell[BoxData[
@@ -112,8 +112,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "2142c9e9-136f-4f1e-9848-32b597619921"]
-         }],ExpressionUUID->"416a72e4-86c1-4a17-b8b3-9ed636c7e727"],
+           "34fe827d-9850-4118-8f17-aeb229886006"]
+         }],ExpressionUUID->"2b7154cc-42a8-4eab-8d00-c80200e60536"],
          StripOnInput->False],{
         "\"MMAMixedEffects/ref/MixedEffectsFamily\"" :> None, 
          "\"Copy Wolfram Documentation Center URL\"" :> 
@@ -144,14 +144,14 @@ MixedEffectsFamily.html"], StandardForm]], "Input", TextClipboardType ->
         MenuStyle->"URLMenu"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "3883ccf5-5185-4b86-816b-94ac662038c6"]
+      "3b6253bc-1d72-4552-9cba-a127b763684e"]
     }], "AnchorBar",
      CacheGraphics->False,ExpressionUUID->
-     "be7d5e1b-14dc-446b-9eb3-2752903894ca"]}
+     "16f1194f-4ace-4870-bc3e-3b14cf089a5b"]}
   }]], "AnchorBarGrid",
- CellID->1,ExpressionUUID->"5ed2e71b-b9fd-4874-806b-070413c943c2"],
+ CellID->1,ExpressionUUID->"76fac073-5f11-450e-b365-bf453e8412f3"],
 
-Cell["MMAMixedEffects`", "ContextNameCell",ExpressionUUID->"15cb1049-9ff0-40f3-8af5-887c95ede9a5"],
+Cell["MMAMixedEffects`", "ContextNameCell",ExpressionUUID->"ed0eb1f4-c41b-4b66-a173-d3f397a48ca0"],
 
 Cell[CellGroupData[{
 
@@ -159,46 +159,46 @@ Cell[BoxData[GridBox[{
    {Cell[TextData[{
      Cell[
      "MixedEffectsFamily", "ObjectName",ExpressionUUID->
-      "c8b49aca-4274-4b7e-a5b6-a2b39ea629a5"],
+      "43bbcf7f-7ec7-4a0c-9ac1-99a79b1743d2"],
      Cell[BoxData[
       TemplateBox[{8},
-       "Spacer1"]],ExpressionUUID->"3e97832c-82a9-4681-b250-444a9443e251"],
+       "Spacer1"]],ExpressionUUID->"d6362adb-0cf0-4e62-9bb7-4f4d6680dd4a"],
      Cell[BoxData[
      ""], "ObjectNameTranslation",ExpressionUUID->
-      "b2375658-635a-401d-bd46-24e306b399d9"]
-    }],ExpressionUUID->"0d798008-1411-42f8-8ebd-34be929d5625"], 
+      "5f7ecd53-17ff-4087-a82b-ed910ca4e4b8"]
+    }],ExpressionUUID->"cd2b64f7-09fd-4257-9677-35ee33073ae1"], 
     "\[SpanFromLeft]"}
-  }]], "ObjectNameGrid",ExpressionUUID->"e8fa79cc-f565-4a58-9748-\
-2122df5cd08c"],
+  }]], "ObjectNameGrid",ExpressionUUID->"b9b0da61-ec7b-41b7-b8ae-\
+097c46013580"],
 
 Cell[BoxData[GridBox[{
    {"", Cell[TextData[{
      Cell[BoxData[
       RowBox[{"MixedEffectsFamily", "[", "]"}]], "InlineFormula",
       FontFamily->"Source Sans Pro",ExpressionUUID->
-      "92648ddf-65a1-48f6-b074-5fb530a9dbc3"],
+      "664973d6-2054-431a-bbdd-20b8b4a771fa"],
      " \[LineSeparator]",
      "lists available core and advanced families."
-    }],ExpressionUUID->"7c7f1592-a5c9-4555-ae94-560524cc3b11"]},
+    }],ExpressionUUID->"e02837a5-d4ce-4779-80d6-145398289288"]},
    {"", Cell[TextData[{
      Cell[BoxData[
       RowBox[{"MixedEffectsFamily", "[", "name", "]"}]], "InlineFormula",
       FontFamily->"Source Sans Pro",ExpressionUUID->
-      "d6ddea66-d7b0-4756-9df5-bd46262a3c3c"],
+      "3caea873-30b8-4b24-b0cc-d0057cca2ad9"],
      " \[LineSeparator]",
      "returns a validated family Association."
-    }],ExpressionUUID->"c27cbed2-83ba-44e5-9e95-5c9d98ebd019"]},
+    }],ExpressionUUID->"0aec0ca4-384e-41e8-95a1-09982cdb411a"]},
    {"", Cell[TextData[{
      Cell[BoxData[
       RowBox[{"MixedEffectsFamily", "[", "association", "]"}]], 
       "InlineFormula",
       FontFamily->"Source Sans Pro",ExpressionUUID->
-      "c47148e7-fb38-4c54-8219-1046537efbd9"],
+      "df817c9e-8f28-4993-8ce6-0b47d25559f6"],
      " \[LineSeparator]",
      "sets family-specific size, precision, scale, or degrees-of-freedom \
 parameters."
-    }],ExpressionUUID->"13b83492-4f5f-451c-8b17-c727f0c15fbd"]}
-  }]], "Usage",ExpressionUUID->"99088d1b-752e-43e3-b8e0-f29aabf68068"]
+    }],ExpressionUUID->"87dd1bcf-583a-497d-95c5-3e1b93fb28e8"]}
+  }]], "Usage",ExpressionUUID->"07603d62-402e-4a51-bc18-d535897db741"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -225,66 +225,66 @@ Cell[TextData[Cell[BoxData[Cell[TextData[{
         0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]],
     ImageSizeCache->{
      13.600000000000001`, {-0.1685058593749993, 13.768505859375}}]],
-   ExpressionUUID->"d39b8cc2-c2ba-4558-b750-97ca02e02efd"],
+   ExpressionUUID->"f470b65d-365f-4369-b330-05c29d6bb212"],
   Cell[BoxData[
    TemplateBox[{1},
-    "Spacer1"]],ExpressionUUID->"89fcb658-aa2a-43db-b7b4-5848b76873e7"],
+    "Spacer1"]],ExpressionUUID->"28d5b1fe-e7be-49c4-93ee-117e90e88da9"],
   "Details and Options"
  }], "NotesFrameText",ExpressionUUID->
-  "bef23a0d-b447-4da0-b0d6-9efe9757972d"]],ExpressionUUID->"78a1dd68-7564-\
-450e-b8b5-aeb30ab3c8a0"]], "NotesSection",
+  "5c5b6e7d-3897-4a32-b150-873d52e643bc"]],ExpressionUUID->"35299281-752f-\
+40d5-aafd-8348511ff37a"]], "NotesSection",
  ShowGroupOpener->"Thumbnail",
  WholeCellGroupOpener->True,
  CellGroupingRules->{"SectionGrouping", 50},
  CacheGraphics->False,
- CellID->746907546,ExpressionUUID->"de1d9b80-5469-4d7b-8e30-7d6e25cfbd17"],
+ CellID->538745667,ExpressionUUID->"1e2dbe72-da1c-4262-ab8a-c523aa5f2ae8"],
 
 Cell["\<\
 constructs validated response-family definitions for generalized mixed models.\
-\>", "Notes",ExpressionUUID->"7bf9fe8f-727a-4c8e-aa2f-973193c8a6bb"],
+\>", "Notes",ExpressionUUID->"99bd237b-b030-4105-9fa1-d3ca747ee163"],
 
 Cell["\<\
 A family definition contains normalized log density, support, variance, link, \
 derivatives, mean semantics, simulation metadata, and dispersion \
 parameterization.\
-\>", "Notes",ExpressionUUID->"4dcec6c8-34be-4fd8-a6a4-2baa83a69715"],
+\>", "Notes",ExpressionUUID->"28f01c68-3283-4694-bae7-43843bc76d0d"],
 
 Cell["\<\
 NegativeBinomial2 uses Size equal to glmmTMB theta and reciprocal to the \
 common statsmodels alpha convention.\
-\>", "Notes",ExpressionUUID->"183a017f-b8b2-42f9-a178-eead37b22ef5"],
+\>", "Notes",ExpressionUUID->"97ade5a6-8ae7-4786-95a7-6c5c1759cec3"],
 
 Cell["\<\
 ZeroInflatedFamily and HurdleFamily wrap supported count families and \
 preserve normalized likelihoods.\
-\>", "Notes",ExpressionUUID->"91f50d67-b5ac-4510-bc75-1bad2cc0a4e5"],
+\>", "Notes",ExpressionUUID->"6a7ce01b-c52b-4788-bd23-f9816eb65095"],
 
 Cell["\<\
 Invalid mixture probabilities, nonpositive dispersion parameters, and \
 unsupported links return Failure rather than silently changing family.\
-\>", "Notes",ExpressionUUID->"65a691b9-7427-4180-9d12-b21cdc9cc5f1"],
+\>", "Notes",ExpressionUUID->"c5a9450c-02bd-4e1e-a474-c720e1233df9"],
 
-Cell["The following options can be given:", "Notes",ExpressionUUID->"a61e3e6e-9494-4af2-a180-4a8353627705"],
+Cell["The following options can be given:", "Notes",ExpressionUUID->"65d50f32-7a94-4a84-9148-f7d51f0eec3c"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
-     "c7ae67c7-250f-4f98-a81b-00f596684539"], Cell[BoxData[
+     "05fa6771-908a-4dea-ad82-6f6498f3fdf9"], Cell[BoxData[
     "LinkFunction"], "TableText",ExpressionUUID->
-     "e59c87dd-d215-4be7-a6ac-9f19e9a20620"], Cell[BoxData[
+     "46658c41-2ba3-41b3-bfc0-3f2d6652f662"], Cell[BoxData[
     "Automatic"], "TableText",ExpressionUUID->
-     "3a667513-5ac9-4729-a386-f5815c783fd6"], Cell["\<\
+     "8d873bfa-da68-4ea4-89ad-babfc8879cfb"], Cell["\<\
 Use the documented family default or a supported explicit link.\
-\>", "TableText",ExpressionUUID->"8f7ae3ff-3c47-410d-8863-f1e2c13d8221"]}
+\>", "TableText",ExpressionUUID->"f09f4950-2ee9-4c0e-9dc0-e4f3fa4b22d3"]}
   },
   GridBoxAlignment->{"Columns" -> {{Left}}}]], "3ColumnTableMod",
  GridBoxOptions->{
  GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {{None}}},
  GridBoxDividers->{
   "Rows" -> {{
-     True, True}}}},ExpressionUUID->"02ae31e8-3116-4769-8064-61a2be28e684"]
+     True, True}}}},ExpressionUUID->"cd9b3ace-d464-470f-b4f3-967b74a7fe6b"]
 }, Closed]],
 
-Cell["", "PageDelimiter",ExpressionUUID->"20886cea-04ea-46df-9ea4-526e7c03f3d4"],
+Cell["", "PageDelimiter",ExpressionUUID->"1d28e191-a4c3-4ce2-8766-0301e1bedf87"],
 
 Cell[CellGroupData[{
 
@@ -314,24 +314,24 @@ Cell[TextData[{
        0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]],
    ImageSizeCache->{
     13.600000000000001`, {4.251494140625001, 9.348505859375}}]],
-  ExpressionUUID->"a61b3426-0b3e-4593-b00b-567ac2b17702"],
+  ExpressionUUID->"54fbddd5-bf20-4bfa-969c-c227c3add0b6"],
  Cell[BoxData[
   TemplateBox[{1},
-   "Spacer1"]],ExpressionUUID->"83786c2e-084e-4346-aaba-97996d916d39"],
+   "Spacer1"]],ExpressionUUID->"8815f588-ee99-41a1-87d3-d0f16425b51a"],
  "Examples",
  "\[NonBreakingSpace]\[NonBreakingSpace]",
  Cell["(3)", "ExampleCount",ExpressionUUID->
-  "bf268dfe-3ed5-4f73-be93-02b6162b49b5"]
+  "8bda93dc-0577-4a2f-8d7c-04f35edd9e56"]
 }], "PrimaryExamplesSection",
  WholeCellGroupOpener->True,
  CacheGraphics->False,
- CellID->1233208907,ExpressionUUID->"38d6ff31-6963-411b-8785-469ce7b27d98"],
+ CellID->907369517,ExpressionUUID->"d6eaf893-d6e2-49d5-9cad-61fa37355371"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"Needs", "[", "\"\<MMAMixedEffects`\>\"", "]"}], ";"}]], "Input", \
 "ExampleInitialization",
- CellLabel->"In[1]:=",ExpressionUUID->"5d646565-cc9e-4ddb-b3ce-3445daa93506"],
+ CellLabel->"In[1]:=",ExpressionUUID->"1ef807dd-90c8-4acd-8811-ad9d8315d26f"],
 
 Cell[CellGroupData[{
 
@@ -355,22 +355,22 @@ Cell[TextData[{
          Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
         PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
        0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
-  "b276b49c-50e4-4602-999d-72146c1b5651"],
+  "3af6e92b-5804-4a56-920c-5d635896006b"],
  Cell[BoxData[
   TemplateBox[{1},
-   "Spacer1"]],ExpressionUUID->"86a64469-5663-4a7d-8f86-9b5e709b5818"],
+   "Spacer1"]],ExpressionUUID->"8f3e5c7b-fd9d-47fd-9b3a-c135534f9eda"],
  "Basic Examples",
  "\[NonBreakingSpace]\[NonBreakingSpace]",
  Cell["(1)", "ExampleCount",ExpressionUUID->
-  "75beecfb-e856-4165-be31-c449b8e88b2c"]
+  "5ab1f66d-5c0c-4062-8228-6c5137194a78"]
 }], "ExampleSection", "ExampleSection",
  WholeCellGroupOpener->True,
  CacheGraphics->False,
- CellID->1177422752,ExpressionUUID->"4ff5d9a3-b6dc-4306-9989-459b472f042b"],
+ CellID->878094872,ExpressionUUID->"9c84fe4f-0425-4939-a7d5-4a66954bcd49"],
 
 Cell["\<\
 Compare mean-variance relationships represented by three families:\
-\>", "ExampleText",ExpressionUUID->"6d5fc4bc-01da-495d-a76f-e9f076e2d925"],
+\>", "ExampleText",ExpressionUUID->"736f45e7-4c9a-4d7c-a4bb-611e7995e757"],
 
 Cell[CellGroupData[{
 
@@ -391,7 +391,7 @@ Cell[BoxData[
      RowBox[{"\"\<Poisson\>\"", ",", "\"\<NegativeBinomial2\>\"", 
       ",", "\"\<Gamma\>\""}], "}"}]}]}], "]"}]], "Input",
  CellProlog:>(Needs["MMAMixedEffects`"]; Null),
- CellLabel->"In[1]:=",ExpressionUUID->"5bcf49e5-7a33-4b4e-9120-74f18cb17802"],
+ CellLabel->"In[1]:=",ExpressionUUID->"c2c3acea-8932-4917-a76a-fcf668e60a0d"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1081,14 +1081,14 @@ hhI7TubtWibQcb/a384LNDyXozCzukrga3P9L6urNPwfeiIjsg==
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
  GeneratedCell->True,
  CellAutoOverwrite->True,
- CellLabel->"Out[1]=",ExpressionUUID->"25d87770-f1d8-4a6e-8941-493afeff74a4"]
+ CellLabel->"Out[1]=",ExpressionUUID->"2608edf9-da08-4f34-abbe-c07014629035"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["", "ExampleDelimiter",ExpressionUUID->"d3b0bf8d-ce59-4979-8ad5-1173d7cf8812"],
+Cell["", "ExampleDelimiter",ExpressionUUID->"d896088e-063b-4095-85e8-918b09edd813"],
 
-Cell["Inspect the explicit NB2 parameter convention:", "ExampleText",ExpressionUUID->"56fc0efb-888b-485e-879f-2ebf1e5e479b"],
+Cell["Inspect the explicit NB2 parameter convention:", "ExampleText",ExpressionUUID->"ba3e2940-86ee-407c-ac46-5fdf5cb5c003"],
 
 Cell[CellGroupData[{
 
@@ -1105,7 +1105,7 @@ Cell[BoxData[
      ",", "\"\<WeightInterpretation\>\"", ",", "\"\<OffsetScale\>\""}], 
     "}"}]}], "]"}]], "Input",
  CellProlog:>(Needs["MMAMixedEffects`"]; Null),
- CellLabel->"In[1]:=",ExpressionUUID->"70d66c29-a3a9-456f-ac9d-beffe7e9b114"],
+ CellLabel->"In[1]:=",ExpressionUUID->"02211060-b036-4ebf-91cb-0c2a0c5ffb56"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -1119,7 +1119,7 @@ Cell[BoxData[
   "\[RightAssociation]"}]], "Output",
  GeneratedCell->True,
  CellAutoOverwrite->True,
- CellLabel->"Out[1]=",ExpressionUUID->"0b015517-780f-4372-913b-6fa87d845928"]
+ CellLabel->"Out[1]=",ExpressionUUID->"5092d150-f6c0-4d83-b09d-a1633ade428d"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -1146,19 +1146,19 @@ Cell[TextData[{
          Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
         PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
        0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
-  "70feca1c-e91b-4aa6-88b9-6d9e3c846d40"],
+  "adff518b-c43b-4d42-9eeb-f44d5f46443d"],
  Cell[BoxData[
   TemplateBox[{1},
-   "Spacer1"]],ExpressionUUID->"4fce8a41-1ae3-4600-9417-89e9f7bbcdd2"],
+   "Spacer1"]],ExpressionUUID->"58efb599-c031-44d1-9fd5-01861355e40e"],
  "Properties & Relations",
  "\[NonBreakingSpace]\[NonBreakingSpace]",
  Cell["(1)", "ExampleCount",ExpressionUUID->
-  "6969dae1-015e-4089-848b-3c5f450a13c9"]
+  "14181d98-d0d1-4dfc-93e1-1a690f9f41ef"]
 }], "ExampleSection", "ExampleSection",
  WholeCellGroupOpener->True,
- CacheGraphics->False,ExpressionUUID->"f93be4b9-0859-4b4c-998e-6e9c8559b913"],
+ CacheGraphics->False,ExpressionUUID->"09b0d7b6-a9ea-41f2-bce3-20acc2165a98"],
 
-Cell["Inspect parameter metadata:", "ExampleText",ExpressionUUID->"07f85ff2-e0a4-471f-aca7-ac473c3426e4"],
+Cell["Inspect parameter metadata:", "ExampleText",ExpressionUUID->"63e7a3f2-488c-4261-8316-0172175aee1d"],
 
 Cell[CellGroupData[{
 
@@ -1175,7 +1175,7 @@ Cell[BoxData[
      ",", "\"\<WeightInterpretation\>\"", ",", "\"\<OffsetScale\>\""}], 
     "}"}]}], "]"}]], "Input",
  CellProlog:>(Needs["MMAMixedEffects`"]; Null),
- CellLabel->"In[1]:=",ExpressionUUID->"1bd03ea9-cd1b-4144-a7a3-4033c23fcb85"],
+ CellLabel->"In[1]:=",ExpressionUUID->"6c2b22a5-e1d2-4759-825d-5fba0b4bb77e"],
 
 Cell[BoxData[
  StyleBox["\<\"Parameter conventions used during fitting.\"\>",
@@ -1187,7 +1187,7 @@ Cell[BoxData[
   FontColor->GrayLevel[0.35]]], "Output",
  GeneratedCell->True,
  CellAutoOverwrite->True,
- CellLabel->"Out[1]=",ExpressionUUID->"1dc83e25-398a-468c-81bc-23d58418e449"]
+ CellLabel->"Out[1]=",ExpressionUUID->"4cc4d65b-5143-4e12-bf13-e295bbacff1e"]
 }, Open  ]]
 }, Closed]],
 
@@ -1213,19 +1213,19 @@ Cell[TextData[{
          Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
         PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
        0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
-  "a1a550f7-95c5-4023-aea0-db5511d3d054"],
+  "43d32a6d-54a7-4ebb-994d-3b4bf8f640e0"],
  Cell[BoxData[
   TemplateBox[{1},
-   "Spacer1"]],ExpressionUUID->"01754521-8f00-47bc-8113-e98ea568775f"],
+   "Spacer1"]],ExpressionUUID->"0dd035cc-f9a3-4d65-8d76-d42069f3e664"],
  "Possible Issues",
  "\[NonBreakingSpace]\[NonBreakingSpace]",
  Cell["(1)", "ExampleCount",ExpressionUUID->
-  "425619f4-eece-4967-b5f3-c567f9756350"]
+  "50eb6747-9efa-4211-a053-bfab5cce0761"]
 }], "ExampleSection", "ExampleSection",
  WholeCellGroupOpener->True,
- CacheGraphics->False,ExpressionUUID->"4b8dc5bd-afb7-4f74-a447-f3837d52550b"],
+ CacheGraphics->False,ExpressionUUID->"1265f2e4-f38a-43d3-a4c9-3b3d6970bcd6"],
 
-Cell["Reject an invalid probability:", "ExampleText",ExpressionUUID->"f78b4fdc-0020-4daf-811a-4c4a43de4e1b"],
+Cell["Reject an invalid probability:", "ExampleText",ExpressionUUID->"c4712e0a-ea76-4d20-97e8-059d3635f86a"],
 
 Cell[CellGroupData[{
 
@@ -1233,7 +1233,7 @@ Cell[BoxData[
  RowBox[{"ZeroInflatedFamily", "[", 
   RowBox[{"\"\<Poisson\>\"", ",", "1.2`"}], "]"}]], "Input",
  CellProlog:>(Needs["MMAMixedEffects`"]; Null),
- CellLabel->"In[1]:=",ExpressionUUID->"0bfc5125-5ae6-4f6f-bddb-87ad795420f7"],
+ CellLabel->"In[1]:=",ExpressionUUID->"a2e0f9aa-80db-4c76-913b-12a64eea44e3"],
 
 Cell[BoxData[
  StyleBox["\<\"Failure[InvalidZeroProbability,...].\"\>",
@@ -1245,7 +1245,7 @@ Cell[BoxData[
   FontColor->GrayLevel[0.35]]], "Output",
  GeneratedCell->True,
  CellAutoOverwrite->True,
- CellLabel->"Out[1]=",ExpressionUUID->"fbde08e6-b0fb-43d2-9f85-44d6008d1926"]
+ CellLabel->"Out[1]=",ExpressionUUID->"24a0e16c-36ac-4388-8f0a-f1d761f169ba"]
 }, Open  ]]
 }, Closed]]
 }, Open  ]],
@@ -1266,14 +1266,14 @@ Cell[BoxData[GridBox[{
           "paclet:MMAMixedEffects/ref/GeneralizedMixedEffectsModelFit"],
         Cell[TextData[StyleBox[
         " \[FilledVerySmallSquare] ", "InlineSeparator"]],ExpressionUUID->
-         "2257e6cb-2d1f-46dc-8e74-fd0e6d464e5c"],
+         "07febb78-650e-4ab8-adb4-ee535b2ac257"],
         ButtonBox["MixedEffectsModel",
          BaseStyle->"Link",
          ButtonData->"paclet:MMAMixedEffects/ref/MixedEffectsModel"]
-       }], "SeeAlso",ExpressionUUID->"9dd078d1-ddf4-414e-8e64-25fabc0fd114"]}
+       }], "SeeAlso",ExpressionUUID->"82336e8d-7d62-4c91-8495-65a2f9e8bcaa"]}
      }]}
-  }]], "SeeAlsoSection",ExpressionUUID->"c23e8e09-f20d-427f-8856-\
-c902b3b0a37e"],
+  }]], "SeeAlsoSection",ExpressionUUID->"0fad1263-cd39-474a-a4bf-\
+e20a559b9ba1"],
 
 Cell[BoxData[GridBox[{
    {
@@ -1291,10 +1291,10 @@ Cell[BoxData[GridBox[{
            "paclet:MMAMixedEffects/guide/MMAMixedEffects"},
           "RefLinkPlain",
           BaseStyle->{"MoreAbout"}]], "MoreAbout",ExpressionUUID->
-         "e829db6d-5073-4619-b067-9d84e4e2424a"]}]}
+         "a67893de-2a53-40fe-82e3-59199c44384b"]}]}
      }]}
-  }]], "MoreAboutSection",ExpressionUUID->"311dc057-2ee8-463c-b1fe-\
-d9e9078f29b5"],
+  }]], "MoreAboutSection",ExpressionUUID->"2a5c681a-a857-4fd0-a02d-\
+86757b2b89ec"],
 
 Cell[BoxData[GridBox[{
    {
@@ -1322,10 +1322,10 @@ Cell[BoxData[GridBox[{
             "MMAMixedEffects Package Symbol"},
            "PackageLink",
            BaseStyle->"RelatedLinks"]}]],ExpressionUUID->
-         "6eec6791-58ba-4d06-b85d-e9e4ebada0fa"], "\n", 
+         "24db168a-1bc5-415d-a3d0-703cd1e43710"], "\n", 
        Cell[TextData[StyleBox[
         " \[FilledVerySmallSquare] ", "InlineSeparator"]],ExpressionUUID->
-         "ae89eabb-98d5-4cd4-898a-c2fe720d33a3"], "\n", 
+         "6a50e9c3-200f-448d-bf35-ce4e5b4873b9"], "\n", 
         TemplateBox[{
           Cell[
            TextData["HurdleFamily"]], 
@@ -1333,12 +1333,12 @@ Cell[BoxData[GridBox[{
           "MMAMixedEffects Package Symbol"},
          "PackageLink",
          BaseStyle->"RelatedLinks"]}], "RelatedLinks",ExpressionUUID->
-        "8ace9237-872a-40eb-bfa3-105b6090d25c"]}
+        "f4ce8346-82c7-42a9-9f24-be95c887a37e"]}
      }]}
-  }]], "RelatedLinksSection",ExpressionUUID->"dc7f2cf7-1d6c-417b-9826-\
-036af9a5a654"],
+  }]], "RelatedLinksSection",ExpressionUUID->"f212ee70-0c47-4c36-a37d-\
+e4821f12a174"],
 
-Cell[" ", "FooterCell",ExpressionUUID->"daeefe5e-acdf-4298-b482-1b5c1bd5b9e2"]
+Cell[" ", "FooterCell",ExpressionUUID->"6cf21fc0-5295-45b3-9326-0affc943dee4"]
 },
 Saveable->False,
 ScreenStyleEnvironment->"Working",
@@ -1355,8 +1355,8 @@ TaggingRules->{
   "CitationPopupData" -> $Failed, "ShowCitation" -> False, "HasOptions" -> 
   True, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
   "Metadata" -> {
-   "built" -> "{2026, 8, 7, 18, 26, 48.984662}", 
-    "history" -> {"1.0", "1.2.4", "", ""}, "context" -> "MMAMixedEffects`", 
+   "built" -> "{2026, 12, 1, 20, 42, 3.600842}", 
+    "history" -> {"1.0", "1.2.5", "", ""}, "context" -> "MMAMixedEffects`", 
     "keywords" -> {
      "distribution family negative binomial zero inflation hurdle"}, 
     "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, "index" -> True,
@@ -1381,7 +1381,7 @@ StyleDefinitions->Notebook[{
     StyleData["Output"], CellContext -> "Global`"]}, Visible -> False, 
   FrontEndVersion -> "15.0 for Mac OS X ARM (64-bit) (July 2, 2026)", 
   StyleDefinitions -> "PrivateStylesheetFormatting.nb"],
-ExpressionUUID->"ae9f8221-1c92-4073-880b-965d19f8215c"
+ExpressionUUID->"828c2731-4626-4684-8c42-77f346983e6a"
 ]
 (* End of Notebook Content *)
 
@@ -1394,68 +1394,68 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[586, 21, 5212, 130, 70, "AnchorBarGrid",ExpressionUUID->"5ed2e71b-b9fd-4874-806b-070413c943c2",
+Cell[586, 21, 5212, 130, 70, "AnchorBarGrid",ExpressionUUID->"76fac073-5f11-450e-b365-bf453e8412f3",
  CellID->1],
-Cell[5801, 153, 98, 0, 70, "ContextNameCell",ExpressionUUID->"15cb1049-9ff0-40f3-8af5-887c95ede9a5"],
+Cell[5801, 153, 98, 0, 70, "ContextNameCell",ExpressionUUID->"ed0eb1f4-c41b-4b66-a173-d3f397a48ca0"],
 Cell[CellGroupData[{
-Cell[5924, 157, 561, 14, 70, "ObjectNameGrid",ExpressionUUID->"e8fa79cc-f565-4a58-9748-2122df5cd08c"],
-Cell[6488, 173, 1208, 27, 70, "Usage",ExpressionUUID->"99088d1b-752e-43e3-b8e0-f29aabf68068"]
+Cell[5924, 157, 561, 14, 70, "ObjectNameGrid",ExpressionUUID->"b9b0da61-ec7b-41b7-b8ae-097c46013580"],
+Cell[6488, 173, 1208, 27, 70, "Usage",ExpressionUUID->"07603d62-402e-4a51-bc18-d535897db741"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[7733, 205, 1443, 34, 70, "NotesSection",ExpressionUUID->"de1d9b80-5469-4d7b-8e30-7d6e25cfbd17",
+Cell[7733, 205, 1443, 34, 70, "NotesSection",ExpressionUUID->"1e2dbe72-da1c-4262-ab8a-c523aa5f2ae8",
  CellGroupingRules->{"SectionGrouping", 50},
- CellID->746907546],
-Cell[9179, 241, 158, 2, 70, "Notes",ExpressionUUID->"7bf9fe8f-727a-4c8e-aa2f-973193c8a6bb"],
-Cell[9340, 245, 244, 4, 70, "Notes",ExpressionUUID->"4dcec6c8-34be-4fd8-a6a4-2baa83a69715"],
-Cell[9587, 251, 191, 3, 70, "Notes",ExpressionUUID->"183a017f-b8b2-42f9-a178-eead37b22ef5"],
-Cell[9781, 256, 184, 3, 70, "Notes",ExpressionUUID->"91f50d67-b5ac-4510-bc75-1bad2cc0a4e5"],
-Cell[9968, 261, 222, 3, 70, "Notes",ExpressionUUID->"65a691b9-7427-4180-9d12-b21cdc9cc5f1"],
-Cell[10193, 266, 107, 0, 70, "Notes",ExpressionUUID->"a61e3e6e-9494-4af2-a180-4a8353627705"],
-Cell[10303, 268, 751, 15, 70, "3ColumnTableMod",ExpressionUUID->"02ae31e8-3116-4769-8064-61a2be28e684"]
+ CellID->538745667],
+Cell[9179, 241, 158, 2, 70, "Notes",ExpressionUUID->"99bd237b-b030-4105-9fa1-d3ca747ee163"],
+Cell[9340, 245, 244, 4, 70, "Notes",ExpressionUUID->"28f01c68-3283-4694-bae7-43843bc76d0d"],
+Cell[9587, 251, 191, 3, 70, "Notes",ExpressionUUID->"97ade5a6-8ae7-4786-95a7-6c5c1759cec3"],
+Cell[9781, 256, 184, 3, 70, "Notes",ExpressionUUID->"6a7ce01b-c52b-4788-bd23-f9816eb65095"],
+Cell[9968, 261, 222, 3, 70, "Notes",ExpressionUUID->"c5a9450c-02bd-4e1e-a474-c720e1233df9"],
+Cell[10193, 266, 107, 0, 70, "Notes",ExpressionUUID->"65d50f32-7a94-4a84-9148-f7d51f0eec3c"],
+Cell[10303, 268, 751, 15, 70, "3ColumnTableMod",ExpressionUUID->"cd9b3ace-d464-470f-b4f3-967b74a7fe6b"]
 }, Closed]],
-Cell[11069, 286, 80, 0, 70, "PageDelimiter",ExpressionUUID->"20886cea-04ea-46df-9ea4-526e7c03f3d4"],
+Cell[11069, 286, 80, 0, 70, "PageDelimiter",ExpressionUUID->"1d28e191-a4c3-4ce2-8766-0301e1bedf87"],
 Cell[CellGroupData[{
-Cell[11174, 290, 1401, 37, 70, "PrimaryExamplesSection",ExpressionUUID->"38d6ff31-6963-411b-8785-469ce7b27d98",
- CellID->1233208907],
-Cell[12578, 329, 204, 4, 70, "Input",ExpressionUUID->"5d646565-cc9e-4ddb-b3ce-3445daa93506"],
+Cell[11174, 290, 1400, 37, 70, "PrimaryExamplesSection",ExpressionUUID->"d6eaf893-d6e2-49d5-9cad-61fa37355371",
+ CellID->907369517],
+Cell[12577, 329, 204, 4, 70, "Input",ExpressionUUID->"1ef807dd-90c8-4acd-8811-ad9d8315d26f"],
 Cell[CellGroupData[{
-Cell[12807, 337, 1236, 31, 70, "ExampleSection",ExpressionUUID->"4ff5d9a3-b6dc-4306-9989-459b472f042b",
- CellID->1177422752],
-Cell[14046, 370, 152, 2, 70, "ExampleText",ExpressionUUID->"6d5fc4bc-01da-495d-a76f-e9f076e2d925"],
+Cell[12806, 337, 1235, 31, 70, "ExampleSection",ExpressionUUID->"9c84fe4f-0425-4939-a7d5-4a66954bcd49",
+ CellID->878094872],
+Cell[14044, 370, 152, 2, 70, "ExampleText",ExpressionUUID->"736f45e7-4c9a-4d7c-a4bb-611e7995e757"],
 Cell[CellGroupData[{
-Cell[14223, 376, 642, 17, 70, "Input",ExpressionUUID->"5bcf49e5-7a33-4b4e-9120-74f18cb17802"],
-Cell[14868, 395, 34832, 688, 70, "Output",ExpressionUUID->"25d87770-f1d8-4a6e-8941-493afeff74a4"]
+Cell[14221, 376, 642, 17, 70, "Input",ExpressionUUID->"c2c3acea-8932-4917-a76a-fcf668e60a0d"],
+Cell[14866, 395, 34832, 688, 70, "Output",ExpressionUUID->"2608edf9-da08-4f34-abbe-c07014629035"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[49737, 1088, 83, 0, 70, "ExampleDelimiter",ExpressionUUID->"d3b0bf8d-ce59-4979-8ad5-1173d7cf8812"],
-Cell[49823, 1090, 124, 0, 70, "ExampleText",ExpressionUUID->"56fc0efb-888b-485e-879f-2ebf1e5e479b"],
+Cell[49735, 1088, 83, 0, 70, "ExampleDelimiter",ExpressionUUID->"d896088e-063b-4095-85e8-918b09edd813"],
+Cell[49821, 1090, 124, 0, 70, "ExampleText",ExpressionUUID->"ba3e2940-86ee-407c-ac46-5fdf5cb5c003"],
 Cell[CellGroupData[{
-Cell[49972, 1094, 593, 13, 70, "Input",ExpressionUUID->"70d66c29-a3a9-456f-ac9d-beffe7e9b114"],
-Cell[50568, 1109, 609, 12, 70, "Output",ExpressionUUID->"0b015517-780f-4372-913b-6fa87d845928"]
+Cell[49970, 1094, 593, 13, 70, "Input",ExpressionUUID->"02211060-b036-4ebf-91cb-0c2a0c5ffb56"],
+Cell[50566, 1109, 609, 12, 70, "Output",ExpressionUUID->"5092d150-f6c0-4d83-b09d-a1633ade428d"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[51238, 1128, 1223, 30, 70, "ExampleSection",ExpressionUUID->"f93be4b9-0859-4b4c-998e-6e9c8559b913"],
-Cell[52464, 1160, 105, 0, 70, "ExampleText",ExpressionUUID->"07f85ff2-e0a4-471f-aca7-ac473c3426e4"],
+Cell[51236, 1128, 1223, 30, 70, "ExampleSection",ExpressionUUID->"09b0d7b6-a9ea-41f2-bce3-20acc2165a98"],
+Cell[52462, 1160, 105, 0, 70, "ExampleText",ExpressionUUID->"63e7a3f2-488c-4261-8316-0172175aee1d"],
 Cell[CellGroupData[{
-Cell[52594, 1164, 593, 13, 70, "Input",ExpressionUUID->"1bd03ea9-cd1b-4144-a7a3-4033c23fcb85"],
-Cell[53190, 1179, 401, 10, 70, "Output",ExpressionUUID->"1dc83e25-398a-468c-81bc-23d58418e449"]
+Cell[52592, 1164, 593, 13, 70, "Input",ExpressionUUID->"6c2b22a5-e1d2-4759-825d-5fba0b4bb77e"],
+Cell[53188, 1179, 401, 10, 70, "Output",ExpressionUUID->"4cc4d65b-5143-4e12-bf13-e295bbacff1e"]
 }, Open  ]]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[53640, 1195, 1216, 30, 70, "ExampleSection",ExpressionUUID->"4b8dc5bd-afb7-4f74-a447-f3837d52550b"],
-Cell[54859, 1227, 108, 0, 70, "ExampleText",ExpressionUUID->"f78b4fdc-0020-4daf-811a-4c4a43de4e1b"],
+Cell[53638, 1195, 1216, 30, 70, "ExampleSection",ExpressionUUID->"1265f2e4-f38a-43d3-a4c9-3b3d6970bcd6"],
+Cell[54857, 1227, 108, 0, 70, "ExampleText",ExpressionUUID->"c4712e0a-ea76-4d20-97e8-059d3635f86a"],
 Cell[CellGroupData[{
-Cell[54992, 1231, 237, 4, 70, "Input",ExpressionUUID->"0bfc5125-5ae6-4f6f-bddb-87ad795420f7"],
-Cell[55232, 1237, 395, 10, 70, "Output",ExpressionUUID->"fbde08e6-b0fb-43d2-9f85-44d6008d1926"]
+Cell[54990, 1231, 237, 4, 70, "Input",ExpressionUUID->"a2e0f9aa-80db-4c76-913b-12a64eea44e3"],
+Cell[55230, 1237, 395, 10, 70, "Output",ExpressionUUID->"24a0e16c-36ac-4388-8f0a-f1d761f169ba"]
 }, Open  ]]
 }, Closed]]
 }, Open  ]],
-Cell[55666, 1252, 967, 23, 70, "SeeAlsoSection",ExpressionUUID->"c23e8e09-f20d-427f-8856-c902b3b0a37e"],
-Cell[56636, 1277, 750, 19, 70, "MoreAboutSection",ExpressionUUID->"311dc057-2ee8-463c-b1fe-d9e9078f29b5"],
-Cell[57389, 1298, 1438, 40, 70, "RelatedLinksSection",ExpressionUUID->"dc7f2cf7-1d6c-417b-9826-036af9a5a654"],
-Cell[58830, 1340, 78, 0, 70, "FooterCell",ExpressionUUID->"daeefe5e-acdf-4298-b482-1b5c1bd5b9e2"]
+Cell[55664, 1252, 967, 23, 70, "SeeAlsoSection",ExpressionUUID->"0fad1263-cd39-474a-a4bf-e20a559b9ba1"],
+Cell[56634, 1277, 750, 19, 70, "MoreAboutSection",ExpressionUUID->"2a5c681a-a857-4fd0-a02d-86757b2b89ec"],
+Cell[57387, 1298, 1438, 40, 70, "RelatedLinksSection",ExpressionUUID->"f212ee70-0c47-4c36-a37d-e4821f12a174"],
+Cell[58828, 1340, 78, 0, 70, "FooterCell",ExpressionUUID->"6cf21fc0-5295-45b3-9326-0affc943dee4"]
 }
 ]
 *)

@@ -70,17 +70,17 @@ notebook = replaceGroup[notebook, "LongDescription", {
 }];
 
 notebook = replaceGroup[notebook, "Details", {
-  Cell["New in 1.2.4: the principal longitudinal example now models a treatment-by-time interaction with seeded IID observation errors and patient-level random effects. The release also adds independently checked visit-specific contrasts, Satterthwaite and Kenward-Roger inference checks, random-slope and categorical-visit sensitivity analyses, and expanded regression coverage.", "Notes"],
+  Cell["New in 1.2.5: fits with independent residuals now scale linearly in the number of observations (a 2,000-row random-intercept fit drops from about two minutes to about one second), generalized and nonlinear fits are several times faster, the documented {\"AR1\", Automatic} and {\"Power\", Automatic} short forms are estimated, user aborts stop a fit, and loading or fitting no longer creates symbols in the user's context. Estimates agree with 1.2.4 to optimizer tolerance.", "Notes"],
   Cell["Fit Gaussian linear mixed models by ML or REML, generalized mixed models by Laplace or adaptive Gauss-Hermite quadrature, and nonlinear mixed models from symbolic Wolfram expressions.", "Notes"],
   Cell["Random-effect specifications support correlated or independent random slopes, multiple crossed factors, and explicit nested grouping. Gaussian models additionally support residual correlation structures, heteroscedastic variance functions, weights, offsets, missing-row auditing, and Satterthwaite or Kenward-Roger inference.", "Notes"],
-  Cell["The release includes 295 focused Wolfram verification tests plus live reference comparisons with lme4, nlme, glmmTMB, lmerTest, pbkrtest, and statsmodels. External languages are optional validation tools and are never called by a fitting function.", "Notes"],
+  Cell["The release includes 328 focused Wolfram verification tests plus live reference comparisons with lme4, nlme, glmmTMB, lmerTest, pbkrtest, and statsmodels. External languages are optional validation tools and are never called by a fitting function.", "Notes"],
   Cell["The installed guide and six reference pages document usage syntax, detailed behavior, fitted-model properties, diagnostics, applications, and evaluated examples.", "Notes"]
 }];
 
 exampleCells = DeleteCases[{
   initialization,
-  Cell["What's new in version 1.2.4", "Subsection"],
-  Cell["Version 1.2.4 strengthens the longitudinal workflow with a treatment-by-time example, conditionally IID residual errors, pre-specified visit contrasts, small-sample inference checks, and random-slope and categorical-visit sensitivity analyses. The underlying fitting engines are unchanged; the emphasis of this patch is independently validated examples, regression protection, documentation, and reproducibility.", "Text"],
+  Cell["What's new in version 1.2.5", "Subsection"],
+  Cell["Version 1.2.5 is a performance and robustness release. Independent-residual Gaussian fits are linear-time, core generalized families and smooth nonlinear models are evaluated as whole vectors, and each fast path is tested against the reference path it replaces. It also fixes the documented list forms for estimated residual parameters, residual blocks for list-valued group labels, abort handling, and symbol leakage into the user's context, and adds messages for variables that already have values and for calls that match no definition.", "Text"],
   Cell["Basic Examples", "Subsection"],
   Cell["Fit repeated measurements with a patient random intercept using ordinary Wolfram expressions. The synthetic patientData is a smooth deterministic function of time and patient index, so the output is exactly reproducible; the fitted variance components quantify deviation from a linear-in-time model rather than measurement noise:", "Text"],
   inputCell[HoldComplete[

@@ -1,19 +1,22 @@
-# Unreleased (branch `claude/speed-and-safety`)
+# MMAMixedEffects 1.2.5
 
-Not yet versioned or published. On a 16-model before/after suite the estimates
-agree with 1.2.2 to within optimizer tolerance, with the two exceptions listed
-under "Result changes" below. The 275 existing checks pass (257 computed
-verification tests plus 18 status checks on the stored reference-comparison
-table), as do 33 new tests in `Tests/HardeningTests.wlt`, which compare each
-fast path with the reference path it replaces. An independent adversarial
+Released 1 December 2026.
+
+The fitting engines are unchanged between 1.2.2 and 1.2.4, so comparisons below
+apply to every earlier 1.2.x release. On a 16-model before/after suite the
+estimates agree with 1.2.4 to within optimizer tolerance, with the two
+exceptions listed under "Result changes" below. The 295 existing checks pass
+(277 computed verification tests plus 18 status checks on the stored
+reference-comparison table), as do 33 new tests in `Tests/HardeningTests.wlt`,
+which compare each fast path with the reference path it replaces. An independent adversarial
 review compared the original and changed kernels on edge-case inputs; its
 findings are addressed in this change set.
 
-## Result changes relative to 1.2.2
+## Result changes relative to 1.2.4
 
 - Grouping labels that are lists containing another label (for example the
   labels `{1, 2}` and `1` in the same factor) were assigned to the wrong
-  residual blocks in 1.2.2, giving a wrong likelihood. Blocks now partition the
+  residual blocks in 1.2.4 and earlier, giving a wrong likelihood. Blocks now partition the
   rows correctly, so fits with such labels change.
 - `{"AR1", Automatic}`-style list specifications previously failed and now fit.
 

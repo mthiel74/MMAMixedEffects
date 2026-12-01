@@ -43,11 +43,32 @@ ClearAll[
   geFiniteRealQ, geMissingQ, geSetting, geResolveRowValues,
   geCorrelationType, geParameter, gePairwiseDistances,
   geARMAAutocorrelation, geSafeCholesky, geLogDetFromCholesky,
-  geNumericalRank, geConditionEstimate
+  geNumericalRank, geConditionEstimate,
+  geFastFiniteRealArrayQ, geRealMatrixQ, geRealVectorQ
 ];
 
 geFiniteRealQ[x_] := Quiet[TrueQ[NumericQ[N[x]] && Im[N[x]] == 0 &&
     Abs[N[x]] < Infinity]];
+
+(* Array-level validation.  A packed machine-real array cannot hold a
+   symbolic, complex, or non-numeric entry, so one packing attempt replaces an
+   element-by-element predicate (which dominated the cost of every objective
+   evaluation).  Anything that does not pack falls back to the elementwise
+   test below, so the set of accepted arrays is unchanged. *)
+geFastFiniteRealArrayQ[a_] := Module[{values, packed},
+  values = Which[
+    Head[a] === SparseArray, Flatten[{a["NonzeroValues"], a["Background"]}],
+    ListQ[a], a,
+    True, Return[False]];
+  If[values === {}, Return[True]];
+  packed = Quiet[Developer`ToPackedArray[N[values]]];
+  Developer`PackedArrayQ[packed, Real] &&
+    TrueQ[Total[Abs[packed], Infinity] < Infinity]
+];
+geRealMatrixQ[m_] := MatrixQ[m] &&
+  (geFastFiniteRealArrayQ[m] || MatrixQ[m, geFiniteRealQ]);
+geRealVectorQ[v_] := VectorQ[v] &&
+  (geFastFiniteRealArrayQ[v] || VectorQ[v, geFiniteRealQ]);
 
 geMissingQ[x_] := MatchQ[x, _Missing] || x === Indeterminate ||
   x === ComplexInfinity || x === DirectedInfinity[] ||
@@ -150,7 +171,7 @@ gaussianPreprocessData[data_, variables_List, settings_: <||>] := Module[
 (* A row has nonzeros only in the q columns belonging to its group. *)
 gaussianSparseRandomDesign[r_?MatrixQ, groups_List] := Module[
   {n = Length[r], q, levels, index, rules},
-  If[n == 0 || Length[groups] =!= n || !MatrixQ[r, geFiniteRealQ], Return[$Failed]];
+  If[n == 0 || Length[groups] =!= n || !geRealMatrixQ[r], Return[$Failed]];
   q = Length[First[r]]; levels = DeleteDuplicates[groups];
   index = (First@FirstPosition[levels, #]) & /@ groups;
   rules = Flatten@Table[
@@ -163,7 +184,7 @@ gaussianSparseRandomDesign[r_?MatrixQ, groups_List] := Module[
 
 gaussianSparseRandomDesign[r_?MatrixQ, groupIndex_List, groupCount_Integer] := Module[
   {n = Length[r], q, rules},
-  If[n == 0 || Length[groupIndex] =!= n || !MatrixQ[r, geFiniteRealQ] ||
+  If[n == 0 || Length[groupIndex] =!= n || !geRealMatrixQ[r] ||
       !VectorQ[groupIndex, IntegerQ] || Min[groupIndex] < 1 || Max[groupIndex] > groupCount,
     Return[$Failed]];
   q = Length[First[r]];
@@ -176,7 +197,7 @@ gaussianSparseRandomDesign[r_?MatrixQ, groupIndex_List, groupCount_Integer] := M
 (* Internal row-major lower triangle.  Zero diagonal values are valid
    boundary estimates; negative diagonal proposals are rejected, not folded. *)
 gaussianLambdaFromTheta[theta_List, q_Integer?Positive] := Module[{lambda, k = 1},
-  If[Length[theta] =!= q (q + 1)/2 || !VectorQ[theta, geFiniteRealQ], Return[$Failed]];
+  If[Length[theta] =!= q (q + 1)/2 || !geRealVectorQ[theta], Return[$Failed]];
   If[AnyTrue[Table[theta[[i (i + 1)/2]], {i, q}], Negative], Return[$Failed]];
   lambda = ConstantArray[0., {q, q}];
   Do[
@@ -221,7 +242,7 @@ gaussianVarianceScale[spec_, covariate_List, strata_: Automatic] := Module[
       Times @@ (gaussianVarianceScale[#, covariate, strata] & /@ factors),
     _, Return[$Failed]
   ];
-  If[!VectorQ[values, geFiniteRealQ] || Length[values] =!= n || Min[values] <= 0.,
+  If[!geRealVectorQ[values] || Length[values] =!= n || Min[values] <= 0.,
     $Failed, N[values]]
 ];
 
@@ -239,8 +260,8 @@ geParameter[spec_, key_String, default_] := Which[
 ];
 
 gePairwiseDistances[coordinates_] := Module[{coords = N[coordinates]},
-  If[VectorQ[coords, geFiniteRealQ], coords = List /@ coords];
-  If[!MatrixQ[coords, geFiniteRealQ], Return[$Failed]];
+  If[geRealVectorQ[coords], coords = List /@ coords];
+  If[!geRealMatrixQ[coords], Return[$Failed]];
   Table[EuclideanDistance[coords[[i]], coords[[j]]], {i, Length[coords]}, {j, Length[coords]}]
 ];
 
@@ -272,14 +293,16 @@ gaussianResidualCorrelationMatrix[spec_, covariate_] := Module[
       phi = N[geParameter[spec, "Phi", 0.]];
       If[!geFiniteRealQ[phi] || Abs[phi] >= 1., Return[$Failed]];
       lags = If[covariate === Automatic, Range[m], N[covariate]];
-      If[!VectorQ[lags, geFiniteRealQ] ||
-          !VectorQ[Flatten@Outer[Subtract, lags, lags], IntegerQ[#] || Abs[# - Round[#]] < 10^-10 &],
-        Return[$Failed]];
-      Outer[phi^Abs[Round[#1 - #2]] &, lags, lags],
+      If[!geRealVectorQ[lags], Return[$Failed]];
+      matrix = Outer[Subtract, lags, lags];
+      If[Max[Abs[Flatten[matrix - Round[matrix]]]] >= 10^-10, Return[$Failed]];
+      matrix = Abs[Round[matrix]];
+      (* 0.^0 is Indeterminate, so the uncorrelated case is written directly. *)
+      If[phi == 0., N[1 - Unitize[matrix]], phi^matrix],
     "ContinuousAR1",
       phi = N[geParameter[spec, "Phi", .2]];
       If[!geFiniteRealQ[phi] || phi <= 0. || phi >= 1. ||
-          !VectorQ[covariate, geFiniteRealQ], Return[$Failed]];
+          !geRealVectorQ[covariate], Return[$Failed]];
       Outer[phi^Abs[#1 - #2] &, N[covariate], N[covariate]],
     "CompoundSymmetry",
       phi = N[geParameter[spec, "Rho", geParameter[spec, "Phi", 0.]]];
@@ -289,7 +312,7 @@ gaussianResidualCorrelationMatrix[spec_, covariate_] := Module[
       ar = N[If[AssociationQ[spec], Lookup[spec, "AR", {}], If[Length[spec] >= 2, spec[[2]], {}]]];
       ma = N[If[AssociationQ[spec], Lookup[spec, "MA", {}], If[Length[spec] >= 3, spec[[3]], {}]]];
       lags = If[covariate === Automatic, Range[m], N[covariate]];
-      If[!VectorQ[lags, geFiniteRealQ], Return[$Failed]];
+      If[!geRealVectorQ[lags], Return[$Failed]];
       matrix = Abs[Outer[Subtract, lags, lags]];
       If[Max[Abs[Flatten[matrix - Round[matrix]]]] > 10^-10, Return[$Failed]];
       maxLag = Max[Round[Flatten[matrix]]]; acf = geARMAAutocorrelation[ar, ma, maxLag];
@@ -309,15 +332,15 @@ gaussianResidualCorrelationMatrix[spec_, covariate_] := Module[
     "Unstructured",
       matrix = If[AssociationQ[spec], Lookup[spec, "Matrix", Missing["Absent"]],
         If[Length[spec] >= 2, spec[[2]], Missing["Absent"]]];
-      If[MatrixQ[matrix, geFiniteRealQ] && Dimensions[matrix] === {m, m}, N[matrix],
+      If[geRealMatrixQ[matrix] && Dimensions[matrix] === {m, m}, N[matrix],
         lower = If[AssociationQ[spec], Lookup[spec, "LowerFactor", Missing["Absent"]], Missing["Absent"]];
-        If[!MatrixQ[lower, geFiniteRealQ] || Dimensions[lower] =!= {m, m}, Return[$Failed]];
+        If[!geRealMatrixQ[lower] || Dimensions[lower] =!= {m, m}, Return[$Failed]];
         matrix = N[lower].Transpose[N[lower]];
         matrix/Sqrt[Outer[Times, Diagonal[matrix], Diagonal[matrix]]]
       ],
     _, Return[$Failed]
   ];
-  If[!MatrixQ[corr, geFiniteRealQ] || Max[Abs[Diagonal[N[corr]] - 1.]] > 10^-8 ||
+  If[!geRealMatrixQ[corr] || Max[Abs[Diagonal[N[corr]] - 1.]] > 10^-8 ||
       Max[Abs[N[corr] - Transpose[N[corr]]]] > 10^-8 ||
       geSafeCholesky[N[corr]] === $Failed, $Failed, N[corr]]
 ];
@@ -345,30 +368,55 @@ geLogDetFromCholesky[ch_?MatrixQ] := 2. Total[Log[Abs[Diagonal[ch]]]];
    scales are relative SDs; weights are inverse variances. *)
 gaussianResidualBlocks[spec_, groups_List, covariate_, sigma_?geFiniteRealQ,
     scales_List, weights_List] := Module[
-  {n = Length[groups], levels, rowsBy, cov, blocks, idx, corr, sd, matrix, chol,
-   tag = Unique["residualBlockFailure"]},
+  {n = Length[groups], index, levels, rowsBy, cov, blocks, idx, corr, sd, matrix, chol,
+   tag, diagonalQ, allSD = None},
   If[sigma <= 0. || Length[scales] =!= n || Length[weights] =!= n ||
-      !VectorQ[scales, geFiniteRealQ] || Min[scales] <= 0. ||
-      !VectorQ[weights, geFiniteRealQ] || Min[weights] <= 0., Return[$Failed]];
+      !geRealVectorQ[scales] || Min[scales] <= 0. ||
+      !geRealVectorQ[weights] || Min[weights] <= 0., Return[$Failed]];
   cov = If[covariate === Automatic, Automatic, covariate];
   If[cov =!= Automatic && Length[cov] =!= n, Return[$Failed]];
-  levels = DeleteDuplicates[groups]; rowsBy = Flatten@Position[groups, #] & /@ levels;
-  blocks = Catch[Table[
-    idx = rowsBy[[k]];
-    corr = gaussianResidualCorrelationMatrix[spec,
-      If[cov === Automatic, Range[Length[idx]], cov[[idx]]]];
-    If[corr === $Failed, Throw[$Failed, tag]];
-    sd = N[sigma scales[[idx]]/Sqrt[weights[[idx]]]];
-    matrix = DiagonalMatrix[sd].corr.DiagonalMatrix[sd];
-    chol = geSafeCholesky[matrix]; If[chol === $Failed, Throw[$Failed, tag]];
-    <|"GroupLevel" -> levels[[k]], "Rows" -> idx,
-      "CorrelationMatrix" -> corr, "CovarianceMatrix" -> matrix,
-      "CholeskyFactor" -> chol, "LogDeterminant" -> geLogDetFromCholesky[chol]|>,
-    {k, Length[levels]}], tag];
+  (* PositionIndex keeps levels in order of first appearance, as
+     DeleteDuplicates did, but in one pass. *)
+  index = PositionIndex[groups]; levels = Keys[index]; rowsBy = Values[index];
+  diagonalQ = geCorrelationType[spec] === "None";
+  If[diagonalQ,
+    (* Independent residuals: R is diagonal.  Every block factor is stored as
+       a sparse diagonal matrix and whitening is an elementwise division, so
+       the cost is linear in the number of observations. *)
+    allSD = Quiet[N[sigma scales/Sqrt[weights]]];
+    (* The dense path rejects, through its Cholesky factorization, a residual
+       covariance that is not a positive machine number.  Keep that contract:
+       standard deviations, variances, and reciprocals must all be finite
+       positive machine reals. *)
+    If[!geFastFiniteRealArrayQ[allSD] || !TrueQ[Min[allSD] > 0.] ||
+        !geFastFiniteRealArrayQ[Quiet[allSD^2]] ||
+        !TrueQ[Min[Quiet[allSD^2]] > 0.] ||
+        !geFastFiniteRealArrayQ[Quiet[1./allSD]], Return[$Failed]];
+    blocks = Table[
+      idx = rowsBy[[k]]; sd = allSD[[idx]];
+      <|"GroupLevel" -> levels[[k]], "Rows" -> idx,
+        "CorrelationMatrix" -> IdentityMatrix[Length[idx], SparseArray],
+        "CovarianceMatrix" -> DiagonalMatrix[SparseArray[sd^2]],
+        "CholeskyFactor" -> DiagonalMatrix[SparseArray[sd]],
+        "LogDeterminant" -> 2. Total[Log[sd]]|>,
+      {k, Length[levels]}],
+    blocks = Catch[Table[
+      idx = rowsBy[[k]];
+      corr = gaussianResidualCorrelationMatrix[spec,
+        If[cov === Automatic, Range[Length[idx]], cov[[idx]]]];
+      If[corr === $Failed, Throw[$Failed, tag]];
+      sd = N[sigma scales[[idx]]/Sqrt[weights[[idx]]]];
+      matrix = DiagonalMatrix[sd].corr.DiagonalMatrix[sd];
+      chol = geSafeCholesky[matrix]; If[chol === $Failed, Throw[$Failed, tag]];
+      <|"GroupLevel" -> levels[[k]], "Rows" -> idx,
+        "CorrelationMatrix" -> corr, "CovarianceMatrix" -> matrix,
+        "CholeskyFactor" -> chol, "LogDeterminant" -> geLogDetFromCholesky[chol]|>,
+      {k, Length[levels]}], tag]];
   If[blocks === $Failed, Return[$Failed]];
   <|"Blocks" -> blocks, "GroupLevels" -> levels,
     "LogDeterminant" -> Total[Lookup[blocks, "LogDeterminant"]],
     "ObservationCount" -> n, "ResidualScale" -> N[sigma],
+    "DiagonalStandardDeviations" -> allSD,
     "ResidualBlockSizes" -> (Length /@ rowsBy),
     "LargestResidualBlockSize" -> Max[Length /@ rowsBy],
     "DenseResidualBlockWarning" -> Max[Length /@ rowsBy] > 256|>
@@ -378,9 +426,25 @@ gaussianResidualBlocks[spec_, groups_List, covariate_, sigma_?geFiniteRealQ,
    Hence solving Transpose[U].x = a applies the left whitening factor. *)
 gaussianBlockWhiten[a_SparseArray, residualBlocks_Association] := Module[
   {blocks = Lookup[residualBlocks, "Blocks", {}], rules = {}, idx, solved,
-   failed = False},
+   failed = False, order, pieces},
   If[blocks === {} || Length[a] =!= Lookup[residualBlocks, "ObservationCount", -1],
     Return[$Failed]];
+  If[ListQ[Lookup[residualBlocks, "DiagonalStandardDeviations", None]],
+    Return[DiagonalMatrix[SparseArray[
+      1./residualBlocks["DiagonalStandardDeviations"]]].a]];
+  (* When the blocks partition the rows, whiten block by block, stack the
+     sparse pieces, and undo the row permutation.  This avoids rebuilding the
+     result from pattern-matched array rules. *)
+  order = Join @@ Lookup[blocks, "Rows"];
+  If[Length[Dimensions[a]] == 2 && Sort[order] === Range[Length[a]],
+    pieces = Table[
+      If[failed, Null,
+        solved = Quiet[Check[LinearSolve[Transpose[block["CholeskyFactor"]],
+          Normal[a[[block["Rows"]]]]], $Failed]];
+        If[solved === $Failed, failed = True; Null, SparseArray[solved]]],
+      {block, blocks}];
+    If[failed, Return[$Failed]];
+    Return[SparseArray[(Join @@ pieces)[[InversePermutation[order]]]]]];
   Do[
     idx = block["Rows"];
     solved = Quiet[Check[LinearSolve[Transpose[block["CholeskyFactor"]],
@@ -398,6 +462,8 @@ gaussianBlockWhiten[a_, residualBlocks_Association] := Module[
    failed = False},
   If[blocks === {} || Length[a] =!= Lookup[residualBlocks, "ObservationCount", -1],
     Return[$Failed]];
+  If[ListQ[Lookup[residualBlocks, "DiagonalStandardDeviations", None]],
+    Return[N[a]/residualBlocks["DiagonalStandardDeviations"]]];
   result = ConstantArray[0., Dimensions[a]];
   Do[
     idx = block["Rows"];
@@ -408,10 +474,13 @@ gaussianBlockWhiten[a_, residualBlocks_Association] := Module[
   result
 ];
 
-geNumericalRank[m_?MatrixQ] := Module[{s = SingularValueList[N[m]], tol},
+(* All singular values are requested, so a sparse argument is converted
+   explicitly; this is what SingularValueList does anyway, without the
+   SingularValueList::arh notice reaching the user. *)
+geNumericalRank[m_?MatrixQ] := Module[{s = SingularValueList[N[Normal[m]]], tol},
   If[s === {}, 0, tol = Max[Dimensions[m]] Max[s] 10.^-12; Count[s, x_ /; x > tol]]
 ];
-geConditionEstimate[m_?MatrixQ] := Module[{s = SingularValueList[N[m]], positive},
+geConditionEstimate[m_?MatrixQ] := Module[{s = SingularValueList[N[Normal[m]]], positive},
   positive = Select[s, # > Max[Dimensions[m]] Max[s] 10.^-14 &];
   If[positive === {}, Infinity, Max[positive]/Min[positive]]
 ];
@@ -426,9 +495,9 @@ gaussianWhitenedObjective[x_?MatrixQ, y_List, z_, lambda_,
    info, ichol, beta, covBeta, marginalResidual, whitenedMarginal,
    u, b, conditionalResidual, quadratic, logDetR, logDetK, logDetX = 0.,
    logDetV, nll, rankX, rankLambda, diagnostics},
-  If[n == 0 || Length[x] =!= n || Length[z] =!= n || !VectorQ[y, geFiniteRealQ] ||
-      !MatrixQ[x, geFiniteRealQ] || !MatrixQ[z, geFiniteRealQ] ||
-      !MatrixQ[Normal[lambda], geFiniteRealQ], Return[$Failed]];
+  If[n == 0 || Length[x] =!= n || Length[z] =!= n || !geRealVectorQ[y] ||
+      !geRealMatrixQ[x] || !geRealMatrixQ[z] ||
+      !geRealMatrixQ[Normal[lambda]], Return[$Failed]];
   p = Length[First[x]];
   If[Dimensions[z][[2]] =!= Dimensions[lambda][[1]], Return[$Failed]];
   xw = gaussianBlockWhiten[N[x], residualBlocks];
