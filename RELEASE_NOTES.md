@@ -1,3 +1,65 @@
+# Unreleased (branch `claude/speed-and-safety`)
+
+Not yet versioned or published. On a 16-model before/after suite the estimates
+agree with 1.2.2 to within optimizer tolerance, with the two exceptions listed
+under "Result changes" below. The 275 existing checks pass (257 computed
+verification tests plus 18 status checks on the stored reference-comparison
+table), as do 33 new tests in `Tests/HardeningTests.wlt`, which compare each
+fast path with the reference path it replaces. An independent adversarial
+review compared the original and changed kernels on edge-case inputs; its
+findings are addressed in this change set.
+
+## Result changes relative to 1.2.2
+
+- Grouping labels that are lists containing another label (for example the
+  labels `{1, 2}` and `1` in the same factor) were assigned to the wrong
+  residual blocks in 1.2.2, giving a wrong likelihood. Blocks now partition the
+  rows correctly, so fits with such labels change.
+- `{"AR1", Automatic}`-style list specifications previously failed and now fit.
+
+## Performance
+
+- Independent residuals (`ResidualCorrelation -> None`, the default) no longer
+  build, validate, and factor a dense residual block per group on every
+  objective evaluation. The residual covariance is kept diagonal and whitening
+  is an elementwise division, so fitting cost is linear in the number of
+  observations instead of quadratic. A random-intercept fit with 2,000 rows and
+  20 groups went from about 130 s to about 1 s; 100,000 rows fit in about 23 s.
+- Array validation uses one packing attempt instead of an elementwise predicate
+  in all engines; arrays that do not pack fall back to the original test.
+- Generalized models evaluate the five core family log-likelihoods as whole
+  vectors, with the elementwise definition as reference and fallback.
+- Nonlinear models built only from listable numeric functions are evaluated for
+  all observations in one pass; other models keep the per-observation path.
+- Sparse whitening for correlated residual blocks assembles its result from
+  sparse pieces instead of pattern-matched array rules.
+
+## Bug fixes
+
+- The documented short forms `ResidualCorrelation -> {"AR1", Automatic}` and
+  `VarianceFunction -> {"Power", Automatic}` failed with
+  `MixedEffectsModelFit::opt`; they are now estimated like the Association
+  forms. An AR(1) correlation of exactly zero no longer evaluates `0.^0`.
+- A user abort during optimization is no longer absorbed and followed by the
+  next optimization start; it stops the fit.
+- Fits no longer leave `mixedParameter…` and `residualBlockFailure…` symbols in
+  the caller's context, and loading the package no longer creates about 160
+  helper symbols there (the inference engine lacked a private `Begin`).
+- `SingularValueList::arh` no longer reaches the user for larger random-effect
+  dimensions.
+
+## Input handling
+
+- New messages: `::varval` when a model variable already has a value,
+  `::vardup` for duplicate variables, `::args` when a call matches no
+  definition, and `::wprec` when `WorkingPrecision` other than
+  `MachinePrecision`, `$MachinePrecision` or `Automatic` is requested (the
+  option is still not implemented).
+
+## Known limitations carried forward
+
+- Satterthwaite and Kenward-Roger inference still build dense n-by-n matrices.
+- Fitted models still embed the data rows and stored `Function` objects.
 # MMAMixedEffects 1.2.4
 
 Released 7 August 2026.

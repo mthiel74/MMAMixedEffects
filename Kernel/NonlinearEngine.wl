@@ -27,7 +27,9 @@ BeginPackage["MMAMixedEffects`"];
 Begin["`Private`"];
 
 ClearAll[
-  nleFiniteRealQ, nleNumericArrayQ, nleCompileModel,
+  nleFiniteRealQ, nleFastRealArrayQ, nleRealMatrixQ, nleRealVectorQ,
+  nleNumericArrayQ, nleCompileModel, nleVectorizableQ, nleBuildVectorized,
+  nleEvaluateVectorized,
   nleEvaluateCompiled, nleRandomParameterDesign, nleResponseOffsets,
   nleResidualBlocks, nleResidualSolve, nleConditionalComponents,
   nleConditionalMode, nleLogDetSPD, nleLaplaceComponents,
@@ -39,7 +41,85 @@ ClearAll[
 
 nleFiniteRealQ[x_] := Quiet[TrueQ[NumericQ[N[x]] && Im[N[x]] == 0 &&
     -Infinity < N[x] < Infinity]];
-nleNumericArrayQ[x_] := ArrayQ[x, _, nleFiniteRealQ];
+(* Array-level validation: one packing attempt instead of an elementwise
+   predicate.  Arrays that do not pack fall back to the elementwise test, so
+   the set of accepted arrays is unchanged. *)
+nleFastRealArrayQ[a_] := Module[{values, packed},
+  values = Which[
+    Head[a] === SparseArray, Flatten[{a["NonzeroValues"], a["Background"]}],
+    ListQ[a], a,
+    True, Return[False]];
+  If[values === {}, Return[True]];
+  packed = Quiet[Developer`ToPackedArray[N[values]]];
+  Developer`PackedArrayQ[packed, Real] &&
+    TrueQ[Total[Abs[packed], Infinity] < Infinity]
+];
+nleRealMatrixQ[m_] := MatrixQ[m] &&
+  (nleFastRealArrayQ[m] || MatrixQ[m, nleFiniteRealQ]);
+nleRealVectorQ[v_] := VectorQ[v] &&
+  (nleFastRealArrayQ[v] || VectorQ[v, nleFiniteRealQ]);
+
+nleNumericArrayQ[x_] := ArrayQ[x] && (nleFastRealArrayQ[x] || ArrayQ[x, _, nleFiniteRealQ]);
+
+(* Whole-vector evaluation of the model.
+   An expression built only from numbers, the listed symbols, and System`
+   functions that are both Listable and NumericFunction evaluates elementwise
+   when its symbols are replaced by equal-length vectors.  For such models all
+   observations can be evaluated in one pass instead of one ReplaceAll per
+   observation.  Anything else (If, Piecewise, user functions, Derivative
+   objects, non-symbol rule left sides) keeps the per-observation path. *)
+$nleUseVectorizedEvaluation = True;
+
+nleVectorizableQ[x_?NumericQ, _List] := True;
+nleVectorizableQ[s_Symbol, symbols_List] := MemberQ[symbols, s];
+nleVectorizableQ[h_Symbol[args___], symbols_List] :=
+  Context[h] === "System`" && MemberQ[Attributes[h], Listable] &&
+    MemberQ[Attributes[h], NumericFunction] &&
+    AllTrue[{args}, nleVectorizableQ[#, symbols] &];
+nleVectorizableQ[_, _List] := False;
+
+nleBuildVectorized[expression_, gradient_List, hessian_List, parameters_List,
+    observationRules_List] := Module[{lhs, used, columns},
+  If[observationRules === {} ||
+      !AllTrue[observationRules, MatchQ[#, {HoldPattern[Rule[_Symbol, _]] ..}] &],
+    Return[None]];
+  lhs = observationRules[[1, All, 1]];
+  If[!DuplicateFreeQ[lhs] || Intersection[lhs, parameters] =!= {} ||
+      !AllTrue[observationRules, #[[All, 1]] === lhs &], Return[None]];
+  used = Select[lhs, !FreeQ[{expression, gradient, hessian}, #] &];
+  If[!AllTrue[Flatten[{expression, gradient, hessian}],
+      nleVectorizableQ[#, Join[parameters, used]] &], Return[None]];
+  columns = Table[
+    observationRules[[All, First[FirstPosition[lhs, symbol]], 2]], {symbol, used}];
+  If[!AllTrue[columns, nleFastRealArrayQ], Return[None]];
+  <|"Value" -> expression, "Gradient" -> gradient, "Hessian" -> hessian,
+    (* Covariate values are substituted as given (packing changes storage, not
+       values).  Applying N first would change discontinuous functions of
+       exact data, such as Floor[100 t] with t = 29/100. *)
+    "CovariateRules" -> MapThread[#1 -> Developer`ToPackedArray[#2] &,
+      {used, columns}]|>
+];
+
+(* Returns {mean without offset, n-by-p gradient, n-by-p-by-p Hessian}, or
+   $Failed when any piece is not a finite machine-real array of the expected
+   shape; the caller then uses the per-observation reference path. *)
+nleEvaluateVectorized[vectorized_Association, parameters_List, psi_List,
+    n_Integer, secondQ_] := Module[
+  {p = Length[parameters], rules, spread, mu, gradient, hessian},
+  rules = Join[Thread[parameters -> Transpose[psi]], vectorized["CovariateRules"]];
+  spread[v_] := If[ListQ[v], v, ConstantArray[v, n]];
+  mu = Quiet[Check[N[spread[vectorized["Value"] /. rules]], $Failed]];
+  gradient = Quiet[Check[
+    N[Transpose[spread /@ (vectorized["Gradient"] /. rules)]], $Failed]];
+  hessian = If[secondQ, Quiet[Check[
+    N[Transpose[Map[spread, vectorized["Hessian"] /. rules, {2}], {2, 3, 1}]],
+    $Failed]], {}];
+  If[MemberQ[{mu, gradient, hessian}, $Failed] ||
+      !nleFastRealArrayQ[mu] || Dimensions[mu] =!= {n} ||
+      !nleFastRealArrayQ[gradient] || Dimensions[gradient] =!= {n, p} ||
+      (secondQ && (!nleFastRealArrayQ[hessian] ||
+        Dimensions[hessian] =!= {n, p, p})), $Failed, {mu, gradient, hessian}]
+];
 
 (* Symbolic differentiation is done once, before numerical optimization.
    observationRules replace covariates only; parameter symbols remain free. *)
@@ -65,6 +145,8 @@ nleCompileModel[expression_, parameters_List, observationRules_List] := Module[
     "ObservationCount" -> Length[observationRules],
     "ValueExpressions" -> values, "GradientExpressions" -> gradients,
     "HessianExpressions" -> hessians,
+    "Vectorized" -> nleBuildVectorized[expression, gradient, hessian,
+      parameters, observationRules],
     "UnresolvedSymbols" -> forbidden|>
 ];
 
@@ -95,8 +177,8 @@ nleRandomParameterDesign[parameters_List, structures_List, n_Integer?Positive] :
       regressors = Lookup[structure, "Regressors", ConstantArray[1., {n, k}]];
       If[!VectorQ[groupIndex, IntegerQ] || Length[groupIndex] =!= n ||
           !IntegerQ[groupCount] || groupCount < 1 || Min[groupIndex] < 1 ||
-          Max[groupIndex] > groupCount || !MatrixQ[Normal[lambda], nleFiniteRealQ] ||
-          Dimensions[lambda] =!= {k, k} || !MatrixQ[regressors, nleFiniteRealQ] ||
+          Max[groupIndex] > groupCount || !nleRealMatrixQ[Normal[lambda]] ||
+          Dimensions[lambda] =!= {k, k} || !nleRealMatrixQ[regressors] ||
           Dimensions[regressors] =!= {n, k}, Return[$Failed]];
       Join[structure, <|"ParameterIndices" -> indices, "GroupIndex" -> groupIndex,
         "GroupCount" -> groupCount, "Lambda" -> SparseArray[N[lambda]],
@@ -128,7 +210,7 @@ nleRandomParameterDesign[parameters_List, structures_List, n_Integer?Positive] :
 nleResponseOffsets[offset_, n_Integer?NonNegative] := Which[
   offset === Automatic || offset === None, ConstantArray[0., n],
   nleFiniteRealQ[offset], ConstantArray[N[offset], n],
-  VectorQ[offset, nleFiniteRealQ] && Length[offset] == n, N[offset],
+  nleRealVectorQ[offset] && Length[offset] == n, N[offset],
   True, Failure["InvalidNonlinearResponseOffset", <|"Value" -> offset|>]
 ];
 
@@ -143,7 +225,7 @@ nleResidualBlocks[correlationSpec_, groups_List, correlationCovariate_, sigma_,
   If[Length[varianceCovariate] =!= n, Return[Failure["InvalidResidualInputs", <||>]]];
   w = Which[weights === Automatic || weights === None, ConstantArray[1., n],
     nleFiniteRealQ[weights], ConstantArray[N[weights], n],
-    VectorQ[weights, nleFiniteRealQ] && Length[weights] == n, N[weights],
+    nleRealVectorQ[weights] && Length[weights] == n, N[weights],
     True, Return[Failure["InvalidObservationWeights", <||>]]];
   scales = gaussianVarianceScale[varianceSpec, varianceCovariate, strata];
   If[scales === $Failed, Return[Failure["InvalidVarianceFunction", <||>]]];
@@ -159,6 +241,8 @@ nleResidualSolve[a_, residualBlocks_Association] := Module[
    failure = None},
   If[blocks === {} || Length[a] =!= Lookup[residualBlocks, "ObservationCount", -1],
     Return[Failure["ResidualBlockDimensionMismatch", <||>]]];
+  If[ListQ[Lookup[residualBlocks, "DiagonalStandardDeviations", None]],
+    Return[N[N[a]/residualBlocks["DiagonalStandardDeviations"]^2]]];
   result = ConstantArray[0., Dimensions[a]];
   Do[
     idx = block["Rows"];
@@ -176,6 +260,7 @@ nleEvaluateCompiled[compiled_Association, beta_List, u_List, parameterDesign_Lis
   {parameters = Lookup[compiled, "ParameterSymbols", {}],
    n = Lookup[compiled, "ObservationCount", -1], p, q = Length[u], offsets,
    psi, replacements, mu, gradientParameter, hessianParameter, jacobianU,
+   vectorized = Lookup[compiled, "Vectorized", None], fast = $Failed,
    hessianU, values = compiled["ValueExpressions"],
    gradients = compiled["GradientExpressions"], hessians = compiled["HessianExpressions"]},
   p = Length[parameters];
@@ -185,14 +270,20 @@ nleEvaluateCompiled[compiled_Association, beta_List, u_List, parameterDesign_Lis
     Return[Failure["NonlinearEvaluationDimensionMismatch", <||>]]];
   offsets = nleResponseOffsets[responseOffset, n]; If[FailureQ[offsets], Return[offsets]];
   psi = N[beta + #.N[u]] & /@ parameterDesign;
-  replacements = Thread[parameters -> #] & /@ psi;
-  mu = Quiet[Check[N[MapThread[ReplaceAll, {values, replacements}]] + offsets, $Failed]];
-  gradientParameter = Quiet[Check[
-    N[MapThread[ReplaceAll, {gradients, replacements}]], $Failed]];
-  hessianParameter = If[TrueQ[computeSecondDerivatives], Quiet[Check[
-    N[MapThread[ReplaceAll, {hessians, replacements}]], $Failed]], {}];
+  If[TrueQ[$nleUseVectorizedEvaluation] && AssociationQ[vectorized] && n > 0,
+    fast = nleEvaluateVectorized[vectorized, parameters, psi, n,
+      TrueQ[computeSecondDerivatives]]];
+  If[fast =!= $Failed,
+    mu = fast[[1]] + offsets; gradientParameter = fast[[2]];
+    hessianParameter = fast[[3]],
+    replacements = Thread[parameters -> #] & /@ psi;
+    mu = Quiet[Check[N[MapThread[ReplaceAll, {values, replacements}]] + offsets, $Failed]];
+    gradientParameter = Quiet[Check[
+      N[MapThread[ReplaceAll, {gradients, replacements}]], $Failed]];
+    hessianParameter = If[TrueQ[computeSecondDerivatives], Quiet[Check[
+      N[MapThread[ReplaceAll, {hessians, replacements}]], $Failed]], {}]];
   If[MemberQ[{mu, gradientParameter, hessianParameter}, $Failed] ||
-      !VectorQ[mu, nleFiniteRealQ] || !MatrixQ[gradientParameter, nleFiniteRealQ] ||
+      !nleRealVectorQ[mu] || !nleRealMatrixQ[gradientParameter] ||
       (TrueQ[computeSecondDerivatives] && !nleNumericArrayQ[hessianParameter]),
     Return[Failure["NonlinearModelNonNumeric", <||>]]];
   jacobianU = MapThread[#1.#2 &, {gradientParameter, parameterDesign}];
@@ -215,7 +306,7 @@ nleConditionalComponents[compiled_Association, beta_List, u_List, response_List,
   {n = Length[response], q = Length[u], evaluated, residual, solvedResidual,
    jacobian, solvedJacobian, meanHessians, gradient, hessian, quadratic,
    objective, logDetR, curvature},
-  If[!VectorQ[response, nleFiniteRealQ] ||
+  If[!nleRealVectorQ[response] ||
       Lookup[compiled, "ObservationCount", -1] =!= n,
     Return[Failure["InvalidNonlinearResponse", <||>]]];
   If[!MemberQ[{"Observed", "GaussNewton"}, curvatureType],
@@ -287,7 +378,7 @@ nleConditionalMode[compiled_Association, beta_List, initialU_List, response_List
     Do[
       step = Quiet[Check[-LinearSolve[stepHessian +
           damping IdentityMatrix[q], comp["Gradient"]], $Failed]];
-      If[step =!= $Failed && VectorQ[step, nleFiniteRealQ] &&
+      If[step =!= $Failed && nleRealVectorQ[step] &&
           comp["Gradient"].step < 0., directionFound = True; Break[]];
       damping = Max[10. damping, 10.^-12],
       {OptionValue["MaximumDampingAttempts"]}];
@@ -528,7 +619,7 @@ nleObjectiveValue[objective_, point_List] := Module[{value = Quiet[Check[objecti
 nleFiniteDifferenceHessian[objective_, point_List, relativeStep_: 10.^-4] := Module[
   {x = N[point], p = Length[point], steps, center, hessian, ei, ej,
    fpp, fpm, fmp, fmm, fp, fm},
-  If[!VectorQ[x, nleFiniteRealQ] || !nleFiniteRealQ[relativeStep] || relativeStep <= 0.,
+  If[!nleRealVectorQ[x] || !nleFiniteRealQ[relativeStep] || relativeStep <= 0.,
     Return[Failure["InvalidFiniteDifferenceSpecification", <||>]]];
   steps = relativeStep*(1. + Abs[x]); center = nleObjectiveValue[objective, x];
   If[center === $Failed, Return[Failure["MarginalObjectiveEvaluationFailure", <||>]]];

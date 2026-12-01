@@ -9,18 +9,20 @@
   network API is involved.
 *)
 
-Module[{directory = DirectoryName[ExpandFileName[$InputFileName]]},
+(* A pure function, so that no helper symbol is created in the context that
+   loads this file. *)
+Function[
   If[!NameQ["MMAMixedEffects`Private`gaussianWhitenedObjective"],
-    Get[FileNameJoin[{directory, "GaussianEngine.wl"}]]];
+    Get[FileNameJoin[{#, "GaussianEngine.wl"}]]];
   If[!NameQ["MMAMixedEffects`Private`geConditionalMode"],
-    Get[FileNameJoin[{directory, "GeneralizedEngine.wl"}]]];
+    Get[FileNameJoin[{#, "GeneralizedEngine.wl"}]]];
   If[!NameQ["MMAMixedEffects`Private`afResolveAdvancedFamily"],
-    Get[FileNameJoin[{directory, "AdvancedFamilies.wl"}]]];
+    Get[FileNameJoin[{#, "AdvancedFamilies.wl"}]]];
   If[!NameQ["MMAMixedEffects`Private`nleConditionalMode"],
-    Get[FileNameJoin[{directory, "NonlinearEngine.wl"}]]];
+    Get[FileNameJoin[{#, "NonlinearEngine.wl"}]]];
   If[!NameQ["MMAMixedEffects`Private`satterthwaiteInferenceFromV"],
-    Get[FileNameJoin[{directory, "Inference.wl"}]]];
-];
+    Get[FileNameJoin[{#, "Inference.wl"}]]];
+][DirectoryName[ExpandFileName[$InputFileName]]];
 
 BeginPackage["MMAMixedEffects`"];
 
@@ -76,6 +78,20 @@ MixedEffectsModelFit::method = "Method must be \"ML\" or \"REML\", not `1`.";
 MixedEffectsModelFit::optx = "Unknown option `1` for `2`.";
 MixedEffectsModelFit::opt = "Numerical optimization did not produce a finite fitted model.";
 MixedEffectsModelFit::infer = "The requested `1` inference could not be computed; normal-approximation entries are returned with an inference diagnostic.";
+
+MixedEffectsModelFit::varval = "The model variable(s) at position(s) `1` of the variable list are not symbols: they already had values, which were substituted before fitting. Clear those symbols or use other names.";
+MixedEffectsModelFit::vardup = "The variable list `1` contains duplicates.";
+MixedEffectsModelFit::wprec = "WorkingPrecision -> `1` is not supported; the fit uses machine precision.";
+MixedEffectsModelFit::args = "MixedEffectsModelFit was called with `1` argument(s) in a form that matches no definition. The expected form is MixedEffectsModelFit[data, fixed, random, vars, opts], where fixed and vars are lists and opts are option rules.";
+
+GeneralizedMixedEffectsModelFit::varval = MixedEffectsModelFit::varval;
+GeneralizedMixedEffectsModelFit::vardup = MixedEffectsModelFit::vardup;
+GeneralizedMixedEffectsModelFit::wprec = MixedEffectsModelFit::wprec;
+GeneralizedMixedEffectsModelFit::args = "GeneralizedMixedEffectsModelFit was called with `1` argument(s) in a form that matches no definition. The expected form is GeneralizedMixedEffectsModelFit[data, fixed, random, vars, opts], where fixed and vars are lists and opts are option rules.";
+NonlinearMixedEffectsModelFit::varval = MixedEffectsModelFit::varval;
+NonlinearMixedEffectsModelFit::vardup = MixedEffectsModelFit::vardup;
+NonlinearMixedEffectsModelFit::wprec = MixedEffectsModelFit::wprec;
+NonlinearMixedEffectsModelFit::args = "NonlinearMixedEffectsModelFit was called with `1` argument(s) in a form that matches no definition. The expected form is NonlinearMixedEffectsModelFit[data, model, starts, random, vars, opts], where starts and vars are lists and opts are option rules.";
 
 GeneralizedMixedEffectsModelFit::data = MixedEffectsModelFit::data;
 GeneralizedMixedEffectsModelFit::spec = MixedEffectsModelFit::spec;
@@ -154,7 +170,7 @@ Options[MixedEffectsFamily] = {LinkFunction -> Automatic};
 
 Begin["`Private`"];
 
-ClearAll[paFiniteQ, paSafeCorrelation, paOptionAssociation, paNormalizeRandomSpecifications,
+ClearAll[paFiniteQ, paFastRealArrayQ, paRealMatrixQ, paRealVectorQ, paSafeCorrelation, paOptionAssociation, paNormalizeRandomSpecifications,
   paTermLabel, paEvaluateFixedDesign, paBuildRandomStructures,
   paSparseColumnJoin, paSparseBlockDiagonal, paBuildLambda,
   paInitialTheta, paGaussianInitial, paThetaDiagonalPositions, paEvaluateRows,
@@ -171,11 +187,30 @@ ClearAll[paFiniteQ, paSafeCorrelation, paOptionAssociation, paNormalizeRandomSpe
   paFamilyResponseMean,
   paFitSummaryBoxes, pnNormalizeStarts, pnBuildStructures, pnInitialTheta,
   pnBuildDesign, pnMarginalMeans, pnUnavailableInference, pnScaledOptimize, pnPredict,
-  pnFitNonlinear, paCoordinatePolish, paProgressEnabledQ, paProgressNotify,
+  pnFitNonlinear, paCoordinatePolish, paProgressEnabledQ, paProgressNotify, paCheckVariables,
+  paNormalizeCorrelationSpec, paNormalizeVarianceSpec,
   paWithProgress, paRunUserMonitor];
 
 paFiniteQ[x_] := Quiet[TrueQ[NumericQ[N[x]] && Im[N[x]] == 0 &&
     -Infinity < N[x] < Infinity]];
+
+(* Array-level validation: one packing attempt instead of an elementwise
+   predicate.  Arrays that do not pack fall back to the elementwise test, so
+   the set of accepted arrays is unchanged. *)
+paFastRealArrayQ[a_] := Module[{values, packed},
+  values = Which[
+    Head[a] === SparseArray, Flatten[{a["NonzeroValues"], a["Background"]}],
+    ListQ[a], a,
+    True, Return[False]];
+  If[values === {}, Return[True]];
+  packed = Quiet[Developer`ToPackedArray[N[values]]];
+  Developer`PackedArrayQ[packed, Real] &&
+    TrueQ[Total[Abs[packed], Infinity] < Infinity]
+];
+paRealMatrixQ[m_] := MatrixQ[m] &&
+  (paFastRealArrayQ[m] || MatrixQ[m, paFiniteQ]);
+paRealVectorQ[v_] := VectorQ[v] &&
+  (paFastRealArrayQ[v] || VectorQ[v, paFiniteQ]);
 
 paSafeCorrelation[covariance_?MatrixQ] := Module[{sd},
   sd = Sqrt[Clip[Diagonal[N[covariance]], {0., Infinity}]];
@@ -188,7 +223,21 @@ paOptionAssociation[head_Symbol, rules_List] := Module[{defaults, unknown},
   defaults = Association[Options[head]];
   unknown = Select[First /@ rules, !MemberQ[Keys[defaults], #] &];
   If[unknown =!= {}, Message[head::optx, First[unknown], head]; Return[$Failed]];
+  With[{precision = Lookup[Association[rules], WorkingPrecision, MachinePrecision]},
+    If[!MatchQ[precision, MachinePrecision | Automatic] &&
+        precision =!= $MachinePrecision, Message[head::wprec, precision]]];
   Join[defaults, Association[rules]]
+];
+
+(* Model variables are ordinary symbols used as replacement-rule left sides.
+   A symbol that already has a value has been replaced by that value before the
+   fitting function sees it, which silently changes the model. *)
+paCheckVariables[head_Symbol, variables_List] := Module[
+  {bad = Flatten[Position[variables, _?(NumericQ[#] || ListQ[#] &), {1}, Heads -> False]]},
+  Which[
+    bad =!= {}, Message[head::varval, bad]; False,
+    !DuplicateFreeQ[variables], Message[head::vardup, variables]; False,
+    True, True]
 ];
 
 paProgressEnabledQ[value_] := Which[
@@ -246,7 +295,7 @@ paTermLabel[term_] := ToString[Unevaluated[term], InputForm];
 paEvaluateFixedDesign[terms_List, rules_List] := Module[{x},
   If[terms === {}, Return[$Failed]];
   x = Quiet[Check[N[(terms /. #)] & /@ rules, $Failed]];
-  If[x === $Failed || !MatrixQ[x, paFiniteQ] ||
+  If[x === $Failed || !paRealMatrixQ[x] ||
       Dimensions[x] =!= {Length[rules], Length[terms]}, $Failed, x]
 ];
 
@@ -285,7 +334,7 @@ paBuildRandomStructures[spec_, rules_List] := Module[
        sparse, q, localThetaCount, out},
       r = Quiet[Check[N[(terms /. #)] & /@ rules, $Failed]];
       groups = Quiet[Check[(groupExpression /. #) & /@ rules, $Failed]];
-      If[r === $Failed || groups === $Failed || !MatrixQ[r, paFiniteQ] ||
+      If[r === $Failed || groups === $Failed || !paRealMatrixQ[r] ||
           Dimensions[r] =!= {Length[rules], Length[terms]} ||
           AnyTrue[groups, MatchQ[#, _Missing] &], Return[$Failed]];
       sparse = gaussianSparseRandomDesign[r, groups]; If[sparse === $Failed, Return[$Failed]];
@@ -324,7 +373,7 @@ paGaussianInitial[x_?MatrixQ, y_List, structures_List] := Module[
       Quiet[Check[LeastSquares[structure["TermDesign"][[rows]], residual[[rows]]],
         PseudoInverse[structure["TermDesign"][[rows]]].residual[[rows]]]],
       {g, structure["GroupCount"]}];
-    If[!MatrixQ[coefficients, paFiniteQ], Return[$Failed]];
+    If[!paRealMatrixQ[coefficients], Return[$Failed]];
     centered = coefficients - ConstantArray[Mean[coefficients],
       structure["GroupCount"]];
     ridge = Max[Mean[residual^2], 10.^-8] 10.^-6;
@@ -368,7 +417,7 @@ paEvaluateRows[spec_, rules_List, default_, numeric_: True] := Module[{values},
     True, Quiet[Check[(spec /. #) & /@ rules, $Failed]]
   ];
   If[values === $Failed || !ListQ[values] || Length[values] =!= Length[rules] ||
-      (numeric && !VectorQ[values, paFiniteQ]), $Failed, If[numeric, N[values], values]]
+      (numeric && !paRealVectorQ[values]), $Failed, If[numeric, N[values], values]]
 ];
 
 paBuildResidualBlocks[settings_Association, prep_Association, sigma_, structures_List] := Module[
@@ -399,9 +448,26 @@ paLogistic[x_?paFiniteQ] := If[x >= 0., 1./(1. + Exp[-x]),
    practically important scalar structures.  Numeric values remain fixed;
    Automatic values (and omitted canonical parameters) are estimated on an
    unconstrained raw scale. *)
+(* {"AR1", Automatic} and {"Power", Automatic} are the documented short forms
+   for an estimated parameter.  They are rewritten to the Association form the
+   parameter planner understands; every other specification is unchanged. *)
+paNormalizeCorrelationSpec[{type : "AR1" | "ContinuousAR1", Automatic}] :=
+  <|"Type" -> type, "Phi" -> Automatic|>;
+paNormalizeCorrelationSpec[{"CompoundSymmetry", Automatic}] :=
+  <|"Type" -> "CompoundSymmetry", "Rho" -> Automatic|>;
+paNormalizeCorrelationSpec[{type : "Exponential" | "Gaussian" | "Spherical", Automatic}] :=
+  <|"Type" -> type, "Range" -> Automatic|>;
+paNormalizeCorrelationSpec[spec_] := spec;
+paNormalizeVarianceSpec[{type : "Power" | "Exponential", Automatic}] :=
+  <|"Type" -> type, "Power" -> Automatic|>;
+paNormalizeVarianceSpec[{"ConstantPower", Automatic, Automatic}] :=
+  <|"Type" -> "ConstantPower", "Constant" -> Automatic, "Power" -> Automatic|>;
+paNormalizeVarianceSpec[spec_] := spec;
+
 paResidualParameterization[settings_Association, prep_Association,
     structures_List] := Module[
-  {correlation = settings[ResidualCorrelation], variance = settings[VarianceFunction],
+  {correlation = paNormalizeCorrelationSpec[settings[ResidualCorrelation]],
+   variance = paNormalizeVarianceSpec[settings[VarianceFunction]],
    plan = {}, type, groups, counts, lower, ratios, strata, levels, add},
   add[target_, path_, name_, initial_, transform_] := AppendTo[plan,
     <|"Target" -> target, "Path" -> path, "Name" -> name,
@@ -596,7 +662,7 @@ paMarginalFixedCovariance[evaluator_, optimum_List, fixedCount_Integer,
   hessian = N[(Last[valid] + Transpose[Last[valid]])/2.];
   covariance = inferencePseudoInverse[hessian, 10.^-9];
   fixedCovariance = covariance[[Range[fixedCount], Range[fixedCount]]];
-  If[!MatrixQ[fixedCovariance, paFiniteQ] ||
+  If[!paRealMatrixQ[fixedCovariance] ||
       Min[Diagonal[fixedCovariance]] <= 0.,
     Return[Failure["NonPositiveFixedCovariance", <|
       "HessianEigenvalues" -> Eigenvalues[hessian]|>]]];
@@ -617,7 +683,8 @@ paProjectedGradient[gradient_List, point_List, constrained_List] := MapIndexed[
     0., #1] &, gradient];
 
 paNumericalOptimize[f_, initial_List, constrained_List, settings_Association] := Module[
-  {parameters = Array[Unique["mixedParameter"] &, Length[initial]], objective,
+  {parameters = Table[Module[{mixedParameter}, mixedParameter],
+     {Length[initial]}], objective,
    rawObjective, toNatural, toRaw,
    starts = settings[OptimizationStarts], method = settings[OptimizationMethod],
    maximum = settings[MaxIterations], accuracy = settings[AccuracyGoal],
@@ -670,14 +737,18 @@ paNumericalOptimize[f_, initial_List, constrained_List, settings_Association] :=
       centeredObjective[v_?(VectorQ[#, paFiniteQ] &)] := rawObjective[v + rawStart];
       initialSimplex = Prepend[Table[.08 UnitVector[Length[parameters], i],
         {i, Length[parameters]}], ConstantArray[0., Length[parameters]]];
-      call = Quiet[CheckAbort[NMinimize[centeredObjective[parameters], parameters,
+      (* No CheckAbort here: a user abort
+         must stop the fit rather than be absorbed and followed by the next
+         optimization start.  Nonfatal optimizer messages are quieted and the
+         returned value is validated below. *)
+      call = Quiet[NMinimize[centeredObjective[parameters], parameters,
           Method -> {"NelderMead", "InitialPoints" -> initialSimplex,
             "PostProcess" -> False}, MaxIterations -> maximum,
-          AccuracyGoal -> accuracy, PrecisionGoal -> precision], $Failed]],
-      call = Quiet[CheckAbort[FindMinimum[rawObjective[parameters],
+          AccuracyGoal -> accuracy, PrecisionGoal -> precision]],
+      call = Quiet[FindMinimum[rawObjective[parameters],
           Evaluate[MapThread[{#1, #2} &, {parameters, rawStart}]],
           Method -> effectiveMethod, MaxIterations -> maximum,
-          AccuracyGoal -> accuracy, PrecisionGoal -> precision], $Failed]]];
+          AccuracyGoal -> accuracy, PrecisionGoal -> precision]]];
     paRunUserMonitor[settings, StepMonitor];
     If[call === $Failed || !MatchQ[call, {_?paFiniteQ, {_Rule ..}}], Nothing,
       rawValues = N[parameters /. Last[call]];
@@ -705,28 +776,29 @@ paNumericalOptimize[f_, initial_List, constrained_List, settings_Association] :=
         "PolishRounds" -> polish["Rounds"]|>]]];
   (* A deliberately infeasible finite-difference probe may emit a diagnostic
      before the adaptive stencil switches to its feasible one-sided formula.
-     Preserve that valid result; only an abort should invalidate the audit. *)
+     Preserve that valid result.  Aborts are not caught: they propagate to
+     the caller like any other interrupted evaluation. *)
   auditObjective[v_?(VectorQ[#, paFiniteQ] &)] := Module[{answer},
-    answer = Quiet[CheckAbort[f[N[v]], $Failed]];
+    answer = Quiet[f[N[v]]];
     If[AssociationQ[answer],
       answer = Lookup[answer, "NegativeLogLikelihood", $Failed]];
     If[paFiniteQ[answer], N[answer], 10.^100]];
   paProgressNotify[settings, <|"Stage" -> "Checking convergence",
     "BestObjective" -> value|>];
-  gradientResult = Quiet[CheckAbort[
-    paAdaptiveGradient[auditObjective, values, constrained, tolerance], $Failed]];
+  gradientResult = Quiet[
+    paAdaptiveGradient[auditObjective, values, constrained, tolerance]];
   If[gradientResult === $Failed,
     gradient = gradientError = ConstantArray[Indeterminate, Length[values]];
     projected = ConstantArray[Indeterminate, Length[values]],
     gradient = gradientResult["Gradient"]; gradientError = gradientResult["Error"];
     projected = paProjectedGradient[gradient, values, constrained]];
   stationarityThreshold = Max[N[tolerance], 50. Sqrt[$MachineEpsilon]];
-  scaledNorm = If[VectorQ[projected, paFiniteQ],
+  scaledNorm = If[paRealVectorQ[projected],
     Norm[projected*(1. + Abs[values])]/(1. + Abs[value]), Infinity];
-  scaledError = If[VectorQ[gradientError, paFiniteQ],
+  scaledError = If[paRealVectorQ[gradientError],
     Norm[gradientError*(1. + Abs[values])]/(1. + Abs[value]), Infinity];
   Join[best, <|"Gradient" -> gradient, "ProjectedGradient" -> projected,
-    "ProjectedGradientNorm" -> If[VectorQ[projected, paFiniteQ], Norm[projected], Infinity],
+    "ProjectedGradientNorm" -> If[paRealVectorQ[projected], Norm[projected], Infinity],
     "ScaledProjectedGradientNorm" -> scaledNorm,
     "GradientError" -> gradientError, "ScaledGradientError" -> scaledError,
     "GradientStepSizes" -> If[AssociationQ[gradientResult], gradientResult["Step"], {}],
@@ -769,7 +841,7 @@ paNormalInference[beta_List, covariance_?MatrixQ, labels_List, level_] := Module
 paDenseMarginalCovariance[z_, lambda_, residual_Association] := Module[
   {n = residual["ObservationCount"], r, idx, random},
   r = ConstantArray[0., {n, n}];
-  Do[idx = block["Rows"]; r[[idx, idx]] = block["CovarianceMatrix"],
+  Do[idx = block["Rows"]; r[[idx, idx]] = Normal[block["CovarianceMatrix"]],
     {block, residual["Blocks"]}];
   random = Normal[SparseArray[z].SparseArray[lambda].Transpose[SparseArray[lambda]].
     Transpose[SparseArray[z]]];
@@ -803,7 +875,7 @@ paKenwardRogerNaturalDerivatives[z_, structures_List,
   rBase = ConstantArray[0., {n, n}];
   Do[
     rows = block["Rows"];
-    rBase[[rows, rows]] = N[block["CovarianceMatrix"]]/sigma^2,
+    rBase[[rows, rows]] = N[Normal[block["CovarianceMatrix"]]]/sigma^2,
     {block, residual["Blocks"]}];
   Join[randomDerivatives, {rBase}]
 ];
@@ -976,7 +1048,7 @@ paPredict[a_Association, rawPoint_, includeRandom_, newAction_] := Module[
   If[point === $Failed, Message[MixedEffectsModel::point]; Return[$Failed]];
   rules = Normal[point]; x = Quiet[Check[N[a["FixedTerms"] /. rules], $Failed]];
   offset = paPointOffset[a, point];
-  If[x === $Failed || !VectorQ[x, paFiniteQ] || offset === $Failed,
+  If[x === $Failed || !paRealVectorQ[x] || offset === $Failed,
     Message[MixedEffectsModel::point]; Return[$Failed]];
   eta = N[x.a["Beta"] + offset];
   If[TrueQ[includeRandom],
@@ -985,7 +1057,7 @@ paPredict[a_Association, rawPoint_, includeRandom_, newAction_] := Module[
         FirstPosition[structure["GroupLevels"], group, Missing["NotFound"]]];
       If[MissingQ[position], AppendTo[unseen, group],
         terms = Quiet[Check[N[structure["Terms"] /. rules], $Failed]];
-        If[terms === $Failed || !VectorQ[terms, paFiniteQ],
+        If[terms === $Failed || !paRealVectorQ[terms],
           Message[MixedEffectsModel::point]; Return[$Failed]];
         b = Part[a["ConditionalModes"], structure["ColumnRange"]][[
           (First[position] - 1) structure["TermsPerGroup"] +
@@ -1669,14 +1741,14 @@ pnScaledOptimize[evaluator_, initial_List, constrained_List,
   projected = Lookup[converted, "ProjectedGradient", {}];
   error = Lookup[converted, "GradientError", {}];
   threshold = Lookup[converted, "StationarityThreshold", Infinity];
-  scaledNorm = If[VectorQ[projected, paFiniteQ],
+  scaledNorm = If[paRealVectorQ[projected],
     Norm[projected*(1. + Abs[natural])]/(1. + Abs[converted["Objective"]]),
     Infinity];
-  scaledError = If[VectorQ[error, paFiniteQ],
+  scaledError = If[paRealVectorQ[error],
     Norm[error*(1. + Abs[natural])]/(1. + Abs[converted["Objective"]]),
     Infinity];
   converted = Join[converted, <|
-    "ProjectedGradientNorm" -> If[VectorQ[projected, paFiniteQ],
+    "ProjectedGradientNorm" -> If[paRealVectorQ[projected],
       Norm[projected], Infinity],
     "ScaledProjectedGradientNorm" -> scaledNorm,
     "ScaledGradientError" -> scaledError,
@@ -1862,7 +1934,7 @@ pnFitNonlinear[data_, model_, starts_, random_, variables_List,
     "BestFitParameters" -> Thread[parameters -> beta],
     "FixedEffectTable" -> entries, "ParameterTable" -> entries,
     "ParameterTableEntries" -> entries, "FixedEffectCovariance" -> fixedCovariance,
-    "FixedEffectCorrelationMatrix" -> If[MatrixQ[fixedCovariance, paFiniteQ],
+    "FixedEffectCorrelationMatrix" -> If[paRealMatrixQ[fixedCovariance],
       paSafeCorrelation[fixedCovariance], fixedCovariance],
     "CovarianceMatrix" -> fixedCovariance,
     "RandomEffects" -> randomEffects, "RandomEffectsByFactor" -> randomEffects,
@@ -1908,6 +1980,7 @@ MixedEffectsModelFit[data_, fixed_List, random_, variables_List,
     rules : OptionsPattern[]] := Module[
   {settings = paOptionAssociation[MixedEffectsModelFit, {rules}], method},
   If[settings === $Failed, Return[$Failed]];
+  If[!paCheckVariables[MixedEffectsModelFit, variables], Return[$Failed]];
   method = settings[Method]; If[!MemberQ[{"ML", "REML"}, method],
     Message[MixedEffectsModelFit::method, method]; Return[$Failed]];
   paWithProgress["Fitting Gaussian mixed-effects model", settings,
@@ -1918,7 +1991,8 @@ MixedEffectsModelFit[data_, fixed_List, random_, variables_List,
 GeneralizedMixedEffectsModelFit[data_, fixed_List, random_, variables_List,
     rules : OptionsPattern[]] := Module[{settings = paOptionAssociation[
       GeneralizedMixedEffectsModelFit, {rules}]},
-  If[settings === $Failed, $Failed,
+  If[settings === $Failed ||
+      !paCheckVariables[GeneralizedMixedEffectsModelFit, variables], $Failed,
     paWithProgress["Fitting generalized mixed-effects model", settings,
       Function[localSettings,
         paFitGeneralized[data, fixed, random, variables, localSettings]]]]
@@ -1929,6 +2003,7 @@ NonlinearMixedEffectsModelFit[data_, model_, starts_List, random_, variables_Lis
   {settings = paOptionAssociation[NonlinearMixedEffectsModelFit, {rules}], method,
    approximation},
   If[settings === $Failed, Return[$Failed]];
+  If[!paCheckVariables[NonlinearMixedEffectsModelFit, variables], Return[$Failed]];
   method = settings[Method]; approximation = settings[LikelihoodApproximation];
   Switch[method,
     "ML", Null,
@@ -1942,6 +2017,14 @@ NonlinearMixedEffectsModelFit[data_, model_, starts_List, random_, variables_Lis
     Function[localSettings,
       pnFitNonlinear[data, model, starts, random, variables, localSettings]]]
 ];
+
+(* Calls that match no definition report why instead of returning silently. *)
+MixedEffectsModelFit[arguments___] /;
+  (Message[MixedEffectsModelFit::args, Length[{arguments}]]; False) := Null;
+GeneralizedMixedEffectsModelFit[arguments___] /;
+  (Message[GeneralizedMixedEffectsModelFit::args, Length[{arguments}]]; False) := Null;
+NonlinearMixedEffectsModelFit[arguments___] /;
+  (Message[NonlinearMixedEffectsModelFit::args, Length[{arguments}]]; False) := Null;
 
 End[];
 EndPackage[];

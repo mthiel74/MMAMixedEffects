@@ -39,6 +39,11 @@
   No symbol in this file is exported from MMAMixedEffects`.
 *)
 
+(* Every definition below names its symbol with an explicit context.  The
+   Begin/End pair makes pattern and Module variables private as well; without
+   it they were created in whatever context loaded the file. *)
+Begin["MMAMixedEffects`Private`"];
+
 ClearAll[
   MMAMixedEffects`Private`inferenceSymmetrize,
   MMAMixedEffects`Private`inferencePseudoInverse,
@@ -412,3 +417,5 @@ MMAMixedEffects`Private`centralDifferenceDerivativeCheck[
     "AbsoluteTolerance" -> absoluteTolerance,
     "RelativeTolerance" -> relativeTolerance|>
 ];
+
+End[];

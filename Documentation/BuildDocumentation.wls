@@ -347,7 +347,7 @@ commonOptions = {
   {"MaxIterations", "600", "Maximum outer optimizer iterations."},
   {"AccuracyGoal", "Automatic", "Accuracy goal passed to the selected numerical optimizer."},
   {"PrecisionGoal", "Automatic", "Precision goal passed to the selected numerical optimizer."},
-  {"WorkingPrecision", "MachinePrecision", "Working precision used by numerical optimization."},
+  {"WorkingPrecision", "MachinePrecision", "Accepted for compatibility; fits use machine precision and other settings produce a message."},
   {"OptimizationMethod", "Automatic", "Use the validated model-specific optimizer strategy, or request a supported explicit optimizer method."},
   {"OptimizationStarts", "3", "Number of deterministic starts; the fit with the smallest valid objective is retained."},
   {"ConvergenceTolerance", "10^-5", "Tolerance for the scaled projected-gradient convergence gate."},
