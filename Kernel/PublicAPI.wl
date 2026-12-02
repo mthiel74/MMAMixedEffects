@@ -99,6 +99,7 @@ GeneralizedMixedEffectsModelFit::rank = MixedEffectsModelFit::rank;
 GeneralizedMixedEffectsModelFit::optx = MixedEffectsModelFit::optx;
 GeneralizedMixedEffectsModelFit::family = "The response, family, link, trials, or dispersion specification is invalid.";
 GeneralizedMixedEffectsModelFit::approx = "LikelihoodApproximation must be \"Laplace\" or \"AdaptiveGaussHermite\", not `1`.";
+GeneralizedMixedEffectsModelFit::quadpts = "Adaptive Gauss-Hermite quadrature with QuadratureOrder -> `1` needs `2` points for a connected random-effects component of dimension `3`, which exceeds MaxQuadraturePoints -> `4`. Raise MaxQuadraturePoints, lower QuadratureOrder, or use LikelihoodApproximation -> \"Laplace\".";
 GeneralizedMixedEffectsModelFit::opt = "Generalized mixed-model optimization did not produce a finite fitted model.";
 MixedEffectsFamily::optx = MixedEffectsModelFit::optx;
 
@@ -110,6 +111,8 @@ NonlinearMixedEffectsModelFit::nonsmooth = "The nonlinear model contains a nonsm
 NonlinearMixedEffectsModelFit::method = "Method must be \"ML\", \"Laplace\", or \"AdaptiveGaussHermite\", not `1`.";
 NonlinearMixedEffectsModelFit::approx = "LikelihoodApproximation must be \"Laplace\" or \"AdaptiveGaussHermite\", not `1`.";
 NonlinearMixedEffectsModelFit::optx = MixedEffectsModelFit::optx;
+NonlinearMixedEffectsModelFit::quadpts = GeneralizedMixedEffectsModelFit::quadpts;
+NonlinearMixedEffectsModelFit::resauto = "Nonlinear fits use fixed residual-correlation and variance-function parameters; the setting `1` contains Automatic. Supply numeric parameter values.";
 NonlinearMixedEffectsModelFit::opt = "Nonlinear mixed-model optimization did not produce a finite fitted model.";
 
 MixedEffectsModel::prop = "`1` is not an available fitted-model property.";
@@ -463,6 +466,17 @@ paNormalizeVarianceSpec[{type : "Power" | "Exponential", Automatic}] :=
 paNormalizeVarianceSpec[{"ConstantPower", Automatic, Automatic}] :=
   <|"Type" -> "ConstantPower", "Constant" -> Automatic, "Power" -> Automatic|>;
 paNormalizeVarianceSpec[spec_] := spec;
+
+(* A quadrature grid that exceeds MaxQuadraturePoints is a structural
+   property of the design, not of one parameter point: every objective
+   evaluation fails in the same way.  Report it once, explicitly. *)
+paQuadratureGridFailureQ[value_] := MatchQ[value,
+  Failure[tag_String /; StringEndsQ[tag, "QuadratureGridTooLarge"], _Association]];
+paQuadratureGridMessage[symbol_, failure_, settings_Association] :=
+  With[{info = failure[[2]]},
+    Message[MessageName[symbol, "quadpts"], settings[QuadratureOrder],
+      Lookup[info, "PointCount", Missing[]], Lookup[info, "Dimension", Missing[]],
+      settings[MaxQuadraturePoints]]];
 
 paResidualParameterization[settings_Association, prep_Association,
     structures_List] := Module[
@@ -1084,6 +1098,11 @@ paModelCall[a_Association, {point_List, rules___Rule}] /;
     !AllTrue[point, StringQ] := Module[{settings = paOptionAssociation[MixedEffectsModel, {rules}]},
   If[settings === $Failed, $Failed, paPredict[a, point,
     settings[IncludeRandomEffects], settings[NewGroupAction]]]];
+paModelCall[a_Association, {values__, rules__Rule}] /;
+    FreeQ[{values}, _Rule | _RuleDelayed] := Module[
+  {settings = paOptionAssociation[MixedEffectsModel, {rules}]},
+  If[settings === $Failed, $Failed, paPredict[a, {values},
+    settings[IncludeRandomEffects], settings[NewGroupAction]]]];
 paModelCall[a_Association, arguments_List] /; FreeQ[arguments, _Rule | _RuleDelayed] :=
   paPredict[a, arguments, True, "Population"];
 paModelCall[_, _] := (Message[MixedEffectsModel::point]; $Failed);
@@ -1106,6 +1125,12 @@ MixedEffectsModel /: MakeBoxes[obj : MixedEffectsModel[_Association], form_] :=
 paParameterEntries[inference_Association] := inference["Entries"];
 
 paMakeModel[data_Association] := MixedEffectsModel[Association[data]];
+
+(* A random-effect covariance is reported as singular when a diagonal element
+   of its relative Cholesky factor is at most this value.  This is the
+   tolerance used by lme4::isSingular; a much smaller value leaves fits with
+   a correlation of 1 - 10^-10 unflagged. *)
+paSingularTolerance = 10.^-4;
 
 paFitGaussian[data_, fixed_List, random_, variables_List, settings_Association] := Module[
   {prep, x, structures, z, theta0, sigma0, initialInfo, diagonal, evaluator, optimum,
@@ -1196,7 +1221,7 @@ paFitGaussian[data_, fixed_List, random_, variables_List, settings_Association] 
   entries = paParameterEntries[inference];
   If[inference["Method"] =!= dfMethod && dfMethod =!= "Normal",
     AppendTo[warnings, "Requested small-sample inference fell back for this fit."]];
-  singular = AnyTrue[diagonal, covarianceParameters[[#]] <= 10.^-7 &];
+  singular = AnyTrue[diagonal, covarianceParameters[[#]] <= paSingularTolerance &];
   convergence = KeyTake[optimum, {"Converged", "ProjectedGradientNorm",
     "ScaledProjectedGradientNorm", "ProjectedGradient", "Gradient",
     "GradientError", "ScaledGradientError", "GradientStepSizes",
@@ -1311,16 +1336,21 @@ paGeneralizedInitialBeta[x_, y_, family_, trials_] := Module[{mean, eta},
    names, so an unknown density is never accepted and then silently treated as
    one of the built-ins. *)
 paResolvePublicFamily[spec_Association, link_] := Module[
-  {required, linkDefinition, advanced},
-  If[NameQ["MMAMixedEffects`Private`afResolveAdvancedFamily"],
-    advanced = afResolveAdvancedFamily[spec, link];
-    If[!FailureQ[advanced], Return[advanced]];
-    If[!MatchQ[advanced, Failure["UnknownFamily", _Association]],
-      Return[advanced]]];
+  {required, linkDefinition, advanced, resolvedCore},
   required = {"Family", "VarianceFunction", "MeanDomainQ",
     "NegativeLogDensityFirstDerivative", "NegativeLogDensitySecondDerivative",
     "DispersionEstimated", "InverseLink", "InverseLinkDerivative",
     "InverseLinkSecondDerivative", "Link", "Name"};
+  (* An Association returned by MixedEffectsFamily for a core family is
+     already resolved: its "Link" entry is a function, not a link name, and
+     must not be handed to the advanced-family resolver as a specification. *)
+  resolvedCore = AllTrue[required, KeyExistsQ[spec, #] &] &&
+    !KeyExistsQ[spec, "LogDensityFunction"];
+  If[!resolvedCore && NameQ["MMAMixedEffects`Private`afResolveAdvancedFamily"],
+    advanced = afResolveAdvancedFamily[spec, link];
+    If[!FailureQ[advanced], Return[advanced]];
+    If[!MatchQ[advanced, Failure["UnknownFamily", _Association]],
+      Return[advanced]]];
   If[!AllTrue[required, KeyExistsQ[spec, #] &],
     Return[Failure["InvalidCustomFamily", <|"MissingKeys" ->
       Select[required, !KeyExistsQ[spec, #] &]|>]]];
@@ -1382,7 +1412,8 @@ paFitGeneralized[data_, fixed_List, random_, variables_List, settings_Associatio
    populationBaseMean, populationMean, conditionalMean, marginalMean,
    familyOptions, conditionalOptions, logLikelihood, marginalCovarianceResult,
    fixedCovarianceMethod, fixedCovarianceDiagnostics, fittedParameters,
-   optimizationSettings, fallbackSettings, fallbackOptimum},
+   optimizationSettings, fallbackSettings, fallbackOptimum,
+   quadratureFailure = None},
   paProgressNotify[settings, <|"Stage" -> "Preparing generalized model"|>];
   prep = gaussianPreprocessData[data, variables, <|
     "MissingDataMethod" -> settings[MissingDataMethod], "Weights" -> settings[Weights],
@@ -1438,6 +1469,7 @@ paFitGeneralized[data_, fixed_List, random_, variables_List, settings_Associatio
         "QuadratureOrder" -> settings[QuadratureOrder],
         "MaxQuadraturePoints" -> settings[MaxQuadraturePoints],
         "ComponentFactorization" -> True]];
+    If[paQuadratureGridFailureQ[value], quadratureFailure = value];
     If[FailureQ[value] || !paFiniteQ[value], $Failed,
       <|"NegativeLogLikelihood" -> N[value], "Mode" -> localMode,
         "Lambda" -> lam, "Dispersion" -> ph|>]
@@ -1447,6 +1479,10 @@ paFitGeneralized[data_, fixed_List, random_, variables_List, settings_Associatio
      and quadrature evaluations than simplex search on the validated GLMM
      reference suite.  Explicit OptimizationMethod settings still take
      precedence; Gaussian and nonlinear defaults remain unchanged. *)
+  If[approximation =!= "Laplace", evaluator[initial];
+    If[quadratureFailure =!= None,
+      paQuadratureGridMessage[GeneralizedMixedEffectsModelFit, quadratureFailure, settings];
+      Return[$Failed]]];
   optimizationSettings = If[settings[OptimizationMethod] === Automatic,
     Join[settings, <|OptimizationMethod -> "QuasiNewton"|>], settings];
   optimum = paNumericalOptimize[evaluator, initial, diagonal, optimizationSettings];
@@ -1461,6 +1497,9 @@ paFitGeneralized[data_, fixed_List, random_, variables_List, settings_Associatio
         (optimum === $Failed || TrueQ[fallbackOptimum["Converged"]] ||
           fallbackOptimum["Objective"] < optimum["Objective"]),
       optimum = fallbackOptimum]];
+  If[quadratureFailure =!= None,
+    paQuadratureGridMessage[GeneralizedMixedEffectsModelFit, quadratureFailure, settings];
+    Return[$Failed]];
   If[optimum === $Failed, Message[GeneralizedMixedEffectsModelFit::opt]; Return[$Failed]];
   pars = optimum["Parameters"]; beta = pars[[;; Length[beta0]]];
   theta = pars[[Length[beta0] + 1 ;; Length[beta0] + Length[theta0]]];
@@ -1511,7 +1550,7 @@ paFitGeneralized[data_, fixed_List, random_, variables_List, settings_Associatio
   marginalMean = paMarginalMeans[x.beta + prep["Offsets"], z, lambda, family,
     dispersion, trials];
   paProgressNotify[settings, <|"Stage" -> "Finalizing diagnostics"|>];
-  singular = AnyTrue[paThetaDiagonalPositions[structures], theta[[#]] <= 10.^-7 &];
+  singular = AnyTrue[paThetaDiagonalPositions[structures], theta[[#]] <= paSingularTolerance &];
   convergence = Join[KeyTake[optimum, {"Converged", "ProjectedGradientNorm",
       "ScaledProjectedGradientNorm", "ProjectedGradient", "Gradient",
       "GradientError", "ScaledGradientError", "GradientStepSizes",
@@ -1771,8 +1810,13 @@ pnFitNonlinear[data_, model_, starts_, random_, variables_List,
    fixedCovariance, entries, randomModes, randomEffects, randomCovariances,
    randomSD, randomCor, singular, warnings = {}, convergence, parameterCount,
    whitenedResiduals, level = settings[ConfidenceLevel], betaObjective,
-   dfMethod = settings[DegreesOfFreedomMethod]},
+   dfMethod = settings[DegreesOfFreedomMethod], quadratureFailure = None},
   paProgressNotify[settings, <|"Stage" -> "Preparing nonlinear model"|>];
+  Scan[Function[option,
+      If[!FreeQ[settings[option], Automatic],
+        Message[NonlinearMixedEffectsModelFit::resauto, option -> settings[option]];
+        Return[$Failed, Module]]],
+    {ResidualCorrelation, VarianceFunction}];
   prep = gaussianPreprocessData[data, variables, <|
     "MissingDataMethod" -> settings[MissingDataMethod],
     "Weights" -> settings[Weights],
@@ -1838,10 +1882,18 @@ pnFitNonlinear[data_, model_, starts_, random_, variables_List,
         "QuadratureOrder" -> settings[QuadratureOrder],
         "MaxQuadraturePoints" -> settings[MaxQuadraturePoints],
         "ComponentFactorization" -> True]];
+    If[paQuadratureGridFailureQ[localValue], quadratureFailure = localValue];
     If[FailureQ[localValue] || !paFiniteQ[localValue], $Failed,
       <|"NegativeLogLikelihood" -> N[localValue]|>]
   ];
+  If[approximation =!= "Laplace", evaluator[initial];
+    If[quadratureFailure =!= None,
+      paQuadratureGridMessage[NonlinearMixedEffectsModelFit, quadratureFailure, settings];
+      Return[$Failed]]];
   optimum = pnScaledOptimize[evaluator, initial, diagonal, settings];
+  If[quadratureFailure =!= None,
+    paQuadratureGridMessage[NonlinearMixedEffectsModelFit, quadratureFailure, settings];
+    Return[$Failed]];
   If[optimum === $Failed, Message[NonlinearMixedEffectsModelFit::opt]; Return[$Failed]];
   pars = optimum["Parameters"]; beta = pars[[;; p]];
   theta = pars[[p + 1 ;; p + thetaCount]]; sigma = Exp[Last[pars]];
@@ -1891,7 +1943,7 @@ pnFitNonlinear[data_, model_, starts_, random_, variables_List,
   randomCovariances = paRandomCovariances[theta, structures, 1.];
   randomSD = Map[Sqrt[Clip[Diagonal[#], {0., Infinity}]] &, randomCovariances];
   randomCor = Map[paSafeCorrelation, randomCovariances];
-  singular = AnyTrue[paThetaDiagonalPositions[structures], theta[[#]] <= 10.^-7 &];
+  singular = AnyTrue[paThetaDiagonalPositions[structures], theta[[#]] <= paSingularTolerance &];
   convergence = Join[KeyTake[optimum, {"Converged", "ProjectedGradientNorm",
       "ScaledProjectedGradientNorm", "ProjectedGradient", "Gradient",
       "GradientError", "ScaledGradientError", "GradientStepSizes",

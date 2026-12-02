@@ -286,13 +286,23 @@ nleEvaluateCompiled[compiled_Association, beta_List, u_List, parameterDesign_Lis
       !nleRealVectorQ[mu] || !nleRealMatrixQ[gradientParameter] ||
       (TrueQ[computeSecondDerivatives] && !nleNumericArrayQ[hessianParameter]),
     Return[Failure["NonlinearModelNonNumeric", <||>]]];
-  jacobianU = MapThread[#1.#2 &, {gradientParameter, parameterDesign}];
+  (* Row i of the random-effect Jacobian is gradient_i . design_i.  It is
+     formed for all observations as one sparse product W . D, where D stacks
+     the p-by-q designs and W places gradient_i in row i.  A dense vector must
+     not be multiplied directly into a sparse matrix here: in Wolfram 15.0.1
+     that kernel routine checks its result for overflow starting one element
+     before the result buffer, which is an invalid read (a kernel crash) when
+     the buffer begins a memory page.  Sparse-sparse products do not use it. *)
+  jacobianU = If[q == 0 || n == 0, SparseArray[{}, {n, q}],
+    SparseArray[Transpose[{Flatten[Transpose[ConstantArray[Range[n], p]]],
+          Range[n p]}] -> Flatten[N[gradientParameter]], {n, n p}] .
+      SparseArray[Join @@ parameterDesign]];
   hessianU = If[TrueQ[computeSecondDerivatives],
     MapThread[Transpose[#1].#2.#1 &, {parameterDesign, hessianParameter}], {}];
   <|"Mean" -> mu, "ParameterValues" -> psi,
     "ParameterGradient" -> gradientParameter,
     "ParameterHessian" -> hessianParameter,
-    "RandomJacobian" -> SparseArray[N[jacobianU]],
+    "RandomJacobian" -> jacobianU,
     "RandomHessians" -> N[hessianU], "ResponseOffset" -> offsets|>
 ];
 

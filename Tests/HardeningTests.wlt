@@ -246,3 +246,134 @@ VerificationTest[
   Quiet[Check[htFit[WorkingPrecision -> Automatic]; htFit[WorkingPrecision -> $MachinePrecision];
     "silent", "message", MixedEffectsModelFit::wprec]], "silent",
   TestID -> "hardening-review-machine-precision-synonyms-are-silent"]
+
+(* ---- explicit failures instead of silent or generic ones ---- *)
+htBinary = Flatten[Table[{N[t], "g" <> ToString[g],
+    Boole[FractionalPart[997. Abs[Sin[12.9898 (1000 g + 13 t)]]] <
+      1/(1 + Exp[-(-1.2 + .5 t + 1.1 Sin[2.4 g])])]}, {g, 8}, {t, 0, 5}], 1];
+htMessageTags[expression_] := Module[{tags = {}, result},
+  Internal`HandlerBlock[{"Message", Function[held,
+      tags = Join[tags, Cases[held, HoldPattern[MessageName[
+        GeneralizedMixedEffectsModelFit | NonlinearMixedEffectsModelFit, tag_]] :> tag,
+        Infinity]]]},
+    result = Quiet[expression]];
+  {result, DeleteDuplicates[tags]}];
+SetAttributes[htMessageTags, HoldAll];
+VerificationTest[
+  htMessageTags[GeneralizedMixedEffectsModelFit[htBinary, {1, htT}, {{1}, htG}, {htT, htG},
+    ExponentialFamily -> "Binomial", LikelihoodApproximation -> "AdaptiveGaussHermite",
+    QuadratureOrder -> 15, MaxQuadraturePoints -> 10]],
+  {$Failed, {"quadpts"}},
+  TestID -> "hardening-generalized-quadrature-budget-fails-explicitly"]
+VerificationTest[
+  htMessageTags[NonlinearMixedEffectsModelFit[htData, htA + htB htT, {htA -> 1., htB -> 1.},
+    {{htA}, htG}, {htT, htG}, LikelihoodApproximation -> "AdaptiveGaussHermite",
+    QuadratureOrder -> 15, MaxQuadraturePoints -> 10]],
+  {$Failed, {"quadpts"}},
+  TestID -> "hardening-nonlinear-quadrature-budget-fails-explicitly"]
+VerificationTest[
+  htMessageTags[NonlinearMixedEffectsModelFit[htData, htA + htB htT, {htA -> 1., htB -> 1.},
+    {{htA}, htG}, {htT, htG}, ResidualCorrelation -> {"AR1", Automatic},
+    ResidualGrouping -> htG, ResidualCovariate -> htT]],
+  {$Failed, {"resauto"}},
+  TestID -> "hardening-nonlinear-automatic-residual-parameter-is-rejected"]
+VerificationTest[
+  htMessageTags[NonlinearMixedEffectsModelFit[htData, htA + htB htT, {htA -> 1., htB -> 1.},
+    {{htA}, htG}, {htT, htG}, VarianceFunction -> <|"Type" -> "Power", "Power" -> Automatic|>,
+    VarianceCovariate -> htT]],
+  {$Failed, {"resauto"}},
+  TestID -> "hardening-nonlinear-automatic-variance-parameter-is-rejected"]
+VerificationTest[
+  With[{fit = Quiet[GeneralizedMixedEffectsModelFit[htBinary, {1, htT}, {{1}, htG}, {htT, htG},
+      ExponentialFamily -> "Binomial", LikelihoodApproximation -> "AdaptiveGaussHermite",
+      QuadratureOrder -> 5]]}, Head[fit] === MixedEffectsModel && TrueQ[fit["Converged"]]],
+  True, TestID -> "hardening-generalized-quadrature-within-budget-still-fits"]
+
+(* ---- prediction options with positional arguments; boundary flag ---- *)
+htPlain = htFit[];
+VerificationTest[
+  {htPlain[2., "s3", IncludeRandomEffects -> False] === htPlain[2., "unseen level"],
+   htPlain[2., "s3", IncludeRandomEffects -> False] === htPlain[{2., "s3"}, IncludeRandomEffects -> False],
+   htPlain[2., "s3"] =!= htPlain[2., "unseen level"],
+   Quiet[htPlain[2., "unseen level", NewGroupAction -> "Fail"]]},
+  {True, True, True, $Failed},
+  TestID -> "hardening-positional-prediction-accepts-options"]
+htBoundaryData = Flatten[Table[{N[k], "s" <> ToString[g],
+    5. + 2. k + 3. Sin[1.9 g] + .5 InverseCDF[NormalDistribution[],
+      .001 + .998 FractionalPart[997. Abs[Sin[12.9898 (40 g + k)]]]]}, {g, 10}, {k, 0, 5}], 1];
+VerificationTest[
+  With[{fit = MixedEffectsModelFit[htBoundaryData, {1, t}, {{1, t}, subject}, {t, subject},
+      ProgressReporting -> False]},
+    {fit["SingularFit"], Abs[fit["RandomEffectCorrelationMatrices"][[1, 1, 2]]] > 1 - 10.^-6}],
+  {True, True},
+  TestID -> "hardening-perfectly-correlated-random-effects-are-flagged-singular"]
+
+(* ---- a resolved core family is accepted as ExponentialFamily ---- *)
+htCounts = Flatten[Table[{N[Mod[k, 3]], "g" <> ToString[g],
+    Floor[Exp[.3 + .35 Mod[k, 3] + .5 Sin[2.2 g]] +
+      FractionalPart[997. Abs[Sin[3.7 g + 9.1 k]]]]}, {g, 8}, {k, 6}], 1];
+VerificationTest[
+  Table[With[{byName = GeneralizedMixedEffectsModelFit[htCounts, {1, htT}, {{1}, htG},
+        {htT, htG}, ExponentialFamily -> family, ProgressReporting -> False],
+      byAssociation = GeneralizedMixedEffectsModelFit[htCounts, {1, htT}, {{1}, htG},
+        {htT, htG}, ExponentialFamily -> MixedEffectsFamily[family],
+        ProgressReporting -> False]},
+    Head[byAssociation] === MixedEffectsModel &&
+      byName["LogLikelihood"] === byAssociation["LogLikelihood"]], {family, {"Poisson"}}],
+  {True},
+  TestID -> "hardening-resolved-core-family-association-is-accepted"]
+VerificationTest[
+  MixedEffectsFamily[MixedEffectsFamily["Binomial"], LinkFunction -> "Probit"]["Name"],
+  "Probit", TestID -> "hardening-resolved-core-family-accepts-link-override"]
+
+(* ---- no dense-vector . sparse-matrix products ----
+   In Wolfram 15.0.1 the kernel routine behind Dot[denseVector, sparseMatrix]
+   checks its result for overflow starting one element before the result
+   buffer.  The read is invalid when the buffer begins a memory page, and the
+   kernel then terminates.  The nonlinear engine performed about 600,000 such
+   products in a small fit and did terminate the kernel in a sequence of two
+   adaptive-quadrature fits.  The engines must not use this product at all. *)
+htDenseTimesSparse[expression_] := Module[{count = 0, active = True, result},
+  Internal`InheritedBlock[{Dot},
+    Unprotect[Dot];
+    Dot[first___, vector_?(VectorQ[#, NumericQ] && Head[#] =!= SparseArray &),
+        matrix_SparseArray?MatrixQ, rest___] /; active :=
+      Block[{active = False}, count++; Dot[first, vector, matrix, rest]];
+    result = expression];
+  {count, result}];
+SetAttributes[htDenseTimesSparse, HoldAll];
+VerificationTest[
+  htDenseTimesSparse[{1., 2.} . SparseArray[{{1, 2} -> 3.}, {2, 4}]][[1]], 1,
+  TestID -> "hardening-dense-times-sparse-detector-detects"]
+VerificationTest[
+  htDenseTimesSparse[Module[{fit = NonlinearMixedEffectsModelFit[htData, htA + htB htT,
+        {htA -> 1., htB -> 1.}, {{htA, htB}, htG}, {htT, htG}, OptimizationStarts -> 1,
+        ProgressReporting -> False]},
+     {Head[fit], NumericQ[fit[2., "s3"]], Length[fit["MarginalPredictedResponse"]]}]],
+  {0, {MixedEffectsModel, True, Length[htData]}},
+  TestID -> "hardening-nonlinear-fit-has-no-dense-times-sparse-product"]
+VerificationTest[
+  htDenseTimesSparse[Head[NonlinearMixedEffectsModelFit[htData, htA Exp[htB htT/10],
+     {htA -> 2., htB -> 1.}, {{htB}, htG}, {htT, htG}, OptimizationStarts -> 1,
+     LikelihoodApproximation -> "AdaptiveGaussHermite", QuadratureOrder -> 3,
+     ProgressReporting -> False]]],
+  {0, MixedEffectsModel},
+  TestID -> "hardening-nonlinear-quadrature-has-no-dense-times-sparse-product"]
+VerificationTest[
+  htDenseTimesSparse[{Head[htFit[DegreesOfFreedomMethod -> "KenwardRoger"]],
+    Head[htFit[ResidualCorrelation -> {"AR1", Automatic}, ResidualGrouping -> subject,
+      ResidualCovariate -> t]],
+    Head[GeneralizedMixedEffectsModelFit[htBinary, {1, htT}, {{1}, htG}, {htT, htG},
+      ExponentialFamily -> "Binomial", ProgressReporting -> False]]}],
+  {0, {MixedEffectsModel, MixedEffectsModel, MixedEffectsModel}},
+  TestID -> "hardening-linear-and-generalized-fits-have-no-dense-times-sparse-product"]
+(* The stacked product reproduces the per-observation definition exactly. *)
+VerificationTest[
+  Module[{evaluated = htEvaluate[True], reference},
+    reference = MapThread[#1 . Normal[#2] &,
+      {evaluated["ParameterGradient"], htDesign["ObservationParameterDesign"]}];
+    {Head[evaluated["RandomJacobian"]], Dimensions[evaluated["RandomJacobian"]],
+     Max[Abs[Normal[evaluated["RandomJacobian"]] - reference]]}],
+  {SparseArray, {15, 3}, 0.},
+  SameTest -> (Most[#1] === Most[#2] && Last[#1] < 10.^-12 &),
+  TestID -> "hardening-stacked-random-jacobian-equals-per-observation-products"]
