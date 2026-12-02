@@ -29,7 +29,8 @@ generalized, and nonlinear smoke tests. The original source remains intact.
 
 **Submitted update (2 December 2026): version 1.2.5**, submission **6534**.
 The resource system reported 1.2.5 as the current version directly after the
-submission; the public page and paclet-site index had not yet refreshed. See
+submission and the paclet-site index listed it ten minutes later; the public
+page had not yet refreshed. See
 `SUBMISSION_RECORD.md` for the archive, the validation evidence, and the two
 confirmation steps that remain open.
 

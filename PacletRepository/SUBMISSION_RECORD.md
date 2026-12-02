@@ -53,10 +53,11 @@ Submitted on 2 December 2026.
 
 - The resource system reported version 1.2.5 as current, with all versions
   `1.2.1, 1.2.2, 1.2.4, 1.2.5`, within a minute of the submission.
-- The public web page and the paclet-site index (`PacletFindRemote` with
-  `UpdatePacletSites -> True`) still showed 1.2.4 when checked a few minutes
-  later. For 1.2.4 these refreshed after a delay. A public install of 1.2.5
-  in a fresh kernel has not yet been performed.
+- About ten minutes later the paclet-site index (`PacletFindRemote` with
+  `UpdatePacletSites -> True`) listed `1.2.5, 1.2.4, 1.2.2, 1.2.1`.
+- The public web page still showed 1.2.4 when last fetched (the fetch may have
+  been served from a cache). A public install of 1.2.5 in a fresh kernel has
+  not yet been performed.
 
 ### Submission client
 
