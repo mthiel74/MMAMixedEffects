@@ -8,10 +8,14 @@
    returns an unconverged fit, or gives numbers that differ from the stored
    Output cell.
 
-   Usage: wolframscript -file Documentation/CheckDocumentationExamples.wls [verbose] *)
+   Usage: wolframscript -file Documentation/CheckDocumentationExamples.wls [verbose] [paclet root] *)
 
-documentationRoot = DirectoryName[ExpandFileName[$InputFileName]];
-packageRoot = DirectoryName[documentationRoot];
+(* An optional argument names another paclet root to check, such as the
+   publisher-qualified repository candidate. *)
+packageRoot = SelectFirst[Rest[$ScriptCommandLine],
+  DirectoryQ[#] && FileExistsQ[FileNameJoin[{#, "PacletInfo.wl"}]] &,
+  DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]]];
+documentationRoot = FileNameJoin[{packageRoot, "Documentation"}];
 symbolDirectory = FileNameJoin[{documentationRoot, "English", "ReferencePages", "Symbols"}];
 verbose = MemberQ[$ScriptCommandLine, "verbose"];
 (* The same check runs against the publisher-qualified repository candidate,
