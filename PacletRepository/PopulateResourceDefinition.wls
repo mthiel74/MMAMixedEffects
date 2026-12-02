@@ -169,11 +169,11 @@ notebook = replaceGroup[notebook, "SourceControlURL", {
   Cell["https://github.com/mthiel74/MMAMixedEffects", "Text"]
 }];
 notebook = replaceGroup[notebook, "Keywords", {
-  Sequence @@ (Cell[#, "Item"] & /@ {
+  Sequence @@ MapIndexed[Cell[#1, "Item", CellID -> 730000 + First[#2]] &, {
     "mixed effects", "multilevel models", "hierarchical models",
     "repeated measures", "longitudinal data", "GLMM",
     "nonlinear mixed models", "REML", "Laplace approximation",
-    "adaptive Gauss-Hermite quadrature", "Satterthwaite", "Kenward-Roger"})
+    "adaptive Gauss-Hermite quadrature", "Satterthwaite", "Kenward-Roger"}]
 }];
 notebook = replaceGroup[notebook, "CompatibilityWolframLanguageVersionRequired", {
   Cell["13.0+", "Text"]
