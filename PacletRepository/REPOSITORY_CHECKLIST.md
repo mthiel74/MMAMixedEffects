@@ -2,6 +2,28 @@
 
 Official guidance checked on 4 August 2026.
 
+## Version 1.2.5 update (2 December 2026)
+
+- [x] Pass the 342-test native gate.
+- [x] Build the six reference pages from evaluated examples (126 inputs) and
+  re-evaluate them in a fresh kernel, in the source tree and in the
+  publisher-qualified candidate.
+- [x] Rebuild and re-check the demonstration notebook.
+- [x] Evaluate all eight repository example Input cells.
+- [x] Convert to the publisher-qualified namespace and pass the candidate
+  smoke tests on the source copy and on the unpacked archive.
+- [x] Official check (one `PacletFilesChanged` suggestion), build of all seven
+  documentation notebooks, and scrape with no hints and all twelve keywords.
+- [x] Scan the 30-file archive for credentials and private paths.
+- [x] Submit as submission **6534**; the resource system reports 1.2.5 as the
+  current version.
+- [ ] Confirm the public page's update section and version history once the
+  page has refreshed.
+- [ ] Force-refresh the public paclet index, install 1.2.5, and run the
+  fresh-kernel smoke test.
+- [ ] Re-run the live R and Python reference comparisons (not repeated for
+  this release).
+
 ## Version 1.2.4 update (7 August 2026)
 
 - [x] Add the treatment-by-time IID example and explicit **What's new in

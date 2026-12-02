@@ -1,5 +1,70 @@
 # Paclet Repository submission record
 
+## Update: version 1.2.5
+
+Submitted on 2 December 2026.
+
+- Repository name: `MarcoThiel/MMAMixedEffects`
+- Version: `1.2.5`
+- Submission ID: `6534`
+- UUID: `e789641f-fcef-4c39-acbb-267bd933a08a`
+- Submission result: `Success["ResourceSubmission", <|..., "DirectCreation" -> True,
+  "Message" -> "Your paclet resource is being published"|>]`
+- Source: GitHub `main` at `d720f3e`
+- Public page:
+  https://resources.wolframcloud.com/PacletRepository/resources/MarcoThiel/MMAMixedEffects/
+
+### Exact 1.2.5 archive
+
+- Official publisher-qualified build:
+  `MarcoThiel__MMAMixedEffects-1.2.5.paclet`
+- Persistent local copy:
+  `outputs/MMAMixedEffects Paclet Repository Candidate 1.2.5/MarcoThiel/MMAMixedEffects/build/MarcoThiel__MMAMixedEffects-1.2.5.paclet`
+- Size: 516924 bytes
+- SHA-256 of the submitted archive:
+  `0be492d29ae1901ba9968999fd2633365745499e25264545ed5f84d8beba45e9`
+- Files in the archive: 30. Documentation notebooks: 7.
+- The definition-notebook scrape re-creates the archive from the build
+  directory every time it runs, so the zip hash differs between scrapes of
+  identical content. The submission script therefore compared the scraped
+  archive file by file (SHA-256 of each of the 30 files) with the unpacked
+  tree that had been tested, and submitted only on an exact match.
+
+### Update validation
+
+- The complete native suite passed: 342 succeeded, 0 failed.
+- Documentation build: 126 example inputs evaluated on six pages, 0 problems.
+  The built pages were re-evaluated in a fresh kernel both in the source tree
+  and in the publisher-qualified candidate: 126 Input cells, 106 Output
+  cells, 12 shown messages, 0 problems in each.
+- Namespace conversion, converted-documentation check, candidate smoke test,
+  and all eight repository example Input cells passed.
+- Official definition-notebook check: one `PacletFilesChanged` suggestion and
+  nothing else. Build: success, 7 documentation notebooks. Scrape: a
+  `ResourceObject` with no hints.
+- The unpacked archive passed the candidate smoke test and the sequence of
+  adaptive-quadrature nonlinear fits that terminated the kernel before 1.2.5.
+- The archive scan found no credentials, email addresses, private keys, or
+  local paths.
+- Keywords: the scrape now returns all twelve. Earlier submissions carried
+  only the last one, because the keyword cells had no `CellID`.
+
+### State after submission
+
+- The resource system reported version 1.2.5 as current, with all versions
+  `1.2.1, 1.2.2, 1.2.4, 1.2.5`, within a minute of the submission.
+- The public web page and the paclet-site index (`PacletFindRemote` with
+  `UpdatePacletSites -> True`) still showed 1.2.4 when checked a few minutes
+  later. For 1.2.4 these refreshed after a delay. A public install of 1.2.5
+  in a fresh kernel has not yet been performed.
+
+### Submission client
+
+The 15.0.1 workaround described at the end of this file was used again:
+`System`$PublisherID` scoped to the slug `MarcoThiel` for the short-name
+validator, with the internal Publisher ID `marcothiel` passed to
+`ResourceSubmit`, and `"Version" -> "1.2.5"`.
+
 ## Validated update: version 1.2.4
 
 Submitted and published on 7 August 2026.

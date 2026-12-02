@@ -27,6 +27,12 @@ both defects and was published as submission **6922**. The public server archive
 was downloaded after publication and passed clean `Needs`, Gaussian,
 generalized, and nonlinear smoke tests. The original source remains intact.
 
+**Submitted update (2 December 2026): version 1.2.5**, submission **6534**.
+The resource system reported 1.2.5 as the current version directly after the
+submission; the public page and paclet-site index had not yet refreshed. See
+`SUBMISSION_RECORD.md` for the archive, the validation evidence, and the two
+confirmation steps that remain open.
+
 **Published update (7 August 2026): version 1.2.4 is live.** It contains the
 adversarially reviewed treatment-by-time IID example, 295 passing tests,
 expanded R/Python and small-sample validation, and rebuilt documentation. The
@@ -77,8 +83,8 @@ smoke tests all passed against the server-published 1.2.4 paclet.
    and the converted paclet copy; it evaluates every example Input cell the
    way a page visitor would and fails on messages, `$Failed`, inert
    `HoldForm` cells, or unevaluated fit calls.
-8. Run the full 295-test gate, external-reference validation, documentation
-   checks, neutral-path build, built-paclet smoke suite, secret scan, and PDF
+8. Run the full native test gate, external-reference validation, documentation
+   build and example re-evaluation checks, neutral-path build, built-paclet smoke suite, secret scan, and PDF
    visual QA again. A namespace conversion is not accepted on the strength of
    mechanical replacement alone.
 9. In the definition notebook run **Check -> All**, resolve every error, then
