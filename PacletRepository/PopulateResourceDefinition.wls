@@ -70,17 +70,17 @@ notebook = replaceGroup[notebook, "LongDescription", {
 }];
 
 notebook = replaceGroup[notebook, "Details", {
-  Cell["New in 1.2.5: fits with independent residuals now scale linearly in the number of observations (a 2,000-row random-intercept fit drops from about two minutes to about one second), generalized and nonlinear fits are several times faster, the documented list short forms for an estimated AR(1) correlation or power variance function now fit, user aborts stop a fit, and loading or fitting no longer creates symbols in the user's context. Estimates agree with 1.2.4 to optimizer tolerance.", "Notes"],
+  Cell["New in 1.2.5: fits with independent residuals now scale linearly in the number of observations (a 2,000-row random-intercept fit drops from about two minutes to about one second), generalized and nonlinear fits are several times faster, the documented list short forms for an estimated AR(1) correlation or power variance function now fit, user aborts stop a fit, and loading or fitting no longer creates symbols in the user's context. A defect that could terminate the kernel during nonlinear fits is removed. Every example on the six reference pages is now self-contained and was evaluated when the documentation was built. Estimates agree with 1.2.4 to optimizer tolerance.", "Notes"],
   Cell["Fit Gaussian linear mixed models by ML or REML, generalized mixed models by Laplace or adaptive Gauss-Hermite quadrature, and nonlinear mixed models from symbolic Wolfram expressions.", "Notes"],
   Cell["Random-effect specifications support correlated or independent random slopes, multiple crossed factors, and explicit nested grouping. Gaussian models additionally support residual correlation structures, heteroscedastic variance functions, weights, offsets, missing-row auditing, and Satterthwaite or Kenward-Roger inference.", "Notes"],
-  Cell["The release includes 328 focused Wolfram verification tests plus live reference comparisons with lme4, nlme, glmmTMB, lmerTest, pbkrtest, and statsmodels. External languages are optional validation tools and are never called by a fitting function.", "Notes"],
+  Cell["The release includes 342 focused Wolfram verification tests plus live reference comparisons with lme4, nlme, glmmTMB, lmerTest, pbkrtest, and statsmodels. External languages are optional validation tools and are never called by a fitting function.", "Notes"],
   Cell["The installed guide and six reference pages document usage syntax, detailed behavior, fitted-model properties, diagnostics, applications, and evaluated examples.", "Notes"]
 }];
 
 exampleCells = DeleteCases[{
   initialization,
   Cell["What's new in version 1.2.5", "Subsection"],
-  Cell["Version 1.2.5 is a performance and robustness release. Independent-residual Gaussian fits are linear-time, core generalized families and smooth nonlinear models are evaluated as whole vectors, and each fast path is tested against the reference path it replaces. It also fixes the documented list forms for estimated residual parameters, residual blocks for list-valued group labels, abort handling, and symbol leakage into the user's context, and adds messages for variables that already have values and for calls that match no definition.", "Text"],
+  Cell["Version 1.2.5 is a performance and robustness release. Independent-residual Gaussian fits are linear-time, core generalized families and smooth nonlinear models are evaluated as whole vectors, and each fast path is tested against the reference path it replaces. It also fixes the documented list forms for estimated residual parameters, residual blocks for list-valued group labels, abort handling, and symbol leakage into the user's context, and adds messages for variables that already have values and for calls that match no definition. Nonlinear fits no longer perform the dense-vector by sparse-matrix products that could terminate the kernel in Wolfram 15.0.1. A quadrature grid above its limit now fails with a message instead of returning an unfitted model, prediction options are accepted after positional values, a core family built by the family constructor is accepted by the generalized fitting function, and fits whose random-effect correlation is numerically one are flagged as singular. The reference pages were rebuilt from examples that are evaluated during the build.", "Text"],
   Cell["Basic Examples", "Subsection"],
   Cell["Fit repeated measurements with a patient random intercept using ordinary Wolfram expressions. The synthetic patientData is a smooth deterministic function of time and patient index, so the output is exactly reproducible; the fitted variance components quantify deviation from a linear-in-time model rather than measurement noise:", "Text"],
   inputCell[HoldComplete[
@@ -181,7 +181,7 @@ notebook = replaceGroup[notebook, "CompatibilityWolframLanguageVersionRequired",
 notebook = replaceGroup[notebook, "Disclosures", {
   Cell["No network service, API, Wolfram Cloud account, parallel kernel, subkernel, or GPU is used while fitting models.", "Item"],
   Cell["Optional validation scripts invoke local R or Python installations only when run explicitly by the user.", "Item"],
-  Cell["Documentation and validation examples import data files bundled with the paclet.", "Item"],
+  Cell["Documentation examples generate their data deterministically and read no files. The optional validation scripts in the source repository read the benchmark data files stored there.", "Item"],
   Cell["ProgressReporting may create a temporary notebook progress panel; it does not persistently modify the front end.", "Item"]
 }];
 notebook = replaceGroup[notebook, "Author Notes", {

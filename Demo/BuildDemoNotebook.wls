@@ -30,12 +30,18 @@ evaluateCell[expression_] := Module[{result, messages},
     AppendTo[demoProblems, {demoInputCount, HoldForm[expression], messages}]];
   result];
 (* show: an Input cell followed by the Output it produced. *)
+(* ToBoxes writes machine numbers with a trailing number mark (10.`), which
+   an Input cell would display literally.  Remove the bare mark; the number
+   read back from the cell is the same machine number. *)
+plainNumberBoxes[boxes_] := boxes /. token_String /;
+    StringMatchQ[token, RegularExpression["[0-9]*\\.?[0-9]*`(\\*\\^-?[0-9]+)?"]] &&
+      StringLength[token] > 1 :> StringReplace[token, "`" -> ""];
 show[expression_] := With[{result = evaluateCell[expression]},
-  {Cell[BoxData[ToBoxes[Defer[expression], StandardForm]], "Input"],
+  {Cell[BoxData[plainNumberBoxes[ToBoxes[Defer[expression], StandardForm]]], "Input"],
    Cell[BoxData[ToBoxes[result, StandardForm]], "Output"]}];
 (* run: an Input cell ending in a semicolon, with no Output. *)
 run[expression_] := (evaluateCell[expression];
-  {Cell[BoxData[ToBoxes[Defer[expression;], StandardForm]], "Input"]});
+  {Cell[BoxData[plainNumberBoxes[ToBoxes[Defer[expression;], StandardForm]]], "Input"]});
 
 textCell[text_] := Cell[TextData[text], "Text"];
 sectionCell[text_] := Cell[text, "Section"];

@@ -283,7 +283,9 @@ crossed, nested, generalized, residual-correlation, heteroscedastic, nonlinear,
 and small-sample-inference cases. R and Python are validation tools only and are
 never runtime dependencies.
 
-The native gate contains 295 checks. Twenty are dedicated to the
+The native gate contains 342 checks. Forty-seven of them, in
+`Tests/HardeningTests.wlt`, compare each fast path with the reference path it
+replaces and pin the 1.2.5 bug fixes. Twenty are dedicated to the
 treatment-by-time example: ten core regression checks and ten additional
 robustness checks covering exact IID regeneration, patient-level assignment,
 row and group-label invariance, time centering, all six visit contrasts,

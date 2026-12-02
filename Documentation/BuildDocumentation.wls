@@ -1,9 +1,15 @@
 (* Build Wolfram-style reference pages and guide for MMAMixedEffects.
-   The structure follows current system reference pages: usage, detailed
-   notes, three-column option tables, categorized fitted-model properties,
-   Basic Examples, Scope, Generalizations & Extensions, Options,
-   Applications, Properties & Relations, Possible Issues, Neat Examples,
-   See Also, Tech Notes, Guides, Related Links, and history metadata. *)
+
+   Every example on a page is evaluated here, in order, with the paclet
+   loaded from this source tree; the page stores the input together with the
+   output and messages it actually produced.  The examples themselves are in
+   DocumentationExamples.wl.  The build fails (exit code 1) when an example
+   issues an unexpected message, returns a failure, leaves a fit unconverged,
+   when a documented option or default does not match Options[...], or when a
+   documented property is not available.
+
+   Usage: wolframscript -file Documentation/BuildDocumentation.wls [verbose] [PageName ...]
+   Without arguments all pages and the guide are rebuilt. *)
 
 documentationRoot = DirectoryName[ExpandFileName[$InputFileName]];
 englishRoot = FileNameJoin[{documentationRoot, "English"}];
@@ -11,15 +17,6 @@ symbolDirectory = FileNameJoin[{englishRoot, "ReferencePages", "Symbols"}];
 guideDirectory = FileNameJoin[{englishRoot, "Guides"}];
 Scan[If[!DirectoryQ[#], CreateDirectory[#, CreateIntermediateDirectories -> True]] &,
   {symbolDirectory, guideDirectory}];
-
-documentationPlotLabelStyle = Directive[FontFamily -> "Source Sans Pro",
-  FontSize -> 12, GrayLevel[.10]];
-documentationPlotTickStyle = Directive[FontFamily -> "Source Sans Pro",
-  FontSize -> 11, GrayLevel[.18]];
-Scan[(SetOptions[#, LabelStyle -> documentationPlotLabelStyle,
-      FrameTicksStyle -> documentationPlotTickStyle,
-      TicksStyle -> documentationPlotTickStyle]) &,
-  {Plot, ListPlot, ListLinePlot, BarChart, Graphics}];
 
 ClearAll[codeBoxes, inlineFormula, usageCell, notesCell, optionTable,
   propertyTable, exampleCells, standardExampleHeader, linksGroup,
@@ -55,20 +52,106 @@ propertyTable[rows_List] := Cell[BoxData[GridBox[
       Cell[#[[2]], "TableText"]} &) /@ rows,
   GridBoxAlignment -> {"Columns" -> {{Left}}}]], "2ColumnTableMod"];
 
+(* ---- evaluated examples ------------------------------------------------ *)
+
+docContext = "MMAMixedEffectsDocumentation`";
+docProblems = {}; docInputCount = 0; docFitCount = 0; docPage = "";
+docVerbose = MemberQ[$ScriptCommandLine, "verbose"];
+docMessageFile = FileNameJoin[{$TemporaryDirectory,
+  "MMAMixedEffects-documentation-messages-" <> ToString[$ProcessID] <> ".txt"}];
+
+SetAttributes[inDocContext, HoldAll];
+inDocContext[body_] := Block[{$Context = docContext,
+  $ContextPath = {docContext, "MMAMixedEffects`", "System`"}}, body];
+
+docProblem[label_, kind_String, detail_: ""] := AppendTo[docProblems,
+  <|"Page" -> docPage, "Example" -> label, "Problem" -> kind, "Detail" -> detail|>];
+
+(* ToBoxes writes machine numbers with a trailing number mark (10.`), which
+   an Input cell would display literally.  Remove the bare mark; the number
+   read back from the cell is the same machine number. *)
+plainNumberBoxes[boxes_] := boxes /. token_String /;
+    StringMatchQ[token, RegularExpression["[0-9]*\\.?[0-9]*`(\\*\\^-?[0-9]+)?"]] &&
+      StringLength[token] > 1 :> StringReplace[token, "`" -> ""];
+
+heldInputBoxes[HoldComplete[expression_]] :=
+  plainNumberBoxes[inDocContext[ToBoxes[Defer[expression], StandardForm]]];
+
+(* Evaluate one held input.  Messages are captured as text exactly as the
+   kernel prints them.  An input ending in a semicolon is evaluated without
+   its trailing Null so that an assigned fit can still be inspected. *)
+evaluateHeld[held_HoldComplete] := Module[{stream, result, names, text},
+  stream = OpenWrite[docMessageFile, PageWidth -> Infinity];
+  Block[{$Messages = {stream}, $MessageList = {}},
+    result = inDocContext[Replace[held, {
+      HoldComplete[CompoundExpression[first__, Null]] :> CompoundExpression[first],
+      HoldComplete[only_] :> only}]];
+    names = $MessageList];
+  Close[stream];
+  text = Replace[Quiet[ReadString[docMessageFile]], Except[_String] -> ""];
+  <|"Result" -> result, "MessageNames" -> names,
+    "MessageLines" -> Select[StringTrim /@ StringSplit[text, "\n"], # =!= "" &],
+    "Silent" -> MatchQ[held, HoldComplete[CompoundExpression[__, Null]]]|>];
+
+docFittingHeads = MMAMixedEffects`MixedEffectsModelFit |
+  MMAMixedEffects`GeneralizedMixedEffectsModelFit |
+  MMAMixedEffects`NonlinearMixedEffectsModelFit;
+
+evaluatedCells[held_HoldComplete, expectations_List, label_String] := Module[
+  {evaluation, result, outputBoxes, cells, messageExpected, failureExpected},
+  If[docVerbose, Print["  ", docPage, " | ", StringTake[label, UpTo[90]]]];
+  evaluation = evaluateHeld[held];
+  docInputCount++;
+  result = evaluation["Result"];
+  messageExpected = MemberQ[expectations, "Message"];
+  failureExpected = messageExpected || MemberQ[expectations, "Failure"];
+  If[evaluation["MessageNames"] =!= {} && !messageExpected,
+    docProblem[label, "unexpected message",
+      StringRiffle[evaluation["MessageLines"], " | "]]];
+  If[evaluation["MessageNames"] === {} && messageExpected,
+    docProblem[label, "expected a message, none was issued"]];
+  If[!failureExpected && !FreeQ[
+      result /. _MMAMixedEffects`MixedEffectsModel -> Null,
+      $Failed | _Failure | _Missing],
+    docProblem[label, "result contains a failure or a missing value"]];
+  If[MemberQ[expectations, "Failure"] && FreeQ[result, $Failed | _Failure],
+    docProblem[label, "expected a failure value"]];
+  If[!FreeQ[result /. _MMAMixedEffects`MixedEffectsModel -> Null,
+      docFittingHeads[___]],
+    docProblem[label, "unevaluated fitting call"]];
+  If[Head[result] === MMAMixedEffects`MixedEffectsModel,
+    docFitCount++;
+    If[!TrueQ[result["Converged"]], docProblem[label, "fit did not converge"]]];
+  cells = {Cell[BoxData[heldInputBoxes[held]], "Input"]};
+  cells = Join[cells, Cell[#, "Message", "MSG", GeneratedCell -> True,
+      CellAutoOverwrite -> True] & /@ evaluation["MessageLines"]];
+  If[!evaluation["Silent"] && result =!= Null,
+    outputBoxes = inDocContext[ToBoxes[result, StandardForm]];
+    If[ByteCount[outputBoxes] > 600000,
+      docProblem[label, "output is too large for a reference page",
+        ToString[ByteCount[outputBoxes]]]];
+    AppendTo[cells, Cell[BoxData[outputBoxes], "Output", GeneratedCell -> True,
+      CellAutoOverwrite -> True]]];
+  If[Length[cells] == 1, First[cells], Cell[CellGroupData[cells, Open]]]
+];
+
+(* An example is {caption, input | {inputs...}, expectations...}; the
+   expectations apply to its last input. *)
 exampleCells[examples_List] := Flatten@MapIndexed[Function[{example, index},
-  Module[{input, output, group, delimiter},
-    input = Cell[BoxData[codeBoxes[example[[2]]]], "Input"];
-    output = If[Length[example] >= 3 && example[[3]] =!= None,
-      Cell[BoxData@ToBoxes[
-        If[StringQ[example[[3]]], Style[example[[3]], GrayLevel[.35]],
-          example[[3]]], StandardForm], "Output", GeneratedCell -> True,
-        CellAutoOverwrite -> True], Nothing];
-    group = If[output === Nothing, input,
-      Cell[CellGroupData[{input, output}, Open]]];
-    delimiter = If[First[index] < Length[examples],
-      {Cell["", "ExampleDelimiter"]}, {}];
-    Join[{Cell[example[[1]], "ExampleText"], group}, delimiter]
+  Module[{inputs = Flatten[{example[[2]]}], expectations = Drop[example, 2]},
+    Join[{Cell[example[[1]], "ExampleText"]},
+      MapIndexed[Function[{held, position},
+        evaluatedCells[held, If[First[position] == Length[inputs], expectations, {}],
+          example[[1]]]], inputs],
+      If[First[index] < Length[examples], {Cell["", "ExampleDelimiter"]}, {}]]
   ]], examples];
+
+initializationCells[inputs_List] := Map[Function[held,
+  Module[{evaluation = evaluateHeld[held]},
+    If[evaluation["MessageNames"] =!= {},
+      docProblem["Examples Initialization", "unexpected message",
+        StringRiffle[evaluation["MessageLines"], " | "]]];
+    Cell[BoxData[heldInputBoxes[held]], "ExampleInitialization"]]], inputs];
 
 standardExampleHeader[title_String, style_String] := Cell[BoxData[
   InterpretationBox[Cell[title, style], $Line = 0; Null]], style];
@@ -124,188 +207,50 @@ metadataCells[name_String, keywords_List] := {
 };
 
 packageRoot = DirectoryName[documentationRoot];
-demoDirectory = FileNameJoin[{packageRoot, "Demo"}];
-validationDirectory = FileNameJoin[{packageRoot, "Validation"}];
+PacletDirectoryLoad[packageRoot];
+Needs["MMAMixedEffects`"];
+docExamples = inDocContext[Get[FileNameJoin[{documentationRoot,
+  "DocumentationExamples.wl"}]]];
+If[!AssociationQ[docExamples],
+  Print["DOCUMENTATION BUILD: DocumentationExamples.wl did not return an Association"];
+  Exit[2]];
 
-orangeLines = Rest@ReadList[FileNameJoin[{validationDirectory, "Data", "orange.csv"}],
-  Record];
-orangeRows = ToExpression[StringSplit[StringReplace[#, "\"" -> ""], ","]] & /@
-  orangeLines;
-orangeGroups = Values@GroupBy[orangeRows, #[[2]] &];
-orangePlot = Show[
-  ListPlot[(#[[All, {1, 3}]]) & /@ orangeGroups,
-    PlotStyle -> Directive[RGBColor[.18, .45, .70], Opacity[.62]],
-    PlotMarkers -> {Automatic, 5}],
-  Plot[192.0531646817517/(1 + Exp[(727.9063446440647 - a)/348.0730321306179]),
-    {a, 100, 1650}, PlotStyle -> Directive[RGBColor[.89, .31, .15], Thick]],
-  Frame -> True, FrameLabel -> {"age (days)", "circumference (mm)"},
-  PlotRange -> All, PlotTheme -> "Scientific", ImageSize -> 520];
+(* Documented options must exist with the documented default, and every
+   option of the symbol must be documented. *)
+auditOptions[name_String, rows_List] := Module[
+  {actual = Association[Options[Symbol["MMAMixedEffects`" <> name]]], key, documented},
+  Scan[Function[row,
+    key = ToExpression[row[[1]]]; documented = ToExpression[row[[2]]];
+    Which[
+      !KeyExistsQ[actual, key],
+        docProblem["option table", "documented option does not exist", row[[1]]],
+      actual[key] =!= documented &&
+          !(NumericQ[actual[key]] && NumericQ[documented] && actual[key] == documented),
+        docProblem["option table", "documented default differs from Options",
+          row[[1]] <> " is " <> ToString[actual[key], InputForm]]]], rows];
+  Scan[docProblem["option table", "option is not documented", ToString[#]] &,
+    Complement[Keys[actual], ToExpression /@ rows[[All, 1]]]]];
 
-BlockRandom[
-  SeedRandom[6, Method -> "MersenneTwister"];
-  docPatientIntercepts = RandomVariate[NormalDistribution[0., 2.2], 24];
-  docIIDErrors = RandomVariate[NormalDistribution[0., .55], {24, 6}];
-];
-docPatientData = Flatten[Table[With[{tr = Boole[OddQ[i]]},
-  Table[{N[t], tr, "P" <> IntegerString[i, 10, 2],
-    N[10. + .35 t - .20 tr + .30 tr t + docPatientIntercepts[[i]] +
-      docIIDErrors[[i, t + 1]]]}, {t, 0, 5}]], {i, 24}], 1];
-docPatientGroups = Values@GroupBy[docPatientData, #[[3]] &];
-patientTrajectoryPlot = Show[
-  ListLinePlot[(#[[All, {1, 4}]]) & /@ docPatientGroups,
-    PlotStyle -> Directive[Opacity[.34], Thin], PlotMarkers -> {Automatic, 3}],
-  Plot[{10.2988403435488 + .362358281008224 t,
-      10.2988403435488 + .362358281008224 t - .0974337067243053 +
-        .30507331788909 t}, {t, 0, 5},
-    PlotStyle -> {Directive[RGBColor[.08, .44, .74], Thick],
-      Directive[RGBColor[.90, .31, .14], Thick]}],
-  Frame -> True, FrameLabel -> {"visit time", "outcome"}, PlotRange -> All,
-  PlotTheme -> "Scientific", ImageSize -> 520];
-
-docBinomialData = Flatten[Table[
-  With[{p = 1/(1 + Exp[-(-1.3 + .55 t + .15 g)])},
-    {N[t], "G" <> ToString[g], p}], {g, 1, 8}, {t, 0, 4}], 1];
-binomialProbabilityPlot = ListPlot[
-  Values@GroupBy[docBinomialData, #[[2]] &, #[[All, {1, 3}]] &],
-  Joined -> True, PlotMarkers -> Automatic, Frame -> True,
-  FrameLabel -> {"time", "conditional event probability"},
-  PlotRange -> {0, 1}, PlotTheme -> "Scientific", ImageSize -> 520];
-
-familyVariancePlot = Plot[{mu, mu + mu^2/2.5, .25 mu^2}, {mu, .05, 8},
-  PlotLegends -> {"Poisson", "negative binomial 2", "Gamma"},
-  PlotStyle -> {RGBColor[.12, .48, .74], RGBColor[.88, .32, .16],
-    RGBColor[.24, .66, .48]}, Frame -> True,
-  FrameLabel -> {"mean", "variance"}, PlotRange -> All,
-  PlotTheme -> "Scientific", ImageSize -> 520];
-
-predictionTargetPlot = Plot[
-  Evaluate@{1/(1 + Exp[-(-1.1 + .55 x)]),
-    1/(1 + Exp[-(-1.1 + .55 x + .75)]),
-    Mean@Table[1/(1 + Exp[-(-1.1 + .55 x + u)]),
-      {u, {-1.15, -.67, -.32, 0., .32, .67, 1.15}}]}, {x, 0, 6},
-  PlotLegends -> {"population", "conditional group", "marginal"},
-  PlotStyle -> {Directive[Black, Dashed, Thick],
-    Directive[RGBColor[.88, .32, .16], Thick],
-    Directive[RGBColor[.15, .55, .78], Thick]}, Frame -> True,
-  FrameLabel -> {"time", "event probability"}, PlotRange -> {0, 1},
-  PlotTheme -> "Scientific", ImageSize -> 520];
-
-residualStructurePlot = ListLinePlot[
-  {Table[{lag, .72^lag}, {lag, 0, 8}],
-    Table[{lag, Exp[-lag/2.8]}, {lag, 0, 8}],
-    Table[{lag, If[lag == 0, 1, .35]}, {lag, 0, 8}]},
-  PlotLegends -> {"AR(1)", "continuous AR(1)", "compound symmetry"},
-  PlotMarkers -> Automatic, Frame -> True,
-  FrameLabel -> {"within-group lag", "residual correlation"},
-  PlotRange -> {0, 1.05}, PlotTheme -> "Scientific", ImageSize -> 520];
-
-nestedHierarchy = Graph[
-  {"Study" -> "Site 1", "Study" -> "Site 2", "Site 1" -> "Subject 1A",
-    "Site 1" -> "Subject 1B", "Site 2" -> "Subject 2A",
-    "Site 2" -> "Subject 2B"}, VertexLabels -> "Name",
-  GraphLayout -> "LayeredDigraphEmbedding", ImageSize -> 520,
-  VertexStyle -> {"Study" -> RGBColor[.12, .40, .66],
-    "Site 1" -> RGBColor[.26, .62, .78], "Site 2" -> RGBColor[.26, .62, .78]},
-  EdgeStyle -> GrayLevel[.45]];
-
-patientResult = Grid[{
-  {Style["visit-5 analysis", Bold], Style["contrast", Bold], Style["SE", Bold],
-    Style["normal-Wald p-value", Bold], Style["decision", Bold]},
-  {"independent rows", 1.4279, .5755, .0131, "significant"},
-  {"patient random intercept", 1.4279, .8004, .0744, "not significant"}},
-  Frame -> All, Background -> {None, {LightGray, White, RGBColor[.93, .97, 1]}},
-  Alignment -> Left];
-
-cbppResult = Grid[{
-  {Style["quantity", Bold], Style["Laplace", Bold], Style["AGHQ(9)", Bold]},
-  {"period 1 intercept", -1.398532, -1.399230},
-  {"period 2 contrast", -.992333, -.991404},
-  {"herd variance", .412498, .419279},
-  {"log likelihood", -92.026284, -91.983372}}, Frame -> All,
-  Background -> {None, {LightGray, White}}, Alignment -> Left];
-
-nonlinearResult = Grid[{
-  {Style["parameter", Bold], Style["estimate", Bold]},
-  {"asym", 192.053165}, {"xmid", 727.906345}, {"scal", 348.073032},
-  {"tree variance", 1001.490673}, {"residual variance", 61.512847},
-  {"log likelihood", -131.571885}}, Frame -> All,
-  Background -> {None, {LightGray, White}}, Alignment -> Left];
-
-docVisualExamples = <|
-  "MixedEffectsModelFit" -> {
-    {"Fit a treatment-by-time patient random-intercept model with seeded IID residual errors:",
-      "patientFit=MixedEffectsModelFit[patientData,{1,time,treatment,time treatment},{{1},patient},{time,treatment,patient},Method->\"REML\"]",
-      Style["MixedEffectsModel[GaussianLinear, REML, 144 observations, 24 groups]", Bold]},
-    {"Compare an illustrative visit-5 contrast with a row-independent fit:",
-      "rowFit=LinearModelFit[patientData[[All,{1,2,4}]],{1,time,treatment,time treatment},{time,treatment}];\nc={0.,0.,1.,5.};\nsummary[beta_,cov_]:=With[{e=c.beta,s=Sqrt[c.cov.c]},{e,s,2(1-CDF[NormalDistribution[],Abs[e/s]])}];\n{summary[Values[rowFit[\"BestFitParameters\"]],rowFit[\"CovarianceMatrix\"]],summary[Values[patientFit[\"FixedEffects\"]],patientFit[\"FixedEffectCovariance\"]]}", patientResult},
-    {"Visualize all patient trajectories and the population trends:",
-      "Show[ListLinePlot[patientTrajectories],populationCurves]",
-      patientTrajectoryPlot},
-    {"Residual correlation is a separately modelled source of dependence:",
-      "ListLinePlot[{Table[{h,.72^h},{h,0,8}],Table[{h,Exp[-h/2.8]},{h,0,8}],Table[{h,If[h==0,1,.35]},{h,0,8}]}]",
-      residualStructurePlot}},
-  "GeneralizedMixedEffectsModelFit" -> {
-    {"Fit grouped binomial counts using adaptive Gauss-Hermite quadrature:",
-      "cbppFit=GeneralizedMixedEffectsModelFit[cbppData,{1,p2,p3,p4},{{1},herd},{p2,p3,p4,herd,size},ExponentialFamily->\"Binomial\",Trials->size,LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->9]",
-      Style["MixedEffectsModel[GeneralizedLinearMixedModel, AdaptiveGaussHermite]", Bold]},
-    {"Laplace and nine-point adaptive quadrature agree closely on the cbpp estimates:",
-      "cbppFit[{\"FixedEffects\",\"RandomEffectCovariances\",\"LogLikelihood\"}]",
-      cbppResult},
-    {"Plot response-scale conditional probabilities:",
-      "ListPlot[Transpose@{binomialData[[All,1]],binomialFit[\"ConditionalPredictedResponse\"]}]",
-      binomialProbabilityPlot}},
-  "NonlinearMixedEffectsModelFit" -> {
-    {"Fit the Orange logistic growth model with a tree-specific asymptote:",
-      "orangeFit=NonlinearMixedEffectsModelFit[orangeData,asym/(1+Exp[(xmid-age)/scal]),{asym->200.,xmid->725.,scal->350.},{{asym},tree},{age,tree}]",
-      Style["MixedEffectsModel[GaussianNonlinear, Laplace, 35 observations]", Bold]},
-    {"Obtain estimates and likelihood diagnostics:",
-      "orangeFit[{\"FixedEffects\",\"RandomEffectCovariances\",\"ResidualVariance\",\"LogLikelihood\"}]",
-      nonlinearResult},
-    {"Overlay the fitted population curve on the five observed tree trajectories:",
-      "Show[ListPlot[orangeByTree],Plot[orangeFit[<|age->a,tree->\"new\"|>],{a,100,1650}]]",
-      orangePlot}},
-  "MixedEffectsModel" -> {
-    {"Extract several properties at once as an Association:",
-      "fit[{\"FixedEffects\",\"AIC\",\"Converged\",\"Warnings\"}]",
-      <|"FixedEffects" -> <|"1" -> 251.405105, "days" -> 10.467286|>,
-        "AIC" -> 1755.628272, "Converged" -> True, "Warnings" -> {}|>},
-    {"Distinguish population, known-group conditional, and marginal predictions:",
-      "Plot[Evaluate@predictionFunctions,{time,0,6},PlotLegends->{\"population\",\"conditional group\",\"marginal\"}]",
-      predictionTargetPlot}},
-  "MixedEffectsFamily" -> {
-    {"Compare mean-variance relationships represented by three families:",
-      "Plot[{mu,mu+mu^2/2.5,.25mu^2},{mu,.05,8},PlotLegends->{\"Poisson\",\"NegativeBinomial2\",\"Gamma\"}]",
-      familyVariancePlot},
-    {"Inspect the explicit NB2 parameter convention:",
-      "KeyTake[MixedEffectsFamily[<|\"Family\"->\"NegativeBinomial2\",\"Size\"->2.5|>],{\"Family\",\"Parameters\",\"WeightInterpretation\",\"OffsetScale\"}]",
-      <|"Family" -> "NegativeBinomial2", "Parameters" -> <|"Size" -> 2.5|>,
-        "WeightInterpretation" -> "Frequency", "OffsetScale" -> "Link"|>}},
-  "NestedGrouping" -> {
-    {"Represent subjects nested within sites explicitly:",
-      "NestedGrouping[site,subject]", NestedGrouping["Site 1", "Subject A"]},
-    {"Visualize the hierarchy represented by the composite keys:",
-      "Graph[{\"Study\"->\"Site 1\",\"Site 1\"->\"Subject 1A\",\"Study\"->\"Site 2\",\"Site 2\"->\"Subject 2A\"}]",
-      nestedHierarchy}}
-|>;
-
-docInitializations = <|
-  "MixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; BlockRandom[SeedRandom[6,Method->\"MersenneTwister\"];patientIntercepts=RandomVariate[NormalDistribution[0.,2.2],24];iidErrors=RandomVariate[NormalDistribution[0.,.55],{24,6}]];patientData=Flatten[Table[With[{tr=Boole[OddQ[i]]},Table[{N[t],tr,\"P\"<>IntegerString[i,10,2],N[10.+.35t-.20tr+.30tr t+patientIntercepts[[i]]+iidErrors[[i,t+1]]]},{t,0,5}]],{i,24}],1];",
-  "GeneralizedMixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; root=PacletObject[\"MMAMixedEffects\"][\"Location\"]; raw=Rest@Import[FileNameJoin[{root,\"Validation\",\"Data\",\"cbpp.csv\"}],\"CSV\"]; cbppData=({Boole[#[[1]]==\"2\"],Boole[#[[1]]==\"3\"],Boole[#[[1]]==\"4\"],#[[2]],#[[4]],#[[3]]}&/@raw);",
-  "NonlinearMixedEffectsModelFit" -> "Needs[\"MMAMixedEffects`\"]; root=PacletObject[\"MMAMixedEffects\"][\"Location\"]; raw=Rest@Import[FileNameJoin[{root,\"Examples\",\"OrangeData.csv\"}],\"CSV\"]; orangeData=({#[[1]],#[[2]],#[[3]]}&/@raw);",
-  "MixedEffectsModel" -> "Needs[\"MMAMixedEffects`\"];",
-  "MixedEffectsFamily" -> "Needs[\"MMAMixedEffects`\"];",
-  "NestedGrouping" -> "Needs[\"MMAMixedEffects`\"];"
-|>;
+(* Every documented property must be available from a fit of this page. *)
+auditProperties[categories_List, HoldComplete[fit_]] := Module[
+  {model = inDocContext[fit], value},
+  If[Head[model] =!= MMAMixedEffects`MixedEffectsModel,
+    docProblem["property table", "audit fit is not a fitted model"]; Return[Null]];
+  Scan[Function[row,
+    value = Quiet[model[ToExpression[row[[1]]]]];
+    If[value === $Failed || MissingQ[value] || FailureQ[value],
+      docProblem["property table", "documented property is not available",
+        row[[1]]]]], Join @@ categories[[All, 2]]]];
 
 functionPage[spec_Association] := Module[
   {name = spec["Name"], summary = spec["Summary"], content, categories,
-   sections, basic, extended, optionContent, objectGroup},
+   examples, initialization, primary, extended, optionContent, objectGroup},
+  docPage = name;
+  Quiet[inDocContext[ClearAll[Evaluate[docContext <> "*"]]]];
+  examples = Lookup[docExamples, name, <||>];
   categories = Flatten[Map[Function[category,
     {notesCell[category[[1]]], propertyTable[category[[2]]]}],
     Lookup[spec, "PropertyCategories", {}]]];
-  sections = Lookup[spec, "ExampleSections", {}];
-  basic = Lookup[docVisualExamples, name, {}];
-  extended = Select[sections, First[#] =!= "Basic Examples" &];
   optionContent = If[Lookup[spec, "Options", {}] === {},
     {notesCell[name <> " has no options."]},
     {notesCell["The following options can be given:"],
@@ -316,6 +261,13 @@ functionPage[spec_Association] := Module[
     If[categories === {}, {}, Join[{notesCell[
       "The fitted object supports the following property groups:"]}, categories]]],
     Open]];
+  (* Evaluation order is the reading order of the page. *)
+  initialization = initializationCells[Lookup[examples, "Initialization", {}]];
+  primary = primaryExamplesGroup[Lookup[examples, "Basic", {}]];
+  extended = extendedExamplesGroup[Lookup[examples, "Sections", {}]];
+  auditOptions[name, Lookup[spec, "Options", {}]];
+  If[KeyExistsQ[examples, "AuditFit"],
+    auditProperties[Lookup[spec, "PropertyCategories", {}], examples["AuditFit"]]];
   content = Join[metadataCells[name, Lookup[spec, "Keywords", {}]],
     {objectGroup,
       linksGroup["See Also", Lookup[spec, "SeeAlso", {}],
@@ -327,11 +279,9 @@ functionPage[spec_Association] := Module[
         "MoreAbout", "guide/"],
       linksGroup["Related Links", Lookup[spec, "RelatedLinks", {}],
         "RelatedLinksSection", "RelatedLinks", "ref/"],
-      Cell[CellGroupData[{Cell["Examples Initialization",
-        "ExamplesInitializationSection"],
-        Cell[BoxData[codeBoxes[Lookup[docInitializations, name,
-          "Needs[\"MMAMixedEffects`\"];"]]], "ExampleInitialization"]}, Open]],
-      primaryExamplesGroup[basic], extendedExamplesGroup[extended]}];
+      Cell[CellGroupData[Join[{Cell["Examples Initialization",
+        "ExamplesInitializationSection"]}, initialization], Open]],
+      primary, extended}];
   Notebook[content, WindowTitle -> name,
     Saveable -> True,
     TaggingRules -> <|"Paclet" -> "MMAMixedEffects"|>,
@@ -358,6 +308,7 @@ commonOptions = {
 };
 
 generalizedCommonOptions = commonOptions /. {
+  {"MaxIterations", "600", text_String} :> {"MaxIterations", "500", text},
   {"OptimizationMethod", "Automatic", _String} ->
     {"OptimizationMethod", "Automatic", "Automatic begins with quasi-Newton optimization and uses a deterministic Nelder-Mead fallback when the strict convergence audit is not met; an explicit method disables this selection."}};
 
@@ -388,11 +339,11 @@ commonProperties = {
     {"\"ParameterTableEntries\"", "Machine-readable parameter inference entries."},
     {"\"FixedEffectCovariance\"", "Estimated covariance matrix of fixed effects."},
     {"\"FixedEffectCorrelationMatrix\"", "Corresponding correlation matrix."}}},
-  {"Random and residual effects", {
+  {"Random effects", {
     {"\"RandomEffects\"", "Conditional modes grouped by random-effect structure."},
     {"\"RandomEffectCovariances\"", "Association of estimated covariance matrices."},
-    {"\"ResidualVariance\"", "Gaussian residual variance, when applicable."},
-    {"\"ResidualParameterEstimates\"", "Estimated residual correlation and variance-function parameters."}}},
+    {"\"RandomEffectStandardDeviations\"", "Standard deviations of the random effects."},
+    {"\"VarianceComponents\"", "Random-effect covariances together with the residual variance or dispersion."}}},
   {"Predictions and residuals", {
     {"\"PopulationPredictedResponse\"", "Training predictions with random effects set to zero."},
     {"\"ConditionalPredictedResponse\"", "Training predictions using conditional random effects."},
@@ -410,6 +361,16 @@ commonProperties = {
     {"\"Warnings\"", "Statistical and numerical warnings retained with the fit."}}
   }
 };
+
+gaussianResidualProperties = {"Residual model", {
+  {"\"ResidualVariance\"", "Residual variance."},
+  {"\"ResidualStandardDeviation\"", "Residual standard deviation."}}};
+
+familyProperties = {"Response family", {
+  {"\"Family\"", "Name of the response family."},
+  {"\"LinkFunction\"", "Name of the link function."},
+  {"\"Dispersion\"", "Dispersion parameter of the family."},
+  {"\"FamilyParameters\"", "Estimated or fixed family-specific parameters, such as a negative binomial size."}}};
 
 linearSpec = <|
   "Name" -> "MixedEffectsModelFit",
@@ -432,48 +393,14 @@ linearSpec = <|
     "MissingDataMethod->\"Exclude\" records every removed row; no silent imputation is performed.",
     "DegreesOfFreedomMethod can request normal, Satterthwaite, or Kenward-Roger fixed-effect inference for applicable Gaussian REML fits.",
     "Known-group predictions can include conditional random effects. NewGroupAction->\"Population\" uses zero random effect; \"Fail\" rejects unseen levels.",
-    "Converged, SingularFit, and optimizer termination are distinct diagnostics."},
+    "Converged, SingularFit, and optimizer termination are distinct diagnostics. SingularFit is True when a diagonal element of the relative Cholesky factor of a random-effect covariance is at most 10^-4, the tolerance used by lme4.",
+    "Each example on this page was evaluated when the documentation was built; its data are generated by the inputs shown, so the examples do not depend on external files."},
   "Options" -> Join[{
     {"Method", "\"REML\"", "Use \"REML\" or \"ML\"."},
     {"DegreesOfFreedomMethod", "\"Normal\"", "Use \"Normal\", \"Satterthwaite\", or \"KenwardRoger\" fixed-effect inference."}},
     residualOptions, commonOptions],
-  "PropertyCategories" -> commonProperties,
-  "ExampleSections" -> {
-    {"Basic Examples", {
-      {"Fit correlated subject intercepts and slopes:", "fit=MixedEffectsModelFit[data,{1,time},{{1,time},subject},{time,subject}]", "MixedEffectsModel[LinearMixedModel, REML]"},
-      {"Request the fixed-effect table:", "fit[\"ParameterTableEntries\"]", "A list of parameter inference associations."},
-      {"Compare population and conditional predictions:", "fit[{\"PopulationPredictedResponse\",\"ConditionalPredictedResponse\"}]", "An Association containing two numeric vectors."}}},
-    {"Scope", {
-      {"Cross subject and item intercepts:", "crossed=MixedEffectsModelFit[data,{1,x},{{{1},subject},{{1},item}},{x,subject,item}]", "A two-factor mixed model."},
-      {"Nest classroom within school:", "nested=MixedEffectsModelFit[data,{1,x},{{{1},school},{{1},NestedGrouping[school,classroom]}},{x,school,classroom}]", "Separate school and school/classroom variance components."},
-      {"Fit independent intercept and slope blocks:", "independent=MixedEffectsModelFit[data,{1,x},{{{1},subject},{{x},subject}},{x,subject}]", "The two random blocks have zero imposed covariance."},
-      {"Use an AR(1) residual model:", "ar1=MixedEffectsModelFit[data,{1,time},{{1},subject},{time,subject},ResidualGrouping->subject,ResidualCovariate->time,ResidualCorrelation-><|\"Type\"->\"AR1\",\"Phi\"->Automatic|>]", "The fitted residual parameter is stored in ResidualParameterEstimates."},
-      {"Fit power heteroscedasticity:", "hetero=MixedEffectsModelFit[data,{1,time},{{1},subject},{time,subject},VarianceCovariate->time,VarianceFunction-><|\"Type\"->\"Power\",\"Power\"->Automatic|>]", "Residual standard deviation varies with |time|."}}},
-    {"Generalizations & Extensions", {
-      {"Use a spatial exponential residual correlation:", "spatial=MixedEffectsModelFit[data,{1,x},{{1},site},{x,site,coord},ResidualGrouping->site,ResidualCovariate->coord,ResidualCorrelation-><|\"Type\"->\"Exponential\",\"Range\"->Automatic,\"Nugget\"->Automatic|>]", "Distances may be one- or multidimensional."},
-      {"Combine variance functions:", "VarianceFunction-><|\"Type\"->\"Product\",\"Factors\"->{<|\"Type\"->\"ByLevel\",\"Ratios\"->ratios|>,<|\"Type\"->\"Power\",\"Power\"->p|>}|>", "Relative standard deviations multiply."}}},
-    {"Options", {
-      {"Use maximum likelihood for fixed-effect model comparison:", "fitML=MixedEffectsModelFit[data,{1,time},{{1,time},subject},{time,subject},Method->\"ML\"]", "ML fit."},
-      {"Exclude incomplete rows and inspect the audit trail:", "fit=MixedEffectsModelFit[data,{1,x},{{1},group},{x,group},MissingDataMethod->\"Exclude\"];fit[\"ExcludedRowIndices\"]", "Original row indices."},
-      {"Request Kenward-Roger inference:", "fitKR=MixedEffectsModelFit[data,{1,time},{{1,time},subject},{time,subject},DegreesOfFreedomMethod->\"KenwardRoger\"]", "Adjusted covariance and denominator degrees of freedom where applicable."},
-      {"Show or suppress live progress:", "fit=MixedEffectsModelFit[data,{1,time},{{1},subject},{time,subject},ProgressReporting->True]", "A temporary notebook progress panel is shown while fitting."}}},
-    {"Applications", {
-      {"Predict an observed patient and a new patient:", "{fit[<|time->4,patient->\"P12\"|>],fit[<|time->4,patient->\"new\"|>,NewGroupAction->\"Population\"]}", "Conditional and population predictions."},
-      {"Reproduce the nlme Machines worker-block example with treatment-coded machines:", "machinesFit=MixedEffectsModelFit[machines,{1,Boole[machineCode==2],Boole[machineCode==3]},{{1},worker},{worker,machineCode}]", "Reference beta = {52.355556,7.966667,13.916667}; worker variance = 26.486998."},
-      {"Fit the nlme Oats split-plot design with variety nested inside block:", "oatsFit=MixedEffectsModelFit[oats,{1,nitro},{{{1},block},{{1},NestedGrouping[block,variety]}},{block,variety,nitro}]", "Reference beta = {81.872222,73.666667}; nested variances = {210.4234,121.1028}."},
-      {"Combine a quadratic trajectory, correlated dog slopes, and side nested within dog in Pixel:", "pixelFit=MixedEffectsModelFit[pixel,{1,day,day^2},{{{1,day},dog},{{1},NestedGrouping[dog,side]}},{dog,side,day}]", "Reference beta = {1073.339138,6.129597,-.367350}."},
-      {"Add serial correlation to the nlme Ovary harmonic model:", "ovaryFit=MixedEffectsModelFit[ovary,{1,Sin[2Pi time],Cos[2Pi time]},{{{1},mare},{{Sin[2Pi time]},mare}},{mare,time,occasion},ResidualGrouping->mare,ResidualCovariate->occasion,ResidualCorrelation-><|\"Type\"->\"AR1\",\"Phi\"->Automatic|>]", "Reference AR(1) phi = .572187; log likelihood = -774.723958."},
-      {"Stress boundary handling with the deeply nested nlme Wafer polynomial model:", "waferFit=MixedEffectsModelFit[wafer,{1,voltage,voltage^2},waferRandomStructures,{wafer,site,voltage}]", "Several legitimate variance estimates lie near zero; the reference residual variance is .013316."},
-      {"Fit the 861-row statsmodels Dietox pig-growth example:", "dietoxFit=MixedEffectsModelFit[dietox,{1,time},{{1,time},pig},{pig,time}]", "Reference beta = {15.738650,6.939014}; residual variance = 6.037450."}}},
-    {"Properties & Relations", {
-      {"Inspect convergence separately from singularity:", "fit[{\"Converged\",\"SingularFit\",\"ConvergenceReport\",\"Warnings\"}]", "A diagnostic Association."}}},
-    {"Possible Issues", {
-      {"Reject a new group when population fallback is inappropriate:", "fit[<|time->4,subject->\"new\"|>,NewGroupAction->\"Fail\"]", "$Failed with a targeted message."},
-      {"Inspect boundary covariance estimates rather than treating them as optimizer failure:", "fit[{\"SingularFit\",\"RandomEffectCovariances\"}]", "Boundary estimates are represented explicitly."},
-      {"Inspect the cost of one long correlated residual series:", "KeyTake[fit[\"FixedEffectCovarianceDiagnostics\"],{\"ResidualBlockSizes\",\"LargestResidualBlockSize\",\"DenseResidualBlockWarning\"}]", "Residual correlation is blockwise; a block larger than 256 observations is flagged because its current factorization is dense."}}},
-    {"Neat Examples", {
-      {"Visualize partial pooling by connecting raw group means to conditional intercepts:", "ListLinePlot[shrinkageSegments,PlotTheme->\"Scientific\",Frame->True]", "A shrinkage map toward the population mean."}}}
-  },
+  "PropertyCategories" -> Join[commonProperties, {{"Residual model",
+    Append[Last[gaussianResidualProperties], {"\"ResidualParameterEstimates\"", "Estimated residual-correlation and variance-function parameters."}]}}],
   "SeeAlso" -> {"GeneralizedMixedEffectsModelFit", "NonlinearMixedEffectsModelFit", "MixedEffectsModel", "NestedGrouping"},
   "RelatedLinks" -> {"MixedEffectsFamily"},
   "Keywords" -> {"mixed effects", "hierarchical model", "REML", "random effects", "longitudinal"}|>;
@@ -494,11 +421,14 @@ generalizedSpec = <|
     "Offsets are added on the link/linear-predictor scale; exposure models normally use Log[exposure].",
     "Generalized observation weights multiply log-likelihood contributions and are reported as frequency weights.",
     "Laplace uses the full conditional Hessian at the random-effect mode. AdaptiveGaussHermite recenters and rescales nodes and factors independent components.",
-    "MaxQuadraturePoints prevents an unexpectedly large tensor grid; the requested approximation is never silently replaced.",
+    "MaxQuadraturePoints prevents an unexpectedly large tensor grid: a fit that would exceed it issues a message and returns $Failed, and the requested approximation is never silently replaced.",
     "For crossed designs, one connected random-effects component can contain many latent coefficients. AdaptiveGaussHermite then requires QuadratureOrder raised to that component dimension, so Laplace is normally the practical choice and MaxQuadraturePoints fails explicitly before an infeasible grid is built.",
     "PopulationPredictedResponse sets random effects to zero; ConditionalPredictedResponse uses conditional modes; MarginalPredictedResponse integrates response-scale means over random effects.",
     "FixedEffectCovariance is derived from the integrated marginal objective when a stable marginal Hessian is available.",
-    "Dispersion, zero-inflation, and hurdle parameters are reported in FamilyParameters with their parameterization metadata.",
+    "Dispersion, zero-inflation, and hurdle parameters are reported in FamilyParameters.",
+    "The primary dispersion, size, or precision parameter of a family is estimated unless DispersionParameter gives a value. A value stored in a MixedEffectsFamily specification does not hold it fixed during a fit.",
+    "The families beyond the five core families differentiate their log density numerically and are markedly slower than the core families; OptimizationStarts -> 1 shortens such fits.",
+    "The Gaussian family with estimated dispersion is intended for checking; MixedEffectsModelFit is the reliable and much faster way to fit Gaussian responses.",
     "With OptimizationMethod->Automatic, generalized fits use a faster quasi-Newton search and fall back to deterministic Nelder-Mead if the scaled-gradient convergence audit is not satisfied.",
     "ProgressReporting->Automatic displays a live progress panel in notebooks and stays silent in script kernels."},
   "Options" -> Join[{
@@ -512,43 +442,7 @@ generalizedSpec = <|
     {"InnerMaxIterations", "100", "Maximum conditional-mode iterations."},
     {"DegreesOfFreedomMethod", "\"Normal\"", "Generalized fixed effects use marginal-objective Wald inference."}},
     generalizedCommonOptions],
-  "PropertyCategories" -> commonProperties,
-  "ExampleSections" -> {
-    {"Basic Examples", {
-      {"Fit a binomial random-intercept model:", "fit=GeneralizedMixedEffectsModelFit[data,{1,treatment},{{1},clinic},{treatment,clinic},ExponentialFamily->\"Binomial\"]", "MixedEffectsModel[GeneralizedLinearMixedModel, Laplace]"},
-      {"Inspect fitted probabilities and residuals:", "fit[{\"ConditionalPredictedResponse\",\"PearsonResiduals\"}]", "Two response-scale numeric vectors."}}},
-    {"Scope", {
-      {"Fit grouped binomial counts:", "cbpp=GeneralizedMixedEffectsModelFit[data,{1,p2,p3,p4},{{1},herd},{p2,p3,p4,herd,size},ExponentialFamily->\"Binomial\",Trials->size]", "Trials are allowed to vary by row."},
-      {"Fit Poisson rates with exposure:", "rates=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group,exposure},ExponentialFamily->\"Poisson\",LinearOffsetFunction->Log[exposure]]", "The offset converts counts to rates."},
-      {"Fit Gamma responses with a log link:", "gamma=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->\"Gamma\",LinkFunction->\"Log\"]", "Positive continuous response model."},
-      {"Fit inverse-Gaussian responses:", "ig=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->\"InverseGaussian\",LinkFunction->\"Log\"]", "Positive skew response model."},
-      {"Fit an NB2 count model:", "nb=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->MixedEffectsFamily[<|\"Family\"->\"NegativeBinomial2\",\"Size\"->2.5|>]]", "Variance is mu + mu^2/size."},
-      {"Fit zero-inflated counts:", "zi=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->ZeroInflatedFamily[\"Poisson\",.2]]", "Marginal residuals use the mixture mean."},
-      {"Fit hurdle counts:", "hurdle=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->HurdleFamily[\"NegativeBinomial2\",.15]]", "Positive counts use a normalized zero-truncated component."}}},
-    {"Generalizations & Extensions", {
-      {"Use adaptive quadrature:", "aghq=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->\"Poisson\",LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->9]", "Nodes are centered and scaled at the conditional mode."},
-      {"Combine crossed grouping factors:", "crossed=GeneralizedMixedEffectsModelFit[data,{1,x},{{{1},subject},{{1},item}},{x,subject,item},ExponentialFamily->\"Binomial\"]", "Subject and item effects are additive."}}},
-    {"Options", {
-      {"Inspect a quadrature budget failure explicitly:", "GeneralizedMixedEffectsModelFit[...,LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->15,MaxQuadraturePoints->100]", "$Failed rather than a silent Laplace fallback."},
-      {"Exclude unsupported response rows and retain their indices:", "fit=GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->\"Gamma\",MissingDataMethod->\"Exclude\"];fit[\"ExcludedRowIndices\"]", "Row audit."},
-      {"Collect one value per objective evaluation:", "Reap[GeneralizedMixedEffectsModelFit[data,{1,x},{{1},group},{x,group},ExponentialFamily->\"Poisson\",EvaluationMonitor:>Sow[AbsoluteTime[]]]][[2,1]]", "EvaluationMonitor follows the standard numerical-function convention."}}},
-    {"Applications", {
-      {"Compare conditional and marginal probabilities for clustered patients:", "ListPlot[Transpose@{fit[\"ConditionalPredictedResponse\"],fit[\"MarginalPredictedResponse\"]},Frame->True]", "A nonlinearity-induced marginal/conditional difference."},
-      {"Verify lme4's grouped-binomial cbpp probability/weight encoding against the trials encoding:", "cbppWeighted=GeneralizedMixedEffectsModelFit[cbpp,{1,p2,p3,p4},{{1},herd},{p2,p3,p4,herd,size},ExponentialFamily->\"Binomial\",Trials->size]", "Reference beta = {-1.398343,-.991925,-1.128216,-1.579745}."},
-      {"Add an observation-level random effect to absorb cbpp overdispersion:", "cbppOLRE=GeneralizedMixedEffectsModelFit[cbpp,{1,p2,p3,p4},{{{1},herd},{{1},observation}},{p2,p3,p4,herd,observation,size},ExponentialFamily->\"Binomial\",Trials->size]", "Reference variances = {.033841,.794005}; log likelihood = -87.319164."},
-      {"Reproduce a release-sized fixture from the GLMMadaptive longitudinal logistic quadrature example:", "binaryFit=GeneralizedMixedEffectsModelFit[binaryData,{1,female,time,female time},{{1},id},{id,time,female},ExponentialFamily->\"Binomial\",LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->5]", "The documented generator is retained at 30 subjects by 6 visits; lme4 reference beta = {-2.124380,-.291917,.205880,-.005519}."},
-      {"Reproduce a release-sized fixture from the GLMMadaptive longitudinal Poisson example:", "poissonFit=GeneralizedMixedEffectsModelFit[poissonData,{1,female,time,female time},{{1},id},{id,time,female},ExponentialFamily->\"Poisson\",LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->5]", "The documented generator is retained at 30 subjects by 6 visits; lme4 reference beta = {1.979780,.160476,.235651,-.048658}."},
-      {"Fit the glmmTMB Salamanders habitat model with estimated NB2 dispersion:", "salamandersFit=GeneralizedMixedEffectsModelFit[salamanders,{1,minedno},{{1},site},{minedno,site},ExponentialFamily->\"NegativeBinomial2\",DispersionParameter->Automatic]", "Reference beta = {-1.474092,2.258173}, site variance = .275284, and NB2 size = .639048."},
-      {"Contrast the NB2 result with the official Salamanders Poisson model:", "salamandersPoisson=GeneralizedMixedEffectsModelFit[salamanders,{1,minedno},{{1},site},{minedno,site},ExponentialFamily->\"Poisson\"]", "Comparing the paired fits shows why unmodelled overdispersion can change ecological inference."}}},
-    {"Properties & Relations", {
-      {"Verify the family parameterization:", "fit[{\"Family\",\"FamilyParameters\",\"LinkFunction\",\"Dispersion\"}]", "A family metadata Association."}}},
-    {"Possible Issues", {
-      {"Inspect separation, boundary variance, or a relaxed conditional-mode result:", "fit[{\"Converged\",\"SingularFit\",\"Warnings\",\"ConvergenceReport\"}]", "Diagnostics remain distinct and conditional-mode warnings remain visible."},
-      {"Avoid an infeasible adaptive-quadrature tensor for a connected crossed design:", "GeneralizedMixedEffectsModelFit[crossedData,fixed,random,vars,LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->9,MaxQuadraturePoints->200000]", "$Failed with a quadrature-budget message; use Laplace or simplify the random-effects component."},
-      {"Distinguish fixed zero inflation from a fitted zero-part model:", "ZeroInflatedFamily[\"Poisson\",p]", "p is supplied as a fixed scalar. This constructor does not estimate a separate zero-inflation regression."}}},
-    {"Neat Examples", {
-      {"Animate conditional and population event probabilities across groups:", "ListAnimate[probabilityFrames]", "Partial pooling on the probability scale."}}}
-  },
+  "PropertyCategories" -> Join[commonProperties, {familyProperties}],
   "SeeAlso" -> {"MixedEffectsModelFit", "NonlinearMixedEffectsModelFit", "MixedEffectsFamily", "MixedEffectsModel"},
   "RelatedLinks" -> {"ZeroInflatedFamily", "HurdleFamily"},
   "Keywords" -> {"GLMM", "binomial mixed model", "Poisson mixed model", "negative binomial", "adaptive quadrature"}|>;
@@ -567,7 +461,7 @@ nonlinearSpec = <|
     "The conditional-mode objective is pure: evaluating one outer parameter point does not depend on evaluation order or a cached mode from another point.",
     "Laplace and adaptive Gauss-Hermite integration include Gaussian normalization and residual-whitening determinants.",
     "Multiple random parameter blocks can be crossed, nested, correlated within a block, or independent across blocks.",
-    "Weights, offsets, missing-row handling, residual correlations, and variance functions share their Gaussian linear semantics.",
+    "Weights, offsets, missing-row handling, residual correlations, and variance functions share their Gaussian linear semantics, with one difference: residual-correlation and variance-function parameters must be given as numbers. They are not estimated in nonlinear fits, and Automatic issues a message.",
     "Fixed-effect covariance is calculated from curvature of the optimized marginal objective.",
     "Good starting values and sensible parameter scaling remain important for nonlinear models; ConvergenceReport records the numerical evidence.",
     "Known-group prediction adds conditional parameter offsets. MarginalPredictedResponse integrates the nonlinear function over random effects.",
@@ -580,43 +474,10 @@ nonlinearSpec = <|
     {"InnerMaxIterations", "120", "Maximum conditional-mode iterations."},
     {"DegreesOfFreedomMethod", "\"Normal\"", "Nonlinear fixed effects use marginal-objective normal inference."}},
     residualOptions, nonlinearCommonOptions],
-  "PropertyCategories" -> Join[commonProperties, {{"Nonlinear model", {
+  "PropertyCategories" -> Join[commonProperties, {gaussianResidualProperties, {"Nonlinear model", {
     {"\"ModelExpression\"", "Original nonlinear Wolfram expression."},
     {"\"ParameterSymbols\"", "Ordered nonlinear parameters."},
     {"\"ConditionalParameterValues\"", "Observation-level parameter values after random effects."}}}}],
-  "ExampleSections" -> {
-    {"Basic Examples", {
-      {"Fit the Orange logistic growth model:", "fit=NonlinearMixedEffectsModelFit[orange,asym/(1+Exp[(xmid-age)/scal]),{asym->200.,xmid->725.,scal->350.},{{asym},tree},{age,tree}]", "MixedEffectsModel[NonlinearMixedModel, Laplace]"},
-      {"Inspect nonlinear parameters and tree effects:", "fit[{\"FixedEffects\",\"RandomEffects\",\"RandomEffectCovariances\"}]", "A structured Association."}}},
-    {"Scope", {
-      {"Fit asymptotic Loblolly growth:", "fit=NonlinearMixedEffectsModelFit[data,asym+(r0-asym)Exp[-Exp[lrc]age],{asym->100.,r0->-8.,lrc->-3.},{{asym},seed},{age,seed}]", "An nlmer-style model without formula syntax."},
-      {"Vary two correlated nonlinear parameters:", "fit=NonlinearMixedEffectsModelFit[data,asym(1-Exp[-rate time]),{asym->100.,rate->.4},{{asym,rate},subject},{time,subject}]", "A 2 by 2 random-parameter covariance."},
-      {"Use nested nonlinear effects:", "fit=NonlinearMixedEffectsModelFit[data,asym(1-Exp[-rate time]),{asym->100.,rate->.4},{{{asym},site},{{asym},NestedGrouping[site,subject]}},{time,site,subject}]", "Site and subject-within-site parameter offsets."},
-      {"Use AR(1) residual errors:", "fit=NonlinearMixedEffectsModelFit[data,model,starts,{{asym},subject},{time,subject},ResidualGrouping->subject,ResidualCovariate->time,ResidualCorrelation-><|\"Type\"->\"AR1\",\"Phi\"->Automatic|>]", "Random effects and serial residual correlation are estimated jointly."},
-      {"Use a power variance function:", "fit=NonlinearMixedEffectsModelFit[data,model,starts,{{asym},subject},{time,subject},VarianceCovariate->time,VarianceFunction-><|\"Type\"->\"Power\",\"Power\"->Automatic|>]", "Heteroscedastic nonlinear fit."}}},
-    {"Generalizations & Extensions", {
-      {"Use adaptive quadrature for a small random-effect dimension:", "fit=NonlinearMixedEffectsModelFit[data,model,starts,{{asym},subject},{time,subject},LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->9]", "Directly integrated nonlinear random effects."},
-      {"Add a known baseline offset:", "fit=NonlinearMixedEffectsModelFit[data,model,starts,{{asym},subject},{time,subject,baseline},LinearOffsetFunction->baseline]", "The offset is added to the response mean."}}},
-    {"Options", {
-      {"Use multiple deterministic starts:", "fit=NonlinearMixedEffectsModelFit[data,model,starts,random,vars,OptimizationStarts->5]", "The smallest finite marginal objective is retained."},
-      {"Increase conditional-mode work:", "fit=NonlinearMixedEffectsModelFit[data,model,starts,random,vars,InnerMaxIterations->250]", "Useful for strongly curved models."}}},
-    {"Applications", {
-      {"Plot population and tree-specific growth curves:", "Show[ListPlot[orangePoints],Plot[Evaluate@curves,{age,100,1600},PlotLegends->Automatic]]", "Partial pooling of nonlinear trajectories."},
-      {"Fit the documented CO2 asymptotic-offset uptake curve:", "co2Fit=NonlinearMixedEffectsModelFit[co2,asym(1-Exp[-Exp[lrc](conc-c0)]),{asym->30.,lrc->-4.5,c0->52.},{{asym},plant},{plant,conc}]", "Reference fixed parameters = {32.506383,-4.641984,48.606460}."},
-      {"Fit two-compartment Indometh pharmacokinetics with correlated amplitudes:", "indomethFit=NonlinearMixedEffectsModelFit[indometh,a1 Exp[-Exp[lrc1] time]+a2 Exp[-Exp[lrc2] time],{a1->3.,lrc1->1.,a2->.6,lrc2->-1.3},{{a1,a2},subject},{subject,time}]", "Reference fixed parameters = {2.781758,.937244,.662786,-1.021519}."},
-      {"Fit the Muscle Michaelis-Menten response despite short uneven groups:", "muscleFit=NonlinearMixedEffectsModelFit[muscle,vm conc/(k+conc),{vm->37.,k->1.75},{{vm},strip},{strip,conc}]", "Reference fixed parameters = {38.002588,1.655135}."},
-      {"Fit the Theophylline oral pharmacokinetic model with two random log-parameters:", "theophFit=NonlinearMixedEffectsModelFit[theoph,dose Exp[lke+lka-lcl](Exp[-Exp[lke] time]-Exp[-Exp[lka] time])/(Exp[lka]-Exp[lke]),{lke->-2.5,lka->.5,lcl->-3.},{{lka,lcl},subject},{subject,dose,time}]", "Reference fixed parameters = {-2.454720,.465734,-3.227234}."},
-      {"Exercise a genuine zero-variance boundary with the DNase logistic model:", "dnaseFit=NonlinearMixedEffectsModelFit[dnase,asym/(1+Exp[(xmid-conc)/scal]),{asym->2.3,xmid->1.5,scal->.5},{{asym},run},{run,conc}]", "nlme estimates the Run variance at 1.60*10^-11; a singular fit is scientifically valid here."},
-      {"Pool 50 individual ChickWeight growth curves:", "chickFit=NonlinearMixedEffectsModelFit[chick,asym/(1+Exp[(xmid-time)/scal]),{asym->250.,xmid->12.,scal->4.},{{asym},chick},{chick,time}]", "Reference fixed parameters = {297.959340,14.210442,7.115853}."}}},
-    {"Properties & Relations", {
-      {"Compare population, conditional, and marginal curves:", "fit[{\"PopulationPredictedResponse\",\"ConditionalPredictedResponse\",\"MarginalPredictedResponse\"}]", "Three distinct nonlinear prediction targets."}}},
-    {"Possible Issues", {
-      {"Diagnose weak parameter identification or a relaxed inner solve:", "fit[{\"FixedEffectCovariance\",\"ConvergenceReport\",\"Warnings\"}]", "Curvature, conditional-mode, and outer-optimization diagnostics."},
-      {"Check a model for nonsmooth symbolic structure before fitting:", "FreeQ[model,Alternatives[Abs|Clip|UnitStep|Sign|Floor|Ceiling]]", "Use a twice-differentiable scientific model when symbolic second derivatives are required."},
-      {"Keep adaptive quadrature within its explicit tensor budget:", "NonlinearMixedEffectsModelFit[data,model,starts,random,vars,LikelihoodApproximation->\"AdaptiveGaussHermite\",QuadratureOrder->9,MaxQuadraturePoints->200000]", "Large connected random-effect dimensions fail rather than silently reverting to Laplace."}}},
-    {"Neat Examples", {
-      {"Animate shrinkage of individual growth curves toward the population curve:", "ListAnimate[growthFrames]", "A nonlinear partial-pooling animation."}}}
-  },
   "SeeAlso" -> {"MixedEffectsModelFit", "GeneralizedMixedEffectsModelFit", "MixedEffectsModel", "NestedGrouping"},
   "RelatedLinks" -> {"MixedEffectsModel", "NestedGrouping"},
   "Keywords" -> {"nonlinear mixed model", "nlmer", "growth curve", "Laplace", "adaptive quadrature"}|>;
@@ -628,6 +489,7 @@ modelSpec = <|
     {"model[\"property\"]", "extracts one fitted-model property."},
     {"model[{\"property1\",\"property2\",...}]", "extracts an Association of properties."},
     {"model[x1,x2,...]", "predicts from positional variable values."},
+    {"model[x1,x2,...,opts]", "predicts with the given prediction options."},
     {"model[association]", "predicts from named variable values."}},
   "Details" -> {
     "MixedEffectsModel objects are returned by all three fitting functions and are not normally constructed directly.",
@@ -639,19 +501,6 @@ modelSpec = <|
     {"IncludeRandomEffects", "True", "Include known-level conditional random effects in prediction."},
     {"NewGroupAction", "\"Population\"", "Use zero random effect for an unseen level or use \"Fail\"."}},
   "PropertyCategories" -> commonProperties,
-  "ExampleSections" -> {
-    {"Basic Examples", {
-      {"List all properties:", "fit[\"Properties\"]", "A list of property names."},
-      {"Extract several properties:", "fit[{\"FixedEffects\",\"AIC\",\"Converged\"}]", "An Association."},
-      {"Predict from an Association:", "fit[<|time->4,subject->\"S1\"|>]", "A numeric prediction."}}},
-    {"Scope", {
-      {"Request a population prediction for a known level:", "fit[<|time->4,subject->\"S1\"|>,IncludeRandomEffects->False]", "Random effects are omitted."},
-      {"Reject an unseen group:", "fit[<|time->4,subject->\"new\"|>,NewGroupAction->\"Fail\"]", "$Failed with a message."}}},
-    {"Properties & Relations", {
-      {"Compare three response prediction targets:", "fit[{\"PopulationPredictedResponse\",\"ConditionalPredictedResponse\",\"MarginalPredictedResponse\"}]", "An Association of equal-length vectors."}}},
-    {"Possible Issues", {
-      {"Inspect unavailable properties explicitly:", "fit[\"NotAProperty\"]", "$Failed with MixedEffectsModel::prop."}}}
-  },
   "SeeAlso" -> {"MixedEffectsModelFit", "GeneralizedMixedEffectsModelFit", "NonlinearMixedEffectsModelFit"},
   "RelatedLinks" -> {"MixedEffectsModelFit", "GeneralizedMixedEffectsModelFit",
     "NonlinearMixedEffectsModelFit"},
@@ -667,21 +516,11 @@ familySpec = <|
   "Details" -> {
     "A family definition contains normalized log density, support, variance, link, derivatives, mean semantics, simulation metadata, and dispersion parameterization.",
     "NegativeBinomial2 uses Size equal to glmmTMB theta and reciprocal to the common statsmodels alpha convention.",
+    "In GeneralizedMixedEffectsModelFit the primary parameter of a family, such as Size, is estimated unless the option DispersionParameter gives its value.",
     "ZeroInflatedFamily and HurdleFamily wrap supported count families and preserve normalized likelihoods.",
     "Invalid mixture probabilities, nonpositive dispersion parameters, and unsupported links return Failure rather than silently changing family."},
   "Options" -> {{"LinkFunction", "Automatic", "Use the documented family default or a supported explicit link."}},
   "PropertyCategories" -> {},
-  "ExampleSections" -> {
-    {"Basic Examples", {
-      {"List families:", "MixedEffectsFamily[]", "Core and advanced family names."},
-      {"Construct NB2:", "MixedEffectsFamily[<|\"Family\"->\"NegativeBinomial2\",\"Size\"->2.5|>]", "A validated family Association."},
-      {"Construct a zero-inflated Poisson family:", "ZeroInflatedFamily[\"Poisson\",.2]", "A normalized mixture family."},
-      {"Construct a negative-binomial hurdle family:", "HurdleFamily[<|\"Family\"->\"NegativeBinomial2\",\"Size\"->3.|>,.1]", "A zero-truncated positive-count family."}}},
-    {"Properties & Relations", {
-      {"Inspect parameter metadata:", "KeyTake[MixedEffectsFamily[<|\"Family\"->\"NegativeBinomial2\",\"Size\"->2.5|>],{\"Family\",\"Parameters\",\"WeightInterpretation\",\"OffsetScale\"}]", "Parameter conventions used during fitting."}}},
-    {"Possible Issues", {
-      {"Reject an invalid probability:", "ZeroInflatedFamily[\"Poisson\",1.2]", "Failure[InvalidZeroProbability,...]."}}}
-  },
   "SeeAlso" -> {"GeneralizedMixedEffectsModelFit", "MixedEffectsModel"},
   "RelatedLinks" -> {"ZeroInflatedFamily", "HurdleFamily"},
   "Keywords" -> {"distribution family", "negative binomial", "zero inflation", "hurdle"}|>;
@@ -695,18 +534,18 @@ nestedSpec = <|
     "To model classrooms nested within schools, include a school random structure and a NestedGrouping[school,classroom] structure.",
     "Argument order is significant and every constituent value must be supplied during prediction."},
   "Options" -> {}, "PropertyCategories" -> {},
-  "ExampleSections" -> {
-    {"Basic Examples", {{"Fit subjects nested within sites:", "fit=MixedEffectsModelFit[data,{1,time},{{{1},site},{{1},NestedGrouping[site,subject]}},{time,site,subject}]", "Two nested covariance components."}}},
-    {"Scope", {{"Inspect composite levels:", "fit[\"GroupLevelsByFactor\"]", "NestedGrouping[siteValue,subjectValue] keys."}}},
-    {"Properties & Relations", {{"Crossed factors use the factor directly rather than NestedGrouping:", "MixedEffectsModelFit[data,{1,x},{{{1},subject},{{1},item}},{x,subject,item}]", "Crossed subject and item effects."}}}
-  },
   "SeeAlso" -> {"MixedEffectsModelFit", "GeneralizedMixedEffectsModelFit", "NonlinearMixedEffectsModelFit"},
   "RelatedLinks" -> {"MixedEffectsModelFit", "NonlinearMixedEffectsModelFit"},
   "Keywords" -> {"nesting", "hierarchical grouping", "multilevel"}|>;
 
 pages = {linearSpec, generalizedSpec, nonlinearSpec, modelSpec, familySpec, nestedSpec};
-Scan[Function[spec, Put[functionPage[spec],
-  FileNameJoin[{symbolDirectory, spec["Name"] <> ".nb"}]]], pages];
+requestedPages = Intersection[Rest[$ScriptCommandLine], Lookup[pages, "Name"]];
+selectedPages = If[requestedPages === {}, pages,
+  Select[pages, MemberQ[requestedPages, #["Name"]] &]];
+Scan[Function[spec, Module[{before = docInputCount, started = AbsoluteTime[]},
+    Put[functionPage[spec], FileNameJoin[{symbolDirectory, spec["Name"] <> ".nb"}]];
+    Print[spec["Name"], ": ", docInputCount - before, " inputs evaluated in ",
+      Round[AbsoluteTime[] - started], " s"]]], selectedPages];
 
 guideRow[name_String, description_String] := Cell[TextData[{
   ButtonBox[name, BaseStyle -> "Link",
@@ -755,3 +594,11 @@ Put[guide, FileNameJoin[{guideDirectory, "MMAMixedEffects.nb"}]];
 
 Print["Documentation pages written to ", englishRoot];
 Print["Reference page count: ", Length[FileNames["*.nb", symbolDirectory]]];
+Print["Inputs evaluated: ", docInputCount, "   fitted models displayed: ", docFitCount];
+Scan[Print["  PROBLEM  ", #["Page"], " | ", #["Problem"], " | ",
+    StringTake[#["Example"], UpTo[70]], " | ", StringTake[ToString[#["Detail"]], UpTo[300]]] &,
+  docProblems];
+Print[If[docProblems === {}, "DOCUMENTATION BUILD: PASS", "DOCUMENTATION BUILD: FAIL (" <>
+  ToString[Length[docProblems]] <> " problems)"]];
+(* No Exit on success: Release/BuildFinalArtifacts.wls continues in this kernel. *)
+If[docProblems =!= {}, Exit[1]];

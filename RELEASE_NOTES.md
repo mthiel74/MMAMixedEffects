@@ -1,14 +1,15 @@
 # MMAMixedEffects 1.2.5
 
-Released 1 December 2026.
+Released 2 December 2026.
 
 The fitting engines are unchanged between 1.2.2 and 1.2.4, so comparisons below
 apply to every earlier 1.2.x release. On a 16-model before/after suite the
 estimates agree with 1.2.4 to within optimizer tolerance, with the two
 exceptions listed under "Result changes" below. The 295 existing checks pass
 (277 computed verification tests plus 18 status checks on the stored
-reference-comparison table), as do 33 new tests in `Tests/HardeningTests.wlt`,
-which compare each fast path with the reference path it replaces. An independent adversarial
+reference-comparison table), as do 47 new tests in `Tests/HardeningTests.wlt`,
+which compare each fast path with the reference path it replaces and pin the
+bug fixes below. An independent adversarial
 review compared the original and changed kernels on edge-case inputs; its
 findings are addressed in this change set.
 
@@ -19,6 +20,15 @@ findings are addressed in this change set.
   residual blocks in 1.2.4 and earlier, giving a wrong likelihood. Blocks now partition the
   rows correctly, so fits with such labels change.
 - `{"AR1", Automatic}`-style list specifications previously failed and now fit.
+- `"SingularFit"` is now `True` when a diagonal element of the relative
+  Cholesky factor of a random-effect covariance is at most 10^-4 (the tolerance
+  of `lme4::isSingular`) instead of 10^-7. With the old value a fit whose
+  estimated random-effect correlation was 1 - 2*10^-10 was reported as not
+  singular. Estimates are unaffected; only the flag changes for boundary fits.
+- An adaptive Gauss-Hermite fit whose grid exceeds `MaxQuadraturePoints`
+  previously returned an unconverged model object holding the starting values,
+  without a message. It now issues `::quadpts` and returns `$Failed`, as the
+  option's documentation always said.
 
 ## Performance
 
@@ -39,6 +49,17 @@ findings are addressed in this change set.
 
 ## Bug fixes
 
+- `NonlinearMixedEffectsModelFit` could terminate the Wolfram kernel. The
+  engine multiplied a dense gradient vector into a sparse design matrix once
+  per observation, about 600,000 times in a small fit. In Wolfram 15.0.1 the
+  kernel routine behind `Dot[denseVector, sparseMatrix]` checks its result for
+  overflow starting one element before the result buffer; when that buffer
+  begins a memory page the read is invalid and the kernel exits ("The product
+  exited for an unknown reason"). It reproduced as two adaptive-quadrature
+  fits in one session. The exposure exists in every earlier release; whether
+  it strikes depends on memory layout. The random-effect Jacobian is now one
+  sparse-sparse product for all observations, and a test asserts that no
+  engine performs a dense-vector times sparse-matrix product.
 - The documented short forms `ResidualCorrelation -> {"AR1", Automatic}` and
   `VarianceFunction -> {"Power", Automatic}` failed with
   `MixedEffectsModelFit::opt`; they are now estimated like the Association
@@ -50,6 +71,17 @@ findings are addressed in this change set.
   helper symbols there (the inference engine lacked a private `Begin`).
 - `SingularValueList::arh` no longer reaches the user for larger random-effect
   dimensions.
+- `ExponentialFamily -> MixedEffectsFamily["Poisson"]` failed with `::family`,
+  because the resolved family's link function was read as a link name. A
+  resolved core-family Association is now accepted, as documented.
+- Prediction options were rejected after positional values:
+  `model[x1, x2, IncludeRandomEffects -> False]` and
+  `model[x1, x2, NewGroupAction -> "Fail"]` gave `MixedEffectsModel::point`
+  and only the list and Association forms worked. Both forms now work.
+- `NonlinearMixedEffectsModelFit` with an `Automatic` residual-correlation or
+  variance-function parameter failed with the generic `::opt` message. These
+  parameters are not estimated in nonlinear fits; the new `::resauto` message
+  says so. The reference page previously claimed they were estimated jointly.
 
 ## Input handling
 
@@ -58,6 +90,29 @@ findings are addressed in this change set.
   definition, and `::wprec` when `WorkingPrecision` other than
   `MachinePrecision`, `$MachinePrecision` or `Automatic` is requested (the
   option is still not implemented).
+
+## Reference pages
+
+- The six reference pages are rebuilt so that every example is self-contained
+  and genuinely evaluated. Previously most examples referred to data that the
+  page never defined (`data`, `machines`, `oats`, ...), the Applications
+  sections depended on external data sets that the paclet does not ship, the
+  "outputs" were descriptive sentences or numbers typed into the build script,
+  and the plots were drawn from hard-coded values.
+- `Documentation/DocumentationExamples.wl` now holds the examples as held
+  expressions. `Documentation/BuildDocumentation.wls` evaluates them in order
+  with the paclet loaded from the source tree and stores each input with the
+  output and messages it produced: 126 inputs on six pages. All data are
+  generated deterministically by inputs shown on the page.
+- The build fails if an example issues an unexpected message, returns a
+  failure, or leaves a fit unconverged; if a documented option does not exist,
+  has a different default, or an option is undocumented; or if a documented
+  property is not available from a fit. These audits found and corrected:
+  `MaxIterations` of `GeneralizedMixedEffectsModelFit` documented as 600
+  (it is 500); `"ResidualParameterEstimates"` listed for generalized and
+  nonlinear fits, where it does not exist; and the kernel defects listed above.
+- `Documentation/CheckDocumentationExamples.wls` re-evaluates every Input cell
+  of the built pages in a fresh kernel and compares with the stored outputs.
 
 ## Demonstration notebook
 
@@ -80,9 +135,15 @@ findings are addressed in this change set.
 
 - Satterthwaite and Kenward-Roger inference still build dense n-by-n matrices.
 - Fitted models still embed the data rows and stored `Function` objects.
-- The examples on the reference pages are still not self-contained: most refer
-  to data that the page does not define, and their stored outputs are supplied
-  by the build script rather than produced by evaluating the displayed input.
+- Response families beyond the five core families differentiate their log
+  density numerically: a 48-row negative binomial or zero-inflated fit takes
+  tens of seconds where a core-family fit takes about one.
+- `GeneralizedMixedEffectsModelFit` with the Gaussian family and estimated
+  dispersion can stop unconverged (reported as such, with a warning) when the
+  response is far from zero; `MixedEffectsModelFit` is the reliable path.
+- A binomial probit fit is roughly ten times slower than the logit fit.
+- `MissingDataMethod -> "Fail"` reports incomplete rows with the general
+  `::data` message.
 # MMAMixedEffects 1.2.4
 
 Released 7 August 2026.

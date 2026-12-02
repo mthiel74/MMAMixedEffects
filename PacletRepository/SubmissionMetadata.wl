@@ -30,7 +30,7 @@
     "No Wolfram Cloud account is required to fit models.",
     "No parallel kernels, subkernels or GPUs are launched by fitting functions.",
     "Optional validation scripts can invoke local R and Python installations when run explicitly by the user.",
-    "Documentation and validation examples import data files bundled with the paclet.",
+    "Documentation examples generate their data deterministically and read no files. The optional validation scripts in the source repository read the benchmark data files stored there.",
     "ProgressReporting may create a temporary notebook progress panel and does not persistently modify the front end."
   },
   "ExamplePlan" -> {

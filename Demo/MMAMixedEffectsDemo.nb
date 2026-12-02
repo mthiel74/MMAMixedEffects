@@ -35,19 +35,18 @@ treatment."], "Text"],
                           "t", "]"}], ",", "tr", ",", RowBox[{"\"P\"", "<>", 
                           RowBox[{"IntegerString", "[", RowBox[{"i", ",", 
                           "10", ",", "2"}], "]"}]}], ",", RowBox[{RowBox[
-                          {"10.`", "\[VeryThinSpace]"}], "+", RowBox[
-                          {"0.35`", " ", "t"}], "+", RowBox[{"0.8`", " ", 
-                          "tr"}], "+", RowBox[{"2.2`", " ", RowBox[{"Sin", 
-                          "[", RowBox[{"1.33`", " ", "i"}], "]"}]}], "+", 
-                          RowBox[{"0.55`", " ", RowBox[{"Sin", "[", RowBox[
-                          {RowBox[{"0.91`", " ", "i"}], "+", RowBox[{"1.17`", 
-                          " ", "t"}]}], "]"}]}]}]}], "}"}], ",", RowBox[
-                         {"{", RowBox[{"t", ",", "0", ",", "5"}], "}"}]}], 
-                      "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"i", ",", 
-                    "24"}], "}"}]}], "]"}], ",", "1"}], "]"}]}], ";"}]], 
-   "Input"], Cell[BoxData[RowBox[{"Dimensions", "[", "patientData", "]"}]], 
-   "Input"], Cell[BoxData[RowBox[{"{", RowBox[{"144", ",", "4"}], "}"}]], 
-   "Output"], 
+                          {"10.", "\[VeryThinSpace]"}], "+", RowBox[{"0.35", 
+                          " ", "t"}], "+", RowBox[{"0.8", " ", "tr"}], "+", 
+                          RowBox[{"2.2", " ", RowBox[{"Sin", "[", RowBox[
+                          {"1.33", " ", "i"}], "]"}]}], "+", RowBox[{"0.55", 
+                          " ", RowBox[{"Sin", "[", RowBox[{RowBox[{"0.91", 
+                          " ", "i"}], "+", RowBox[{"1.17", " ", "t"}]}], 
+                          "]"}]}]}]}], "}"}], ",", RowBox[{"{", RowBox[
+                          {"t", ",", "0", ",", "5"}], "}"}]}], "]"}]}], 
+                  "]"}], ",", RowBox[{"{", RowBox[{"i", ",", "24"}], "}"}]}], 
+              "]"}], ",", "1"}], "]"}]}], ";"}]], "Input"], 
+  Cell[BoxData[RowBox[{"Dimensions", "[", "patientData", "]"}]], "Input"], 
+  Cell[BoxData[RowBox[{"{", RowBox[{"144", ",", "4"}], "}"}]], "Output"], 
   Cell[TextData["Each row is {time, treatment, patient, outcome}:"], "Text"], 
   Cell[BoxData[RowBox[{"Take", "[", RowBox[{"patientData", ",", "4"}], 
       "]"}]], "Input"], 
@@ -1371,20 +1370,20 @@ for 24 patients differs."], "Text"],
                 "]"}], "]"}], ",", RowBox[{"PlotStyle", "\[Rule]", 
               RowBox[{"Directive", "[", RowBox[{TemplateBox[<|"color" -> 
                      GrayLevel[0.45]|>, "GrayLevelColorSwatchTemplate"], ",", 
-                  RowBox[{"Opacity", "[", "0.45`", "]"}], ",", "Thin"}], 
+                  RowBox[{"Opacity", "[", "0.45", "]"}], ",", "Thin"}], 
                 "]"}]}]}], "]"}], ",", RowBox[{"ListLinePlot", "[", 
           RowBox[{RowBox[{"Table", "[", RowBox[{RowBox[{"{", RowBox[
                    {"t", ",", RowBox[{"patientFit", "[", RowBox[{"{", 
                         RowBox[{"t", ",", "tr", ",", "\"a new patient\""}], 
                         "}"}], "]"}]}], "}"}], ",", RowBox[{"{", 
                   RowBox[{"tr", ",", "0", ",", "1"}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"t", ",", "0.`", ",", "5.`", ",", 
-                    "0.5`"}], "}"}]}], "]"}], ",", RowBox[{"PlotStyle", 
-              "\[Rule]", RowBox[{"{", RowBox[{RowBox[{"Directive", "[", 
-                    RowBox[{TemplateBox[<|"color" -> RGBColor[0.05, 0.45, 
-                          0.72]|>, "RGBColorSwatchTemplate"], ",", "Thick"}], 
-                    "]"}], ",", RowBox[{"Directive", "[", RowBox[
-                     {TemplateBox[<|"color" -> RGBColor[0.92, 0.34, 0.16]|>, 
+                RowBox[{"{", RowBox[{"t", ",", "0.", ",", "5.", ",", "0.5"}], 
+                  "}"}]}], "]"}], ",", RowBox[{"PlotStyle", "\[Rule]", 
+              RowBox[{"{", RowBox[{RowBox[{"Directive", "[", RowBox[
+                     {TemplateBox[<|"color" -> RGBColor[0.05, 0.45, 0.72]|>, 
+                       "RGBColorSwatchTemplate"], ",", "Thick"}], "]"}], ",", 
+                  RowBox[{"Directive", "[", RowBox[{TemplateBox[<|"color" -> 
+                         RGBColor[0.92, 0.34, 0.16]|>, 
                        "RGBColorSwatchTemplate"], ",", "Thick"}], "]"}]}], 
                 "}"}]}]}], "]"}], ",", RowBox[{"Frame", "\[Rule]", "True"}], 
         ",", RowBox[{"FrameLabel", "\[Rule]", 
@@ -2460,19 +2459,19 @@ level and slope."], "Text"],
           RowBox[{RowBox[{"Table", "[", RowBox[{RowBox[{"{", RowBox[
                    {RowBox[{"N", "[", "t", "]"}], ",", RowBox[{"\"S\"", "<>", 
                       RowBox[{"IntegerString", "[", RowBox[{"i", ",", "10", 
-                          ",", "2"}], "]"}]}], ",", RowBox[{RowBox[{"250.`", 
-                        "\[VeryThinSpace]"}], "+", RowBox[{"10.`", " ", 
-                        "t"}], "+", RowBox[{"25.`", " ", RowBox[{"Sin", "[", 
-                          RowBox[{"1.7`", " ", "i"}], "]"}]}], "+", 
-                      RowBox[{"4.`", " ", RowBox[{"Cos", "[", RowBox[{"2.3`", 
-                          " ", "i"}], "]"}], " ", "t"}], "+", RowBox[
-                       {"6.`", " ", RowBox[{"Sin", "[", RowBox[{RowBox[
-                          {"3.1`", " ", "i"}], "+", RowBox[{"2.7`", " ", 
-                          "t"}], "+", RowBox[{"0.5`", " ", SuperscriptBox[
-                          "t", "2"]}]}], "]"}]}]}]}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"i", ",", "12"}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"t", ",", "0", ",", "7"}], "}"}]}], 
-              "]"}], ",", "1"}], "]"}]}], ";"}]], "Input"], 
+                          ",", "2"}], "]"}]}], ",", RowBox[{RowBox[{"250.", 
+                        "\[VeryThinSpace]"}], "+", RowBox[{"10.", " ", "t"}], 
+                      "+", RowBox[{"25.", " ", RowBox[{"Sin", "[", RowBox[
+                          {"1.7", " ", "i"}], "]"}]}], "+", RowBox[{"4.", 
+                        " ", RowBox[{"Cos", "[", RowBox[{"2.3", " ", "i"}], 
+                          "]"}], " ", "t"}], "+", RowBox[{"6.", " ", 
+                        RowBox[{"Sin", "[", RowBox[{RowBox[{"3.1", " ", 
+                          "i"}], "+", RowBox[{"2.7", " ", "t"}], "+", RowBox[
+                          {"0.5", " ", SuperscriptBox["t", "2"]}]}], 
+                          "]"}]}]}]}], "}"}], ",", RowBox[{"{", RowBox[
+                   {"i", ",", "12"}], "}"}], ",", RowBox[{"{", RowBox[
+                   {"t", ",", "0", ",", "7"}], "}"}]}], "]"}], ",", "1"}], 
+          "]"}]}], ";"}]], "Input"], 
   Cell[TextData["A correlated random intercept and slope per subject, fitted \
 by REML (the default):"], "Text"], 
   Cell[BoxData[RowBox[{"fit", "=", RowBox[{"MixedEffectsModelFit", "[", 
@@ -4358,12 +4357,12 @@ its conditional prediction; an unseen subject, or IncludeRandomEffects -> \
 False, gives the population prediction."], "Text"], 
   Cell[BoxData[RowBox[
      {"{", RowBox[{RowBox[{"fit", "[", RowBox[
-           {"{", RowBox[{"3.`", ",", "\"S01\""}], "}"}], "]"}], ",", 
+           {"{", RowBox[{"3.", ",", "\"S01\""}], "}"}], "]"}], ",", 
         RowBox[{"fit", "[", RowBox[{RowBox[{"Association", "[", 
-              RowBox[{RowBox[{"time", "\[Rule]", "3.`"}], ",", 
-                RowBox[{"subject", "\[Rule]", "\"S01\""}]}], "]"}], ",", 
+              RowBox[{RowBox[{"time", "\[Rule]", "3."}], ",", RowBox[
+                 {"subject", "\[Rule]", "\"S01\""}]}], "]"}], ",", 
             RowBox[{"IncludeRandomEffects", "\[Rule]", "False"}]}], "]"}], 
-        ",", RowBox[{"fit", "[", RowBox[{"{", RowBox[{"3.`", ",", 
+        ",", RowBox[{"fit", "[", RowBox[{"{", RowBox[{"3.", ",", 
               "\"someone new\""}], "}"}], "]"}]}], "}"}]], "Input"], 
   Cell[BoxData[RowBox[{"{", RowBox[{"295.6269657898967`", ",", 
         "281.1363390705193`", ",", "281.1363390705193`"}], "}"}]], "Output"], 
@@ -4383,20 +4382,20 @@ subject] makes the combined key explicit, so subject 1 at site 1 and subject \
   Cell[BoxData[RowBox[{RowBox[{"nestedData", "=", 
         RowBox[{"Flatten", "[", RowBox[{RowBox[{"Table", "[", 
               RowBox[{RowBox[{"{", RowBox[{RowBox[{"N", "[", "t", "]"}], ",", 
-                    "s", ",", "p", ",", RowBox[{RowBox[{"5.`", 
-                        "\[VeryThinSpace]"}], "+", RowBox[{"0.7`", " ", 
-                        "t"}], "+", RowBox[{"1.5`", " ", RowBox[{"Sin", "[", 
-                          RowBox[{"2.`", " ", "s"}], "]"}]}], "+", RowBox[
-                       {"0.8`", " ", RowBox[{"Cos", "[", RowBox[{RowBox[
-                          {"1.7`", " ", "s"}], "+", RowBox[{"2.9`", " ", 
-                          "p"}]}], "]"}]}], "+", RowBox[{"0.4`", " ", 
-                        RowBox[{"Sin", "[", RowBox[{RowBox[{"2.1`", " ", 
-                          "s"}], "+", RowBox[{"1.3`", " ", "p"}], "+", 
-                          RowBox[{"1.9`", " ", "t"}]}], "]"}]}]}]}], "}"}], 
-                ",", RowBox[{"{", RowBox[{"s", ",", "4"}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"p", ",", "3"}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"t", ",", "0", ",", "3"}], "}"}]}], 
-              "]"}], ",", "2"}], "]"}]}], ";"}]], "Input"], 
+                    "s", ",", "p", ",", RowBox[{RowBox[{"5.", 
+                        "\[VeryThinSpace]"}], "+", RowBox[{"0.7", " ", "t"}], 
+                      "+", RowBox[{"1.5", " ", RowBox[{"Sin", "[", RowBox[
+                          {"2.", " ", "s"}], "]"}]}], "+", RowBox[{"0.8", 
+                        " ", RowBox[{"Cos", "[", RowBox[{RowBox[{"1.7", " ", 
+                          "s"}], "+", RowBox[{"2.9", " ", "p"}]}], "]"}]}], 
+                      "+", RowBox[{"0.4", " ", RowBox[{"Sin", "[", RowBox[
+                          {RowBox[{"2.1", " ", "s"}], "+", RowBox[{"1.3", 
+                          " ", "p"}], "+", RowBox[{"1.9", " ", "t"}]}], 
+                          "]"}]}]}]}], "}"}], ",", RowBox[{"{", RowBox[
+                   {"s", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[
+                   {"p", ",", "3"}], "}"}], ",", RowBox[{"{", RowBox[
+                   {"t", ",", "0", ",", "3"}], "}"}]}], "]"}], ",", "2"}], 
+          "]"}]}], ";"}]], "Input"], 
   Cell[BoxData[RowBox[{"nestedFit", "=", RowBox[{"MixedEffectsModelFit", "[", 
         RowBox[{"nestedData", ",", RowBox[{"{", RowBox[{"1", ",", "time"}], 
             "}"}], ",", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
@@ -5054,16 +5053,16 @@ separate specifications give crossed random intercepts."], "Text"],
                     RowBox[{"\"subject \"", "<>", RowBox[{"ToString", "[", 
                         "s", "]"}]}], ",", RowBox[{"\"item \"", "<>", 
                       RowBox[{"ToString", "[", "k", "]"}]}], ",", RowBox[
-                     {RowBox[{"3.`", "\[VeryThinSpace]"}], "+", RowBox[
-                       {"0.5`", " ", RowBox[{"Mod", "[", RowBox[{RowBox[
+                     {RowBox[{"3.", "\[VeryThinSpace]"}], "+", RowBox[
+                       {"0.5", " ", RowBox[{"Mod", "[", RowBox[{RowBox[
                           {"s", "+", "k"}], ",", "2"}], "]"}]}], "+", 
-                      RowBox[{"0.9`", " ", RowBox[{"Sin", "[", RowBox[
-                          {"1.9`", " ", "s"}], "]"}]}], "+", RowBox[{"0.6`", 
-                        " ", RowBox[{"Cos", "[", RowBox[{"2.6`", " ", "k"}], 
-                          "]"}]}], "+", RowBox[{"0.35`", " ", RowBox[{"Sin", 
-                          "[", RowBox[{RowBox[{"1.3`", " ", "s"}], "+", 
-                          RowBox[{"2.2`", " ", "k"}], "+", RowBox[{"0.7`", 
-                          " ", "s", " ", "k"}]}], "]"}]}]}]}], "}"}], ",", 
+                      RowBox[{"0.9", " ", RowBox[{"Sin", "[", RowBox[{"1.9", 
+                          " ", "s"}], "]"}]}], "+", RowBox[{"0.6", " ", 
+                        RowBox[{"Cos", "[", RowBox[{"2.6", " ", "k"}], 
+                          "]"}]}], "+", RowBox[{"0.35", " ", RowBox[{"Sin", 
+                          "[", RowBox[{RowBox[{"1.3", " ", "s"}], "+", 
+                          RowBox[{"2.2", " ", "k"}], "+", RowBox[{"0.7", " ", 
+                          "s", " ", "k"}]}], "]"}]}]}]}], "}"}], ",", 
                 RowBox[{"{", RowBox[{"s", ",", "8"}], "}"}], ",", 
                 RowBox[{"{", RowBox[{"k", ",", "6"}], "}"}]}], "]"}], ",", 
             "1"}], "]"}]}], ";"}]], "Input"], 
@@ -5724,10 +5723,10 @@ deviates from an integer index without a random seed."], "Text"],
   Cell[BoxData[RowBox[{RowBox[{RowBox[{"pseudoNormal", "[", "k_Integer", 
           "]"}], ":=", RowBox[{"InverseCDF", "[", 
           RowBox[{RowBox[{"NormalDistribution", "[", "]"}], ",", 
-            RowBox[{RowBox[{"0.001`", "\[VeryThinSpace]"}], "+", 
-              RowBox[{"0.998`", " ", RowBox[{"FractionalPart", "[", 
-                  RowBox[{"997.`", " ", RowBox[{"Abs", "[", RowBox[{"Sin", 
-                        "[", RowBox[{"12.9898`", " ", "k"}], "]"}], "]"}]}], 
+            RowBox[{RowBox[{"0.001", "\[VeryThinSpace]"}], "+", 
+              RowBox[{"0.998", " ", RowBox[{"FractionalPart", "[", 
+                  RowBox[{"997.", " ", RowBox[{"Abs", "[", RowBox[{"Sin", 
+                        "[", RowBox[{"12.9898", " ", "k"}], "]"}], "]"}]}], 
                   "]"}]}]}]}], "]"}]}], ";"}]], "Input"], 
   Cell[TextData["Residuals within a subject can be serially correlated. Each \
 of the 12 series below has first-order autoregressive noise with coefficient \
@@ -5735,22 +5734,22 @@ of the 12 series below has first-order autoregressive noise with coefficient \
   Cell[BoxData[RowBox[{RowBox[{"serialData", "=", 
         RowBox[{"Flatten", "[", RowBox[{RowBox[{"Table", "[", 
               RowBox[{RowBox[{"Module", "[", RowBox[{RowBox[{"{", RowBox[
-                       {"noise", "=", "0.`"}], "}"}], ",", RowBox[{"Table", 
+                       {"noise", "=", "0."}], "}"}], ",", RowBox[{"Table", 
                       "[", RowBox[{RowBox[{RowBox[{"noise", "=", RowBox[
-                          {RowBox[{"0.6`", " ", "noise"}], "+", RowBox[
+                          {RowBox[{"0.6", " ", "noise"}], "+", RowBox[
                           {"pseudoNormal", "[", RowBox[{RowBox[{"100", " ", 
                           "i"}], "+", "t"}], "]"}]}]}], ";", RowBox[{"{", 
                           RowBox[{RowBox[{"N", "[", "t", "]"}], ",", RowBox[
                           {"\"S\"", "<>", RowBox[{"IntegerString", "[", 
                           RowBox[{"i", ",", "10", ",", "2"}], "]"}]}], ",", 
-                          RowBox[{RowBox[{"20.`", "\[VeryThinSpace]"}], "+", 
-                          RowBox[{"1.5`", " ", "t"}], "+", RowBox[{"3.`", 
-                          " ", RowBox[{"Sin", "[", RowBox[{"1.9`", " ", 
-                          "i"}], "]"}]}], "+", "noise"}]}], "}"}]}], ",", 
-                        RowBox[{"{", RowBox[{"t", ",", "1", ",", "10"}], 
-                          "}"}]}], "]"}]}], "]"}], ",", RowBox[
-                 {"{", RowBox[{"i", ",", "12"}], "}"}]}], "]"}], ",", "1"}], 
-          "]"}]}], ";"}]], "Input"], 
+                          RowBox[{RowBox[{"20.", "\[VeryThinSpace]"}], "+", 
+                          RowBox[{"1.5", " ", "t"}], "+", RowBox[{"3.", " ", 
+                          RowBox[{"Sin", "[", RowBox[{"1.9", " ", "i"}], 
+                          "]"}]}], "+", "noise"}]}], "}"}]}], ",", RowBox[
+                         {"{", RowBox[{"t", ",", "1", ",", "10"}], "}"}]}], 
+                      "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"i", ",", 
+                    "12"}], "}"}]}], "]"}], ",", "1"}], "]"}]}], ";"}]], 
+   "Input"], 
   Cell[BoxData[RowBox[{RowBox[{"plainFit", "=", 
         RowBox[{"MixedEffectsModelFit", "[", RowBox[{"serialData", ",", 
             RowBox[{"{", RowBox[{"1", ",", "time"}], "}"}], ",", 
@@ -6777,12 +6776,12 @@ change with a covariate. Here the noise standard deviation is 0.3 (time + \
               RowBox[{RowBox[{"{", RowBox[{RowBox[{"N", "[", "t", "]"}], ",", 
                     RowBox[{"\"S\"", "<>", RowBox[{"IntegerString", "[", 
                         RowBox[{"i", ",", "10", ",", "2"}], "]"}]}], ",", 
-                    RowBox[{RowBox[{"5.`", "\[VeryThinSpace]"}], "+", 
-                      RowBox[{"2.`", " ", "t"}], "+", RowBox[{"2.`", " ", 
-                        RowBox[{"Sin", "[", RowBox[{"1.9`", " ", "i"}], 
-                          "]"}]}], "+", RowBox[{"0.3`", " ", SuperscriptBox[
-                         RowBox[{"(", RowBox[{"t", "+", "1.`"}], ")"}], 
-                         "0.8`"], " ", RowBox[{"pseudoNormal", "[", RowBox[
+                    RowBox[{RowBox[{"5.", "\[VeryThinSpace]"}], "+", 
+                      RowBox[{"2.", " ", "t"}], "+", RowBox[{"2.", " ", 
+                        RowBox[{"Sin", "[", RowBox[{"1.9", " ", "i"}], 
+                          "]"}]}], "+", RowBox[{"0.3", " ", SuperscriptBox[
+                         RowBox[{"(", RowBox[{"t", "+", "1."}], ")"}], 
+                         "0.8"], " ", RowBox[{"pseudoNormal", "[", RowBox[
                           {"1000", "+", RowBox[{"100", " ", "i"}], "+", 
                           "t"}], "]"}]}]}]}], "}"}], ",", RowBox[
                  {"{", RowBox[{"i", ",", "16"}], "}"}], ",", RowBox[
@@ -7922,21 +7921,20 @@ so the notebook reproduces exactly."], "Text"],
               RowBox[{RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[
                        {"p", "=", FractionBox["1", RowBox[{"1", "+", RowBox[
                           {"Exp", "[", RowBox[{"-", RowBox[{"(", RowBox[
-                          {RowBox[{"-", "1.2`"}], "+", RowBox[{"0.5`", " ", 
-                          "t"}], "+", RowBox[{"1.1`", " ", RowBox[{"Sin", 
-                          "[", RowBox[{"2.4`", " ", "g"}], "]"}]}]}], 
-                          ")"}]}], "]"}]}]]}], "}"}], ",", RowBox[{"{", 
-                      RowBox[{RowBox[{"N", "[", "t", "]"}], ",", RowBox[
-                         {"\"G\"", "<>", RowBox[{"IntegerString", "[", 
-                          RowBox[{"g", ",", "10", ",", "2"}], "]"}]}], ",", 
-                        RowBox[{"Boole", "[", RowBox[{RowBox[
-                          {"FractionalPart", "[", RowBox[{"997.`", " ", 
-                          RowBox[{"Abs", "[", RowBox[{"Sin", "[", RowBox[
-                          {RowBox[{"12.9898`", " ", "g"}], "+", RowBox[
-                          {"78.233`", " ", "t"}]}], "]"}], "]"}]}], "]"}], 
-                          "<", "p"}], "]"}]}], "}"}]}], "]"}], ",", 
-                RowBox[{"{", RowBox[{"g", ",", "14"}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"t", ",", "0", ",", "5"}], "}"}]}], 
+                          {RowBox[{"-", "1.2"}], "+", RowBox[{"0.5", " ", 
+                          "t"}], "+", RowBox[{"1.1", " ", RowBox[{"Sin", "[", 
+                          RowBox[{"2.4", " ", "g"}], "]"}]}]}], ")"}]}], 
+                          "]"}]}]]}], "}"}], ",", RowBox[{"{", RowBox[
+                       {RowBox[{"N", "[", "t", "]"}], ",", RowBox[{"\"G\"", 
+                          "<>", RowBox[{"IntegerString", "[", RowBox[{"g", 
+                          ",", "10", ",", "2"}], "]"}]}], ",", RowBox[
+                         {"Boole", "[", RowBox[{RowBox[{"FractionalPart", 
+                          "[", RowBox[{"997.", " ", RowBox[{"Abs", "[", 
+                          RowBox[{"Sin", "[", RowBox[{RowBox[{"12.9898", " ", 
+                          "g"}], "+", RowBox[{"78.233", " ", "t"}]}], "]"}], 
+                          "]"}]}], "]"}], "<", "p"}], "]"}]}], "}"}]}], 
+                  "]"}], ",", RowBox[{"{", RowBox[{"g", ",", "14"}], "}"}], 
+                ",", RowBox[{"{", RowBox[{"t", ",", "0", ",", "5"}], "}"}]}], 
               "]"}], ",", "1"}], "]"}]}], ";"}]], "Input"], 
   Cell[BoxData[RowBox[{"binomialFit", "=", 
       RowBox[{"GeneralizedMixedEffectsModelFit", "[", 
@@ -9147,7 +9145,7 @@ exposure, then the count response."], "Text"],
   Cell[BoxData[RowBox[{RowBox[{"countData", "=", 
         RowBox[{"Flatten", "[", RowBox[{RowBox[{"Table", "[", 
               RowBox[{RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[
-                       {RowBox[{"e", "=", RowBox[{RowBox[{"1.`", 
+                       {RowBox[{"e", "=", RowBox[{RowBox[{"1.", 
                           "\[VeryThinSpace]"}], "+", RowBox[{"Mod", "[", 
                           RowBox[{RowBox[{RowBox[{"3", " ", "g"}], "+", 
                           "k"}], ",", "4"}], "]"}]}]}], ",", RowBox[{"d", 
@@ -9156,18 +9154,17 @@ exposure, then the count response."], "Text"],
                     RowBox[{"{", RowBox[{"d", ",", RowBox[{"\"site \"", "<>", 
                           RowBox[{"ToString", "[", "g", "]"}]}], ",", "e", 
                         ",", RowBox[{"Floor", "[", RowBox[{RowBox[{"e", " ", 
-                          RowBox[{"Exp", "[", RowBox[{RowBox[{"0.3`", 
-                          "\[VeryThinSpace]"}], "+", RowBox[{"0.35`", " ", 
-                          "d"}], "+", RowBox[{"0.5`", " ", RowBox[{"Sin", 
-                          "[", RowBox[{"2.2`", " ", "g"}], "]"}]}]}], 
-                          "]"}]}], "+", RowBox[{"FractionalPart", "[", 
-                          RowBox[{"997.`", " ", RowBox[{"Abs", "[", RowBox[
-                          {"Sin", "[", RowBox[{RowBox[{"3.7`", " ", "g"}], 
-                          "+", RowBox[{"9.1`", " ", "k"}]}], "]"}], "]"}]}], 
-                          "]"}]}], "]"}]}], "}"}]}], "]"}], ",", 
-                RowBox[{"{", RowBox[{"g", ",", "10"}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"k", ",", "8"}], "}"}]}], "]"}], ",", 
-            "1"}], "]"}]}], ";"}]], "Input"], 
+                          RowBox[{"Exp", "[", RowBox[{RowBox[{"0.3", 
+                          "\[VeryThinSpace]"}], "+", RowBox[{"0.35", " ", 
+                          "d"}], "+", RowBox[{"0.5", " ", RowBox[{"Sin", "[", 
+                          RowBox[{"2.2", " ", "g"}], "]"}]}]}], "]"}]}], "+", 
+                          RowBox[{"FractionalPart", "[", RowBox[{"997.", " ", 
+                          RowBox[{"Abs", "[", RowBox[{"Sin", "[", RowBox[
+                          {RowBox[{"3.7", " ", "g"}], "+", RowBox[{"9.1", 
+                          " ", "k"}]}], "]"}], "]"}]}], "]"}]}], "]"}]}], 
+                      "}"}]}], "]"}], ",", RowBox[{"{", RowBox[{"g", ",", 
+                    "10"}], "}"}], ",", RowBox[{"{", RowBox[{"k", ",", "8"}], 
+                  "}"}]}], "]"}], ",", "1"}], "]"}]}], ";"}]], "Input"], 
   Cell[BoxData[RowBox[{"countFit", "=", 
       RowBox[{"GeneralizedMixedEffectsModelFit", "[", 
         RowBox[{"countData", ",", RowBox[{"{", RowBox[{"1", ",", "dose"}], 
@@ -9941,34 +9938,34 @@ the random specification says which parameter varies between trees."],
               RowBox[{RowBox[{"Function", "[", RowBox[{RowBox[{"{", 
                       RowBox[{"circumference", ",", "index"}], "}"}], ",", 
                     TemplateBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
-                          {"118.`", ",", "484.`", ",", "664.`", ",", 
-                          "1004.`", ",", "1231.`", ",", "1372.`", ",", 
-                          "1582.`"}], "}"}], ",", RowBox[{"ConstantArray", 
-                          "[", RowBox[{RowBox[{"\"tree \"", "<>", RowBox[
-                          {"ToString", "[", RowBox[{"First", "[", "index", 
-                          "]"}], "]"}]}], ",", "7"}], "]"}], ",", RowBox[
-                          {"N", "[", "circumference", "]"}]}], "}"}]}, 
-                     "Transpose", SyntaxForm -> SuperscriptBox]}], "]"}], 
-                ",", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"30", ",", 
-                        "58", ",", "87", ",", "115", ",", "120", ",", "142", 
-                        ",", "145"}], "}"}], ",", RowBox[{"{", RowBox[
-                       {"33", ",", "69", ",", "111", ",", "156", ",", "172", 
-                        ",", "203", ",", "203"}], "}"}], ",", RowBox[
-                     {"{", RowBox[{"30", ",", "51", ",", "75", ",", "108", 
-                        ",", "115", ",", "139", ",", "140"}], "}"}], ",", 
-                    RowBox[{"{", RowBox[{"32", ",", "62", ",", "112", ",", 
-                        "167", ",", "179", ",", "209", ",", "214"}], "}"}], 
-                    ",", RowBox[{"{", RowBox[{"30", ",", "49", ",", "81", 
-                        ",", "125", ",", "142", ",", "174", ",", "177"}], 
-                      "}"}]}], "}"}]}], "]"}], ",", "1"}], "]"}]}], ";"}]], 
-   "Input"], Cell[BoxData[RowBox[{"orangeFit", "=", 
+                          {"118.", ",", "484.", ",", "664.", ",", "1004.", 
+                          ",", "1231.", ",", "1372.", ",", "1582."}], "}"}], 
+                          ",", RowBox[{"ConstantArray", "[", RowBox[
+                          {RowBox[{"\"tree \"", "<>", RowBox[{"ToString", 
+                          "[", RowBox[{"First", "[", "index", "]"}], "]"}]}], 
+                          ",", "7"}], "]"}], ",", RowBox[{"N", "[", 
+                          "circumference", "]"}]}], "}"}]}, "Transpose", 
+                     SyntaxForm -> SuperscriptBox]}], "]"}], ",", 
+                RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"30", ",", "58", 
+                        ",", "87", ",", "115", ",", "120", ",", "142", ",", 
+                        "145"}], "}"}], ",", RowBox[{"{", RowBox[{"33", ",", 
+                        "69", ",", "111", ",", "156", ",", "172", ",", "203", 
+                        ",", "203"}], "}"}], ",", RowBox[{"{", RowBox[
+                       {"30", ",", "51", ",", "75", ",", "108", ",", "115", 
+                        ",", "139", ",", "140"}], "}"}], ",", RowBox[
+                     {"{", RowBox[{"32", ",", "62", ",", "112", ",", "167", 
+                        ",", "179", ",", "209", ",", "214"}], "}"}], ",", 
+                    RowBox[{"{", RowBox[{"30", ",", "49", ",", "81", ",", 
+                        "125", ",", "142", ",", "174", ",", "177"}], "}"}]}], 
+                  "}"}]}], "]"}], ",", "1"}], "]"}]}], ";"}]], "Input"], 
+  Cell[BoxData[RowBox[{"orangeFit", "=", 
       RowBox[{"NonlinearMixedEffectsModelFit", "[", 
         RowBox[{"orangeData", ",", FractionBox["asym", 
            RowBox[{"1", "+", RowBox[{"Exp", "[", FractionBox[RowBox[
                  {"xmid", "-", "age"}], "scal"], "]"}]}]], ",", 
-          RowBox[{"{", RowBox[{RowBox[{"asym", "\[Rule]", "200.`"}], ",", 
-              RowBox[{"xmid", "\[Rule]", "725.`"}], ",", RowBox[{"scal", 
-                "\[Rule]", "350.`"}]}], "}"}], ",", 
+          RowBox[{"{", RowBox[{RowBox[{"asym", "\[Rule]", "200."}], ",", 
+              RowBox[{"xmid", "\[Rule]", "725."}], ",", RowBox[{"scal", 
+                "\[Rule]", "350."}]}], "}"}], ",", 
           RowBox[{"{", RowBox[{RowBox[{"{", "asym", "}"}], ",", "tree"}], 
             "}"}], ",", RowBox[{"{", RowBox[{"age", ",", "tree"}], "}"}]}], 
         "]"}]}]], "Input"], 
@@ -10560,15 +10557,15 @@ the random specification says which parameter varies between trees."],
                 "]"}], "]"}], ",", RowBox[{"PlotStyle", "\[Rule]", 
               RowBox[{"Directive", "[", RowBox[{TemplateBox[<|"color" -> 
                      GrayLevel[0.45]|>, "GrayLevelColorSwatchTemplate"], ",", 
-                  RowBox[{"Opacity", "[", "0.6`", "]"}]}], "]"}]}], ",", 
+                  RowBox[{"Opacity", "[", "0.6", "]"}]}], "]"}]}], ",", 
             RowBox[{"PlotMarkers", "\[Rule]", RowBox[{"{", RowBox[
                  {"Automatic", ",", "5"}], "}"}]}]}], "]"}], ",", 
         RowBox[{"ListLinePlot", "[", RowBox[
            {RowBox[{"Table", "[", RowBox[{RowBox[{"{", RowBox[{"a", ",", 
                     RowBox[{"orangeFit", "[", RowBox[{"{", RowBox[{"a", ",", 
                           "\"a new tree\""}], "}"}], "]"}]}], "}"}], ",", 
-                RowBox[{"{", RowBox[{"a", ",", "100.`", ",", "1600.`", ",", 
-                    "50.`"}], "}"}]}], "]"}], ",", RowBox[{"PlotStyle", 
+                RowBox[{"{", RowBox[{"a", ",", "100.", ",", "1600.", ",", 
+                    "50."}], "}"}]}], "]"}], ",", RowBox[{"PlotStyle", 
               "\[Rule]", RowBox[{"Directive", "[", RowBox[{TemplateBox[
                    <|"color" -> RGBColor[0.91, 0.32, 0.14]|>, 
                    "RGBColorSwatchTemplate"], ",", "Thick"}], "]"}]}]}], 
@@ -11145,14 +11142,14 @@ seconds on the build machine."], "Text"],
                         "[", RowBox[{"i", ",", "50"}], "]"}], "+", "1"}]}], 
                   "}"}], ",", RowBox[{"{", RowBox[{RowBox[{"N", "[", 
                       RowBox[{"Mod", "[", RowBox[{"i", ",", "10"}], "]"}], 
-                      "]"}], ",", "g", ",", RowBox[{RowBox[{"10.`", 
-                        "\[VeryThinSpace]"}], "+", RowBox[{"1.5`", " ", 
+                      "]"}], ",", "g", ",", RowBox[{RowBox[{"10.", 
+                        "\[VeryThinSpace]"}], "+", RowBox[{"1.5", " ", 
                         RowBox[{"Mod", "[", RowBox[{"i", ",", "10"}], 
-                          "]"}]}], "+", RowBox[{"2.`", " ", RowBox[{"Sin", 
-                          "[", RowBox[{"1.7`", " ", "g"}], "]"}]}], "+", 
-                      RowBox[{"Sin", "[", RowBox[{RowBox[{"0.37`", " ", 
-                          "i"}], "+", RowBox[{"0.011`", " ", SuperscriptBox[
-                          "i", "2"]}]}], "]"}]}]}], "}"}]}], "]"}], ",", 
+                          "]"}]}], "+", RowBox[{"2.", " ", RowBox[{"Sin", 
+                          "[", RowBox[{"1.7", " ", "g"}], "]"}]}], "+", 
+                      RowBox[{"Sin", "[", RowBox[{RowBox[{"0.37", " ", "i"}], 
+                          "+", RowBox[{"0.011", " ", SuperscriptBox["i", 
+                          "2"]}]}], "]"}]}]}], "}"}]}], "]"}], ",", 
             RowBox[{"{", RowBox[{"i", ",", "5000"}], "}"}]}], "]"}]}], 
       ";"}]], "Input"], 
   Cell[BoxData[RowBox[{"AbsoluteTiming", "[", 
@@ -11162,7 +11159,7 @@ seconds on the build machine."], "Text"],
                 "group"}], "}"}], ",", RowBox[{"{", RowBox[{"time", ",", 
                 "group"}], "}"}]}], "]"}], "[", "\"FixedEffects\"", "]"}], 
       "]"}]], "Input"], 
-  Cell[BoxData[RowBox[{"{", RowBox[{"3.934182`", ",", 
+  Cell[BoxData[RowBox[{"{", RowBox[{"2.408408`", ",", 
         RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"1\"", "\[Rule]", 
               "10.133626545053804`"}], ",", RowBox[{"\"time\"", "\[Rule]", 
               "1.4778792046946205`"}]}], "\[RightAssociation]"}]}], "}"}]], 
@@ -11406,4 +11403,4 @@ Language 15.0 and MMAMixedEffects 1.2.5 on 02 December 2026.", "Text",
  StyleDefinitions -> "Default.nb", TaggingRules -> 
   <|"MMAMixedEffectsVersion" -> "1.2.5", "EvaluationStatus" -> "Evaluated", 
    "InputCells" -> 66, "ModelFits" -> 19, "ValidationRows" -> 42, 
-   "GeneratedUTC" -> "Wed 2 Dec 2026 08:02:09"|>]
+   "GeneratedUTC" -> "Wed 2 Dec 2026 18:16:55"|>]

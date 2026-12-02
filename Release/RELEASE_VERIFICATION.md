@@ -1,3 +1,43 @@
+# MMAMixedEffects 1.2.5 release verification
+
+Verified on 2 December 2026 with Wolfram Language 15.0.1 for macOS ARM.
+
+## Release gates
+
+- Native Wolfram tests: **342 passed, 0 failed** (`Tests/RunAllTests.wls`):
+  324 computed verification tests plus 18 status checks on the stored
+  reference-comparison table. 47 of them are new in
+  `Tests/HardeningTests.wlt`.
+- Documentation build (`Documentation/BuildDocumentation.wls`): **126 inputs
+  evaluated on six reference pages, 0 problems**. The build also audits every
+  documented option and default against `Options[...]` and every documented
+  property against a fit.
+- Documentation re-evaluation in a fresh kernel
+  (`Documentation/CheckDocumentationExamples.wls`): **126 Input cells, 106
+  Output cells, 12 shown messages, 0 problems**.
+- Documentation structure (`Documentation/CheckDocumentationStructure.wls`):
+  6 pages pass.
+- Demonstration notebook (`Demo/CheckDemoNotebook.wls`): 66 Input cells, 43
+  Output cells, 17 converged fits, 0 problems.
+- In-product documentation build: 7 notebooks. Paclet build and
+  `Release/SmokeBuiltPaclet.wls`: pass.
+- Kernel-termination regression: the sequence of adaptive-quadrature nonlinear
+  fits that terminated the kernel before the fix (see RELEASE_NOTES.md) runs
+  to completion, six fits in one session, and
+  `hardening-*-no-dense-times-sparse-product` tests assert that the engines
+  never form the product that triggers the Wolfram 15.0.1 defect.
+- Checksums of the archive, notebooks, and PDFs are in `Release/SHA256SUMS.txt`.
+
+## Not re-run for 1.2.5
+
+- The live R and Python reference comparisons were not re-run; the stored
+  comparison tables from 1.2.4 are checked by the 18 status tests, and a
+  16-model before/after suite agreed with the 1.2.4 engine to optimizer
+  tolerance before the bug fixes listed in the release notes.
+- `Community/MMAMixedEffectsCommunityPost.nb` is the article published for
+  version 1.2.1 and was not rebuilt. It is written in the earlier style, with
+  outputs supplied by its build script.
+
 # MMAMixedEffects 1.2.4 release verification
 
 Verified on 7 August 2026 with Wolfram Language 15.0.1 for macOS ARM.
