@@ -59,10 +59,30 @@ findings are addressed in this change set.
   `MachinePrecision`, `$MachinePrecision` or `Automatic` is requested (the
   option is still not implemented).
 
+## Demonstration notebook
+
+- `Demo/MMAMixedEffectsDemo.nb` is rebuilt so that it is self-contained and
+  genuinely evaluated. Previously its Input cells referred to datasets that
+  were defined only in the build script, so no fit could be re-evaluated; the
+  nested and binomial "fits" were hand-written model objects with invented
+  estimates; several plots were drawn from hard-coded numbers; and some Output
+  cells did not belong to the Input cell above them.
+- Every dataset is now defined in the notebook, every Output cell is the value
+  its Input cell returned during the build, and the build fails if any cell
+  emits a message. The two validation tables are labelled as copied from the
+  comparison files and show every recorded row with its status.
+- `Demo/CheckDemoNotebook.wls` re-evaluates all 66 Input cells in a fresh kernel
+  and fails on any message, failure value, unevaluated or unconverged fit, or
+  number that differs from the stored output.
+- Twelve preview images of the old figures were removed.
+
 ## Known limitations carried forward
 
 - Satterthwaite and Kenward-Roger inference still build dense n-by-n matrices.
 - Fitted models still embed the data rows and stored `Function` objects.
+- The examples on the reference pages are still not self-contained: most refer
+  to data that the page does not define, and their stored outputs are supplied
+  by the build script rather than produced by evaluating the displayed input.
 # MMAMixedEffects 1.2.4
 
 Released 7 August 2026.
